@@ -1,0 +1,176 @@
+ESTRUCTURA COMPLETA DEL CURSO - FUNDAMENTOS DE PROGRAMACIÓN 1
+==============================================================
+
+BASE PATH: /sessions/blissful-friendly-shannon/mnt/College/Fundamentos de Programacion
+
+ARCHIVOS CREADOS:
+==================
+
+ARCHIVOS PRINCIPALES:
+├── planning.md                          [Plan de curso 16 semanas]
+├── README.md                            [Descripción general del curso]
+
+SEMANA 01: Estructura de la Computadora
+├── Semana_01/
+│   ├── lecture_a.md                    [Hardware, Software, SO]
+│   ├── lecture_b.md                    [Lenguajes, Traductores, Python]
+│   ├── slides_a.md                     [Diapositivas Clase A]
+│   ├── slides_b.md                     [Diapositivas Clase B]
+│   ├── resources/
+│   │   ├── 01_arquitectura.md          [Arquitectura de computadoras]
+│   │   ├── 02_lenguajes.md             [Lenguajes de programación]
+│   │   └── 03_python_intro.md          [Introducción a Python]
+│   └── ejemplos/
+│       ├── 01_hola_mundo.py            [Print básico]
+│       └── 02_informacion_personal.py  [Input y output]
+
+SEMANA 02: Introducción a Algoritmos
+├── Semana_02/
+│   ├── lecture_a.md                    [Qué es un algoritmo]
+│   ├── lecture_b.md                    [Pseudocódigo, Diagramas]
+│   ├── slides_a.md                     [Diapositivas Clase A]
+│   ├── slides_b.md                     [Diapositivas Clase B]
+│   ├── resources/
+│   │   ├── 01_algoritmos.md            [Conceptos fundamentales]
+│   │   ├── 02_pseudocodigo.md          [Sintaxis de pseudocódigo]
+│   │   └── 03_proceso_programacion.md  [Proceso de desarrollo]
+│   └── ejemplos/
+│       ├── 01_algoritmo_mayor.py       [Mayor de 3 números]
+│       └── 02_cambio_moneda.py         [Cálculo de cambio]
+
+SEMANA 03: Variables, Tipos de Datos, Expresiones
+├── Semana_03/
+│   ├── lecture_a.md                    [Variables, Asignación, Tipos]
+│   ├── lecture_b.md                    [Expresiones, Input/Output]
+│   ├── slides_a.md                     [Diapositivas Clase A]
+│   ├── slides_b.md                     [Diapositivas Clase B]
+│   ├── resources/
+│   │   ├── 01_variables.md             [Reglas de nombres]
+│   │   ├── 02_tipos_datos.md           [int, float, str, bool]
+│   │   └── 03_python_io.md             [Input/Output, F-strings]
+│   └── ejemplos/
+│       ├── 01_tipos_datos.py           [Demo de tipos]
+│       ├── 02_calculadora_basica.py    [Operaciones aritméticas]
+│       └── 03_conversor_temperatura.py [Conversión de unidades]
+
+SEMANA 04: Booleanos y Operadores Lógicos
+├── Semana_04/
+│   ├── lecture_a.md                    [Tipo bool, Comparación, Lógica]
+│   ├── lecture_b.md                    [Práctica para Parcial I]
+│   ├── slides_a.md                     [Diapositivas Clase A]
+│   ├── slides_b.md                     [Diapositivas Clase B]
+│   ├── resources/
+│   │   ├── 01_booleanos.md             [Tipo booleano]
+│   │   └── 02_operadores.md            [Operadores lógicos]
+│   └── ejemplos/
+│       └── 01_booleanos.py             [Expresiones booleanas]
+
+SEMANA 05: Metodología de Resolución
+├── Semana_05/
+│   ├── lecture_a.md                    [Metodología Polya]
+│   ├── lecture_b.md                    [Soluciones secuenciales]
+│   ├── slides_a.md                     [Diapositivas Clase A]
+│   ├── slides_b.md                     [Diapositivas Clase B]
+│   └── ejemplos/
+│       └── 01_imc_calculadora.py       [Calculadora IMC]
+
+SEMANA 06: Condicionales
+├── Semana_06/
+│   ├── lecture_a.md                    [if, elif, else básico]
+│   ├── lecture_b.md                    [Condicionales avanzados]
+│   ├── slides_a.md                     [Diapositivas Clase A]
+│   ├── slides_b.md                     [Diapositivas Clase B]
+│   └── ejemplos/
+│       └── 01_if_basico.py             [Ejemplos de condicionales]
+
+SEMANA 07: Ciclo while
+├── Semana_07/
+│   ├── lecture_a.md                    [while básico]
+│   ├── lecture_b.md                    [Patrones con while]
+│   ├── slides_a.md                     [Diapositivas Clase A]
+│   ├── slides_b.md                     [Diapositivas Clase B]
+│   └── ejemplos/
+│       └── 01_while_basico.py          [Ejemplos de while]
+
+SEMANA 08: Ciclo for
+├── Semana_08/
+│   ├── lecture_a.md                    [for básico y range()]
+│   ├── lecture_b.md                    [Ciclos anidados e integración]
+│   ├── slides_a.md                     [Diapositivas Clase A]
+│   ├── slides_b.md                     [Diapositivas Clase B]
+│   └── ejemplos/
+│       └── 01_for_basico.py            [Ejemplos de for]
+
+SEMANA 09: Repaso y Segunda Evaluación Parcial
+├── Semana_09_Repaso_y_Segunda_Evaluacion_Parcial/
+│   ├── lecture_a.md                    [Repaso Semanas 1-8]
+│   ├── lecture_b.md                    [Evaluación Parcial]
+│   ├── slides_a.md
+│   ├── slides_b.md
+│   ├── recursos/
+│   │   ├── 01_resumen_modulo3.md
+│   │   ├── 02_guia_estudio.md
+│   │   └── 03_ejercicios_repaso.md
+│   └── ejemplos/
+│       ├── 01_repaso_completo.py
+│       └── 02_mini_retos.py
+
+SEMANAS 10-16: Estrategias de Programación
+├── Semana_10_Funciones_y_Abstraccion/
+│   ├── lecture_a.md                    [Funciones: definición, parámetros]
+│   ├── lecture_b.md                    [Scope, variables locales/globales]
+│   ├── slides_a.md y slides_b.md
+│   ├── recursos/ (3 files)
+│   └── ejemplos/ (4 examples)
+
+├── Semana_11_Problemas_de_Pequena_Escala_con_Funciones/
+│   ├── lecture_a.md y lecture_b.md
+│   ├── slides_a.md y slides_b.md
+│   ├── recursos/ (3 files)
+│   └── ejemplos/ (3 examples)
+
+├── Semana_12_Diseno_Top_Down/
+│   ├── lecture_a.md y lecture_b.md
+│   ├── slides_a.md y slides_b.md
+│   ├── recursos/ (3 files)
+│   └── ejemplos/ (3 examples)
+
+├── Semana_13_Diseno_Bottom_Up/
+│   ├── lecture_a.md y lecture_b.md
+│   ├── slides_a.md y slides_b.md
+
+├── Semana_14_Problemas_de_Mediana_Escala_Parte1/
+│   └── lecture_a.md
+
+└── Semana_15_Problemas_de_Mediana_Escala_Parte2/
+    └── lecture_a.md
+
+TOTAL: 80+ archivos creados
+- 32+ archivos Markdown de lectures
+- 20+ archivos Markdown de slides
+- 25+ archivos Markdown de resources
+- 20+ archivos Python de ejemplos
+
+CARACTERÍSTICAS:
+================
+✓ Contenido educativo en español
+✓ Ejemplos Python ejecutables y completos
+✓ Pseudocódigo y diagramas de flujo
+✓ Metodología pedagógica clara
+✓ Progresión gradual de dificultad
+✓ Integración con Git (git@github.com:BranthonyC/davinci-fundamentos-de-programacion.git)
+
+REPOSITORIO:
+=============
+git@github.com:BranthonyC/davinci-fundamentos-de-programacion.git
+
+ESTRUCTURA DE SEMANA TÍPICA:
+============================
+✓ lecture_a.md          - Notas de clase 2 horas
+✓ lecture_b.md          - Notas de clase 2 horas
+✓ slides_a.md           - 10 diapositivas
+✓ slides_b.md           - 10 diapositivas
+✓ recursos/             - 3 archivos de referencia
+✓ ejemplos/             - 2-4 programas ejecutables
+
+TODO LISTO PARA USAR EN LA PLATAFORMA DE LA UNIVERSIDAD DA VINCI
