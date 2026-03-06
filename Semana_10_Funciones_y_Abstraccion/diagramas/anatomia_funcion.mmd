@@ -1,0 +1,21 @@
+graph TD
+    A["FUNCIÓN"] -->|Recibe| B["PARÁMETROS"]
+    A -->|Contiene| C["CUERPO"]
+    A -->|Produce| D["RETURN"]
+    
+    B -->|Entrada 1| E["x"]
+    B -->|Entrada 2| F["y"]
+    B -->|Entrada N| G["..."]
+    
+    C -->|Línea 1| H["variable = x + y"]
+    C -->|Línea 2| I["resultado = variable * 2"]
+    C -->|Línea N| J["..."]
+    
+    D -->|Salida| K["Valor Retornado"]
+    
+    L["EJEMPLO: def calcular_area(ancho, alto):"] -->|Parámetros| M["ancho, alto"]
+    L -->|Cuerpo| N["area = ancho * alto"]
+    L -->|Return| O["return area"]
+    
+    P["LLAMADA A FUNCIÓN"] -->|resultado = calcular_area(5, 10)| Q["resultado = 50"]
+

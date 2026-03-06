@@ -1,0 +1,13 @@
+graph TD
+    A["obtener_calificaciones()"] -->|Lista de notas| B["calcular_promedio()"]
+    B -->|Número promedio| C["obtener_letra_asignada()"]
+    C -->|Letra A-F| D["mostrar_resultado()"]
+    D -->|Salida formateada| E["Usuario ve resultado"]
+    
+    F["main()"] -->|Coordina| A
+    F -->|Coordina| B
+    F -->|Coordina| C
+    F -->|Coordina| D
+    
+    G["Beneficio: Cada función es pequeña, testeable, reutilizable"]
+

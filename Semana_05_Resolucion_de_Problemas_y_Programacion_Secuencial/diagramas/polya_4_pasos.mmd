@@ -1,0 +1,20 @@
+flowchart TD
+    A["PROBLEMA<br/>Una tienda vende productos"] --> B["PASO 1: ENTENDER<br/>¿Qué datos tengo?<br/>¿Qué necesito calcular?"]
+    
+    B --> C["PASO 2: CREAR PLAN<br/>Escribir fórmulas<br/>Identificar pasos"]
+    
+    C --> D["PASO 3: EJECUTAR<br/>Implementar en código<br/>Correr programa"]
+    
+    D --> E["PASO 4: VERIFICAR<br/>¿Es correcto?<br/>Probar con ejemplos"]
+    
+    E -->|No| F["Revisar Plan"]
+    F --> D
+    
+    E -->|Sí| G["SOLUCIÓN FINAL"]
+    
+    style A fill:#ffcccc
+    style B fill:#ffffcc
+    style C fill:#ccffcc
+    style D fill:#ccccff
+    style E fill:#ffccff
+    style G fill:#90EE90

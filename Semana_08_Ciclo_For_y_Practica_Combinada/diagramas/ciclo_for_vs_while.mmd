@@ -1,0 +1,25 @@
+graph TD
+    A["Necesito repetir<br/>algo N veces?"]
+    
+    A -->|Sé exactamente<br/>cuántas veces| B["Usa FOR"]
+    A -->|No sé cuántas<br/>veces| C["Usa WHILE"]
+    
+    B --> B1["for i in range N:<br/>hacer algo"]
+    
+    C --> C1["while condición:<br/>hacer algo"]
+    
+    B1 --> D["Ejemplos FOR"]
+    D --> D1["Tabla de multiplicar (1-10)"]
+    D --> D2["Procesar lista de datos"]
+    D --> D3["Imprimir patrón"]
+    
+    C1 --> E["Ejemplos WHILE"]
+    E --> E1["Repetir hasta que usuario ingrese correcto"]
+    E --> E2["Juego: adivina número"]
+    E --> E3["Procesar hasta condición"]
+    
+    style A fill:#ffffcc
+    style B fill:#ccffcc
+    style C fill:#ccccff
+    style B1 fill:#ccffcc
+    style C1 fill:#ccccff

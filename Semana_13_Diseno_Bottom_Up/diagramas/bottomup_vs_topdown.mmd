@@ -1,0 +1,24 @@
+graph TD
+    A["TOP-DOWN<br/>Empieza con la VISIÓN GENERAL"] -->|main| B["Función 1"]
+    A -->|main| C["Función 2"]
+    A -->|main| D["Función 3"]
+    
+    B -->|Implementa| B1["Detalles"]
+    C -->|Implementa| C1["Detalles"]
+    D -->|Implementa| D1["Detalles"]
+    
+    E["BOTTOM-UP<br/>Empieza con HERRAMIENTAS PEQUEÑAS"] -->|Herramienta| F["Tool A"]
+    E -->|Herramienta| G["Tool B"]
+    E -->|Herramienta| H["Tool C"]
+    
+    F -->|Combina| I["Función Media"]
+    G -->|Combina| I
+    H -->|Combina| I
+    
+    I -->|Coordina| J["main"]
+    
+    K["VENTAJAS TOP-DOWN:<br/>- Visión clara<br/>- Flujo obvio"]
+    L["VENTAJAS BOTTOM-UP:<br/>- Reutilizable<br/>- Testeable"]
+    
+    M["REALIDAD: Mezclar ambos"]
+

@@ -1,0 +1,14 @@
+flowchart TD
+    A["INICIO"] --> B["contador = 1"]
+    B --> C{"contador <= 10?"}
+    C -->|Sí| D["Imprimir contador"]
+    D --> E["contador += 1"]
+    E --> C
+    C -->|No| F["FIN"]
+    
+    style A fill:#ffcccc
+    style B fill:#ffffcc
+    style C fill:#ffffcc
+    style D fill:#ccffcc
+    style E fill:#ccffcc
+    style F fill:#ccffcc

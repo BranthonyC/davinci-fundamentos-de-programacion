@@ -1,0 +1,24 @@
+graph TD
+    A["Sistema de Registro<br/>de Estudiantes"] -->|Inicio| B["main()"]
+    
+    B -->|Opción 1| C["obtener_estudiante()"]
+    C -->|Retorna| D["Estructura datos"]
+    D -->|Nuevo curso| E["obtener_notas_curso()"]
+    E -->|Retorna| F["Lista de notas"]
+    F -->|Repite| E
+    F -->|Fin cursos| G["calcular_promedio_estudiante()"]
+    G -->|Retorna| H["Número"]
+    H -->|Evalúa| I["obtener_estado()"]
+    I -->|Retorna| J["Aprobado/Reprobado"]
+    J -->|Mostrar| K["mostrar_reporte_estudiante()"]
+    K -->|Imprime| L["Reporte en pantalla"]
+    L -->|Guarda| M["Lista estudiantes"]
+    
+    B -->|Opción 2| N["mostrar_estadisticas_generales()"]
+    N -->|Procesa| O["Calcula estadísticas"]
+    O -->|Imprime| P["Resumen general"]
+    
+    B -->|Opción 3| Q["Salir"]
+    
+    M -->|Retorna a| B
+

@@ -1,0 +1,21 @@
+graph TD
+    A["main()<br/>Reportes de Estudiantes"] -->|Nivel 1| B["obtener_estudiantes()"]
+    A -->|Nivel 1| C["calcular_promedio()"]
+    A -->|Nivel 1| D["determinar_estado()"]
+    A -->|Nivel 1| E["mostrar_reporte()"]
+    
+    B -->|Nivel 2| B1["Validar nombre"]
+    B -->|Nivel 2| B2["Validar notas"]
+    B -->|Nivel 2| B3["Crear diccionario"]
+    
+    C -->|Nivel 2| C1["Sumar todas las notas"]
+    C -->|Nivel 2| C2["Dividir por cantidad"]
+    
+    D -->|Nivel 2| D1["Comparar >= 70"]
+    D -->|Nivel 2| D2["Retornar resultado"]
+    
+    E -->|Nivel 2| E1["Formatear salida"]
+    E -->|Nivel 2| E2["Imprimir resultado"]
+    
+    F["Top-Down: Empezamos viendo el BOSQUE<br/>Luego vemos los ÁRBOLES<br/>Finalmente vemos las RAMAS"]
+

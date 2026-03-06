@@ -1,0 +1,28 @@
+flowchart TD
+    A["INICIO<br/>Cambio a dar: $X"] --> B["Resto = X"]
+    
+    B --> C{"¿Resto >= 5?"}
+    
+    C -->|Sí| D["Usa moneda de $5<br/>Cantidad_5 += 1<br/>Resto -= 5"]
+    C -->|No| E{"¿Resto >= 2?"}
+    
+    D --> C
+    
+    E -->|Sí| F["Usa moneda de $2<br/>Cantidad_2 += 1<br/>Resto -= 2"]
+    E -->|No| G{"¿Resto >= 1?"}
+    
+    F --> E
+    
+    G -->|Sí| H["Usa moneda de $1<br/>Cantidad_1 += 1<br/>Resto -= 1"]
+    G -->|No| I["FIN<br/>Mostrar resultado"]
+    
+    H --> G
+    
+    style A fill:#ffcccc
+    style I fill:#ccffcc
+    style C fill:#ccccff
+    style E fill:#ccccff
+    style G fill:#ccccff
+    style D fill:#ffffcc
+    style F fill:#ffffcc
+    style H fill:#ffffcc

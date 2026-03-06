@@ -1,0 +1,27 @@
+flowchart TD
+    A["Inicio<br/>Edad?"] --> B{"Edad <= 2?"}
+    B -->|Sí| C["Bebé"]
+    B -->|No| D{"Edad <= 12?"}
+    D -->|Sí| E["Niño"]
+    D -->|No| F{"Edad <= 17?"}
+    F -->|Sí| G["Adolescente"]
+    F -->|No| H{"Edad <= 64?"}
+    H -->|Sí| I["Adulto"]
+    H -->|No| J["Senior"]
+    
+    C --> K["Fin"]
+    E --> K
+    G --> K
+    I --> K
+    J --> K
+    
+    style A fill:#ffcccc
+    style B fill:#ffffcc
+    style D fill:#ffffcc
+    style F fill:#ffffcc
+    style H fill:#ffffcc
+    style C fill:#ccffcc
+    style E fill:#ccffcc
+    style G fill:#ccffcc
+    style I fill:#ccffcc
+    style J fill:#ccffcc
