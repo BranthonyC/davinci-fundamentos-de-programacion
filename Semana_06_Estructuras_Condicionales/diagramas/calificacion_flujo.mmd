@@ -1,0 +1,44 @@
+flowchart TD
+    A["Inicio<br/>Calificación Final"] --> B["Leer nota1 (string)"]
+    B --> C["n1 = float(input)"]
+    C --> D["Leer nota2 (string)"]
+    D --> E["n2 = float(input)"]
+    E --> F["Leer nota3 (string)"]
+    F --> G["n3 = float(input)"]
+    G --> H["promedio = (n1 + n2 + n3) / 3"]
+    H --> I{"promedio >= 90?"}
+    I -->|Sí| J["A - Excelente"]
+    I -->|No| K{"promedio >= 80?"}
+    K -->|Sí| L["B - Bueno"]
+    K -->|No| M{"promedio >= 70?"}
+    M -->|Sí| N["C - Regular"]
+    M -->|No| O{"promedio >= 60?"}
+    O -->|Sí| P["D - Suficiente"]
+    O -->|No| Q["F - Reprobado"]
+
+    J --> R["Mostrar letra y promedio"]
+    L --> R
+    N --> R
+    P --> R
+    Q --> R
+    R --> S["Fin"]
+
+    style A fill:#ffcccc
+    style B fill:#cce5ff
+    style C fill:#cce5ff
+    style D fill:#cce5ff
+    style E fill:#cce5ff
+    style F fill:#cce5ff
+    style G fill:#cce5ff
+    style H fill:#cce5ff
+    style I fill:#ffffcc
+    style K fill:#ffffcc
+    style M fill:#ffffcc
+    style O fill:#ffffcc
+    style J fill:#ccffcc
+    style L fill:#ccffcc
+    style N fill:#ccffcc
+    style P fill:#ccffcc
+    style Q fill:#ccffcc
+    style R fill:#d5ccff
+    style S fill:#ffcccc

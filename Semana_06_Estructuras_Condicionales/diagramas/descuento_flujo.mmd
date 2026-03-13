@@ -1,0 +1,20 @@
+flowchart TD
+    A["Inicio<br/>Precio del producto?"] --> B["Leer precio (string)"]
+    B --> C["precio = float(input)"]
+    C --> D{"precio >= 100?"}
+    D -->|Sí| E["descuento = precio * 0.15"]
+    D -->|No| F["descuento = precio * 0.05"]
+    E --> G["total = precio - descuento"]
+    F --> G
+    G --> H["Mostrar total"]
+    H --> I["Fin"]
+
+    style A fill:#ffcccc
+    style B fill:#cce5ff
+    style C fill:#cce5ff
+    style D fill:#ffffcc
+    style E fill:#ccffcc
+    style F fill:#ccffcc
+    style G fill:#cce5ff
+    style H fill:#d5ccff
+    style I fill:#ffcccc

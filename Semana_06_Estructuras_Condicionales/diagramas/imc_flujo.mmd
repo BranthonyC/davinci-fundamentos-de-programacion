@@ -1,0 +1,35 @@
+flowchart TD
+    A["Inicio<br/>Calculadora de IMC"] --> B["Leer peso en kg (string)"]
+    B --> C["peso = float(input)"]
+    C --> D["Leer estatura en m (string)"]
+    D --> E["estatura = float(input)"]
+    E --> F["imc = peso / estatura ** 2"]
+    F --> G{"imc < 18.5?"}
+    G -->|Sí| H["Bajo peso"]
+    G -->|No| I{"imc < 25?"}
+    I -->|Sí| J["Peso normal"]
+    I -->|No| K{"imc < 30?"}
+    K -->|Sí| L["Sobrepeso"]
+    K -->|No| M["Obesidad"]
+
+    H --> N["Mostrar categoría e IMC"]
+    J --> N
+    L --> N
+    M --> N
+    N --> O["Fin"]
+
+    style A fill:#ffcccc
+    style B fill:#cce5ff
+    style C fill:#cce5ff
+    style D fill:#cce5ff
+    style E fill:#cce5ff
+    style F fill:#cce5ff
+    style G fill:#ffffcc
+    style I fill:#ffffcc
+    style K fill:#ffffcc
+    style H fill:#ccffcc
+    style J fill:#ccffcc
+    style L fill:#ccffcc
+    style M fill:#ccffcc
+    style N fill:#d5ccff
+    style O fill:#ffcccc
