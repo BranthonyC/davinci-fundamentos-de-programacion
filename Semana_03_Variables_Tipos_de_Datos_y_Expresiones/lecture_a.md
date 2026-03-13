@@ -1,276 +1,277 @@
-# Clase A: Variables, Tipos de Datos y Asignación
+# Variables, Tipos de Datos y Expresiones
 
 ## ¿Qué es una Variable?
 
-Una **variable** es un espacio en la memoria de la computadora donde guardas información que tu programa puede usar y cambiar.
+Una **variable** es como una **carpeta etiquetada** donde guardas información.
 
-**Analogía:** Una caja etiquetada donde guardas algo. Puedes abrir la caja, mirar lo que hay, cambiarlo por otra cosa, etc.
+**Analogía de la obra:**
 
 ```
-┌─────────────────┐
-│ Variable: edad  │
-│ Valor: 25       │
-└─────────────────┘
+Tu escritorio en el sitio de obra:
+
+┌─────────────────────────┐
+│ Carpeta: "Dimensiones"  │
+│ Contenido: 10 m, 15 m   │
+└─────────────────────────┘
+
+┌─────────────────────────┐
+│ Carpeta: "Presupuesto"  │
+│ Contenido: 250,000 Q    │
+└─────────────────────────┘
+```
+
+En Python:
+
+```python
+dimensiones = [10, 15]  # Una lista
+presupuesto = 250000    # Un número
 ```
 
 ---
 
-## Nombres de Variables
-
-### Reglas en Python
-
-1. **Pueden contener:** letras, números, guiones bajos (_)
-2. **Deben comenzar con:** letra o guion bajo (_)
-3. **NO pueden comenzar con:** número
-4. **NO pueden ser:** palabras reservadas (if, for, while, etc.)
-5. **Case-sensitive:** `edad` es diferente de `Edad`
-
-### Ejemplos Válidos
+## Crear y Usar Variables
 
 ```python
-nombre = "Juan"
-edad = 25
-_privado = 100
-salario2023 = 2500
-mi_nombre_completo = "Juan García"
+# Crear una variable
+ancho = 10  # Asignar un valor
+
+# Usar la variable
+largo = 15
+area = ancho * largo
+
+# Mostrar
+print(f"Área: {area} m²")
 ```
 
-### Ejemplos Inválidos
+**Reglas para nombrar variables:**
+- Usa nombres **descriptivos** (no "x", usa "ancho")
+- Sin espacios (usa `ancho_lote` no `ancho lote`)
+- Sin números al inicio (no `2largo`)
+- Python es sensible a mayúsculas (`Ancho` ≠ `ancho`)
+
+---
+
+## Tipos de Datos: El Contenido de la Carpeta
+
+### 1. **int** (Entero)
+Números sin decimales.
 
 ```python
-2edad = 25          # ERROR: comienza con número
-edad-persona = 25   # ERROR: contiene guion regular
-mi edad = 25        # ERROR: contiene espacio
-if = 10             # ERROR: palabra reservada
+pisos = 5           # Número de pisos
+columnas = 20       # Número de columnas
+valor = -100        # Puede ser negativo
+```
+
+**Usos en ingeniería:**
+- Número de elementos (ladrillos, vigas, columnas)
+- Cantidades discretas
+- Años, meses
+
+### 2. **float** (Decimal)
+Números con decimales.
+
+```python
+largo = 10.5        # metros
+diametro = 0.30     # metros (columna)
+precio = 3500.75    # Quetzales
+```
+
+**Usos en ingeniería:**
+- Dimensiones (con precisión)
+- Áreas, volúmenes
+- Precios, costos
+- Resistencias (kg/cm², MPa)
+
+### 3. **str** (Texto)
+Texto entre comillas.
+
+```python
+proyecto = "Edificio Central"
+material = "Concreto f'c 210"
+ingeniero = "Carlos López"
+```
+
+**Usos en ingeniería:**
+- Nombres de proyectos
+- Tipos de materiales
+- Especificaciones
+- Direcciones
+
+### 4. **bool** (Booleano)
+Solo dos valores: `True` o `False`.
+
+```python
+cumple_norma = True      # El material cumple
+es_seguro = False        # No es seguro
+aprobado = True          # Inspección aprobada
+```
+
+**Usos en ingeniería:**
+- Verificaciones (¿cumple? ¿pasa? ¿es seguro?)
+- Banderas (sí/no)
+
+---
+
+## Ejemplo de Proyecto: Ficha Técnica
+
+Imagina que tienes un proyecto y necesitas almacenar todos sus datos:
+
+```python
+# ===== INFORMACIÓN DEL PROYECTO =====
+nombre_proyecto = "Urbanización El Sauce"       # str
+ubicacion = "Mixco, Guatemala"                  # str
+area_total = 5000.75                            # float (m²)
+numero_lotes = 50                               # int
+precio_por_m2 = 3500.0                          # float (Q)
+
+# ===== ESPECIFICACIONES TÉCNICAS =====
+concreto_minimo = 210                           # int (kg/cm²)
+cumple_norma = True                             # bool
+ingeniero_responsable = "Ing. María García"     # str
+
+# ===== CÁLCULOS =====
+precio_total = area_total * precio_por_m2
+area_por_lote = area_total / numero_lotes
+
+# ===== MOSTRAR FICHA =====
+print(f"Proyecto: {nombre_proyecto}")
+print(f"Ubicación: {ubicacion}")
+print(f"Área total: {area_total} m²")
+print(f"Número de lotes: {numero_lotes}")
+print(f"Área por lote: {area_por_lote:.2f} m²")
+print(f"Precio por m²: Q {precio_por_m2:,.2f}")
+print(f"Precio total: Q {precio_total:,.2f}")
+print(f"Cumple norma: {cumple_norma}")
+print(f"Ingeniero: {ingeniero_responsable}")
 ```
 
 ---
 
-## Asignación de Valores
+## Conversión Entre Tipos (Casting)
 
-El operador `=` **asigna** un valor a una variable.
-
-```python
-variable = valor
-```
-
-**Lee de derecha a izquierda:** "El valor de la derecha se asigna a la variable de la izquierda"
-
-### Ejemplos
+A veces necesitas convertir un tipo a otro:
 
 ```python
-x = 5           # x ahora contiene 5
-nombre = "Ana"  # nombre contiene el texto "Ana"
-pi = 3.14159    # pi contiene un número decimal
-activo = True   # activo contiene un booleano
-```
+# str → int/float
+valor_texto = "250"
+valor_numero = int(valor_texto)  # Ahora es 250 (int)
+print(valor_numero + 50)  # 300
 
-### Asignación Múltiple
+# float → int
+altura = 3.75
+altura_entera = int(altura)  # 3 (se trunca)
 
-```python
-a = b = c = 0    # Los tres contienen 0
+# int/float → str
+numero = 100
+texto = str(numero)  # "100"
+print("Cantidad: " + texto + " m")  # Concatenación
 
-x, y, z = 1, 2, 3  # x=1, y=2, z=3
-
-nombre, edad = "Carlos", 30  # nombre="Carlos", edad=30
+# Útil en input():
+ancho = float(input("Ancho (m): "))  # input() siempre devuelve str
 ```
 
 ---
 
-## Tipos de Datos Básicos en Python
+## Operadores con Diferentes Tipos
 
-### 1. Enteros (int)
-
-Números sin decimales, positivos o negativos.
-
-```python
-edad = 25
-temperatura = -5
-cantidad = 0
-año = 2026
-
-# Puedes verificar el tipo
-type(edad)  # <class 'int'>
-```
-
-### 2. Números Decimales (float)
-
-Números con punto decimal.
-
-```python
-altura = 1.75
-pi = 3.14159
-precio = 99.99
-temperatura = -2.5
-
-type(altura)  # <class 'float'>
-```
-
-**Nota:** Python usa punto (.) para decimales, no coma.
-
-### 3. Cadenas de Texto (str)
-
-Texto entre comillas simples o dobles.
-
-```python
-nombre = "Juan"
-apellido = 'García'
-mensaje = "Hola Mundo"
-vacio = ""  # cadena vacía
-
-type(nombre)  # <class 'str'>
-```
-
-### 4. Booleanos (bool)
-
-Verdadero o Falso.
-
-```python
-verdadero = True
-falso = False
-estoy_activo = True
-
-type(verdadero)  # <class 'bool'>
-```
-
----
-
-## La Función `type()`
-
-Para saber qué tipo de dato es una variable:
-
-```python
-x = 10
-type(x)  # <class 'int'>
-
-y = 3.14
-type(y)  # <class 'float'>
-
-nombre = "Ana"
-type(nombre)  # <class 'str'>
-
-bandera = True
-type(bandera)  # <class 'bool'>
-```
-
----
-
-## Conversión de Tipos
-
-Puedes convertir un tipo a otro:
-
-```python
-# Cadena a Entero
-texto = "25"
-numero = int(texto)  # numero es 25 (número)
-
-# Entero a Cadena
-numero = 42
-texto = str(numero)  # texto es "42" (cadena)
-
-# Cadena a Decimal
-texto = "3.14"
-decimal = float(texto)  # decimal es 3.14
-
-# Booleano a Entero
-verdad = True
-numero = int(verdad)  # numero es 1
-falso = False
-numero = int(falso)   # numero es 0
-```
-
----
-
-## Cambiar el Valor de una Variable
-
-Las variables NO son constantes. Puedes cambiar su valor:
-
-```python
-edad = 20
-print(edad)  # Imprime: 20
-
-edad = 21
-print(edad)  # Imprime: 21
-
-edad = edad + 1  # El lado derecho se calcula primero
-print(edad)  # Imprime: 22
-```
-
----
-
-## Operaciones con Variables
-
-### Con Números
+### Con números (int y float):
 
 ```python
 a = 10
 b = 3
 
-suma = a + b        # 13
-resta = a - b       # 7
-multiplicacion = a * b  # 30
-division = a / b    # 3.333...
-division_entera = a // b  # 3 (sin decimales)
-modulo = a % b      # 1 (residuo)
-potencia = a ** b   # 1000 (10 elevado a 3)
+a + b    # 13 (suma)
+a - b    # 7  (resta)
+a * b    # 30 (multiplicación)
+a / b    # 3.333... (división)
+a ** b   # 1000 (potencia: 10^3)
+a % b    # 1 (módulo: resto)
+a // b   # 3 (división entera)
 ```
 
-### Con Cadenas
+### Con texto (str):
 
 ```python
-nombre = "Juan"
-apellido = "García"
+material = "Concreto"
+especificacion = " f'c 210"
 
-nombre_completo = nombre + " " + apellido
-# Resultado: "Juan García"
+material + especificacion  # "Concreto f'c 210" (concatenación)
+material * 2               # "ConcrtoConcreto" (repetición)
+len(material)              # 8 (longitud)
+```
 
-saludo = "Hola " * 3
-# Resultado: "Hola Hola Hola "
+### Comparaciones (resultado: bool):
+
+```python
+10 > 5         # True
+10 == 10       # True (igualdad)
+10 != 5        # True (desigualdad)
+210 >= 210     # True (mayor o igual)
 ```
 
 ---
 
-## Buenas Prácticas
+## Prioridad de Operadores
 
-1. **Nombres significativos**
-   ```python
-   # Bueno
-   edad = 25
-   precio_producto = 99.99
-   
-   # Malo
-   e = 25
-   pp = 99.99
-   ```
+```
+1. Paréntesis ( )
+2. Potencias **
+3. *, /, //, %
+4. +, -
+5. Comparaciones (>, <, ==, etc.)
+```
 
-2. **Coherencia en nomenclatura**
-   ```python
-   # Snake_case (recomendado en Python)
-   mi_edad = 25
-   nombre_completo = "Juan García"
-   
-   # camelCase (usado en otros lenguajes)
-   miEdad = 25
-   nombreCompleto = "Juan García"
-   ```
+**Ejemplo:**
 
-3. **Un propósito por variable**
-   ```python
-   # Bueno - cada variable tiene un propósito
-   base = 5
-   altura = 10
-   area = base * altura
-   
-   # Confuso - variable con múltiples significados
-   x = 5  # ¿qué es x?
-   ```
+```python
+area = 10 + 5 * 3     # ¿10 + 15 = 25? O ¿(10+5)*3 = 45?
+                      # Respuesta: 25 (primero multiplica 5*3)
+
+area = (10 + 5) * 3   # Ahora: 15 * 3 = 45
+```
 
 ---
 
-## Próxima Clase B
+## Expresiones Útiles en Ingeniería
 
-- Expresiones aritméticas complejas
-- Operador de precedencia
-- Entrada/Salida de datos con `input()` y `print()`
-- f-strings para formateo
+```python
+# Calcular área de un rectángulo
+ancho = 10.5
+largo = 15.25
+area = ancho * largo
+print(f"Área: {area:.2f} m²")
+
+# Calcular presupuesto
+items = 100
+costo_unitario = 50.0
+subtotal = items * costo_unitario
+iva = subtotal * 0.12
+total = subtotal + iva
+print(f"Subtotal: Q {subtotal:,.2f}")
+print(f"IVA: Q {iva:,.2f}")
+print(f"Total: Q {total:,.2f}")
+
+# Calcular factor de seguridad
+carga_actuante = 50000  # kg
+capacidad = 75000       # kg
+factor_seguridad = capacidad / carga_actuante
+print(f"Factor de seguridad: {factor_seguridad:.2f}")
+```
+
+---
+
+## Resumen
+
+- ✓ Una **variable** = carpeta etiquetada con datos
+- ✓ **Tipos de datos:** int (enteros), float (decimales), str (texto), bool (verdadero/falso)
+- ✓ **Nombres descriptivos** hacen el código legible
+- ✓ Puedes **convertir tipos** con int(), float(), str()
+- ✓ **Operadores** funcionan diferente según el tipo
+- ✓ **Prioridad** importa: *, /, +, - (como matemática)
+
+---
+
+## Próxima Clase
+
+Aprenderemos a **obtener datos del usuario** con `input()` y hacer **decisiones** con `if/else`.
 

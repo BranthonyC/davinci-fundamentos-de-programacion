@@ -1,177 +1,84 @@
-# Clase A: Ciclo while - Repetición Controlada
+# Ciclo While: Repetir Mientras Sea Verdadero
 
-## ¿Qué es un Ciclo?
+## Concepto
 
-Un ciclo (loop) repite un bloque de código mientras una condición sea verdadera.
+Repite un bloque de código MIENTRAS una condición sea verdadera.
 
-**Analogía:** Lavadora
-
-```
-MIENTRAS la ropa esté sucia
-  REPETIR lavar
+```python
+while condicion:
+    # código que se repite
 ```
 
 ---
 
-## Ciclo while
-
-### Sintaxis
+## Ejemplo Simple
 
 ```python
-while condición:
-    # instrucciones que se repiten
-```
-
-### Ejemplo Simple
-
-```python
-contador = 1
-
-while contador <= 5:
+contador = 0
+while contador < 5:
     print(f"Contador: {contador}")
     contador = contador + 1
-
-print("Fin del ciclo")
 ```
 
-**Salida:**
+**Output:**
 ```
+Contador: 0
 Contador: 1
 Contador: 2
 Contador: 3
 Contador: 4
-Contador: 5
-Fin del ciclo
 ```
 
 ---
 
-## Variables de Control
-
-### Contador
-
-Aumenta en cada iteración:
+## Aplicación Ingenieril: Acumulador de Costos
 
 ```python
-contador = 0
-while contador < 3:
-    print(f"Iteración {contador}")
-    contador += 1
+total = 0
+while True:
+    precio = float(input("Precio (0 para terminar): "))
+    
+    if precio == 0:
+        break  # Salir del ciclo
+    
+    total = total + precio
+
+print(f"Total: Q {total:,.2f}")
 ```
-
-### Acumulador
-
-Suma valores:
-
-```python
-suma = 0
-numero = 1
-
-while numero <= 5:
-    suma = suma + numero
-    numero += 1
-
-print(f"Suma: {suma}")  # 15
-```
-
----
-
-## Peligro: Infinito Loop
-
-**ADVERTENCIA:** Si la condición nunca se vuelve falsa, el ciclo nunca termina.
-
-```python
-# CICLO INFINITO - NO EJECUTAR
-contador = 1
-while contador > 0:
-    print(contador)
-    # contador nunca disminuye
-```
-
-Para detenerlo: presiona Ctrl+C
-
----
-
-## break y continue
-
-### break - Salir del Ciclo
-
-```python
-numero = 0
-while numero < 10:
-    if numero == 5:
-        break  # Sale del ciclo
-    print(numero)
-    numero += 1
-
-print("Fin")
-```
-
-**Salida:** 0, 1, 2, 3, 4, Fin
-
-### continue - Saltar Iteración
-
-```python
-numero = 0
-while numero < 5:
-    numero += 1
-    if numero == 3:
-        continue  # Salta a la siguiente
-    print(numero)
-```
-
-**Salida:** 1, 2, 4, 5
 
 ---
 
 ## Validación de Entrada
 
-Ciclo while para asegurar entrada válida:
-
 ```python
-edad = -1
+while True:
+    diametro = float(input("Diámetro (m): "))
+    
+    if diametro > 0:  # Solo acepta positivos
+        break  # Sale si es válido
+    
+    print("Error: Diámetro debe ser positivo")
 
-while edad < 0 or edad > 150:
-    edad = int(input("Ingresa edad (0-150): "))
-
-print(f"Edad válida: {edad}")
+print(f"Diámetro válido: {diametro} m")
 ```
 
 ---
 
-## Ciclo de Menú
+## Acumulador y Contador
 
 ```python
-opcion = 0
+# Verificar N muestras de concreto
+contador = 0
+aprobadas = 0
 
-while opcion != 4:
-    print("\n=== MENÚ ===")
-    print("1. Ver datos")
-    print("2. Guardar datos")
-    print("3. Eliminar datos")
-    print("4. Salir")
+while contador < 3:
+    f_c = float(input(f"Muestra {contador+1}, f'c: "))
     
-    opcion = int(input("Elige: "))
+    if f_c >= 210:
+        aprobadas = aprobadas + 1
     
-    if opcion == 1:
-        print("Viendo datos...")
-    elif opcion == 2:
-        print("Guardando datos...")
-    elif opcion == 3:
-        print("Eliminando datos...")
-    elif opcion == 4:
-        print("Hasta luego!")
+    contador = contador + 1
+
+print(f"Aprobadas: {aprobadas} de 3")
 ```
-
----
-
-## Resumen
-
-| Concepto | Uso |
-|----------|-----|
-| while | Repetir mientras condición sea verdadera |
-| contador | Variable que aumenta |
-| acumulador | Variable que suma |
-| break | Salir del ciclo |
-| continue | Saltar a siguiente iteración |
 

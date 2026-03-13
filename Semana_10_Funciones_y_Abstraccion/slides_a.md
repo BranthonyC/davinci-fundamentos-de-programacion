@@ -1,167 +1,149 @@
-# Diapositivas: Funciones y Abstracción - Semana 10
+# Diapositivas - Semana 10 Clase A: Funciones
 
-## Diapositiva 1: ¿Por Qué Funciones?
+## Diapositiva 1: Portada
 ```
-Problema: Código repetido
-Solución: Funciones (reutilización)
-
-def calcular_promedio(cal1, cal2, cal3):
-    return (cal1 + cal2 + cal3) / 3
-
-# Usa muchas veces
-p1 = calcular_promedio(85, 90, 78)
-p2 = calcular_promedio(92, 88, 95)
+┌─────────────────────────────────────────────┐
+│      SEMANA 10 - FUNCIONES Y ABSTRACCIÓN    │
+│                                             │
+│  "Las funciones = Fórmulas reutilizables"  │
+└─────────────────────────────────────────────┘
 ```
 
----
-
-## Diapositiva 2: Analogía - Función como Receta
+## Diapositiva 2: El Problema
 ```
-Receta de Pizza:
+TAREA: Calcular volumen de 50 cilindros diferentes
 
-Ingredientes = PARÁMETROS
-- Harina
-- Tomate
-- Queso
+SIN FUNCIÓN:
+┌──────────────────────────┐
+│ volumen1 = 3.14 * r1² * h1
+│ volumen2 = 3.14 * r2² * h2
+│ volumen3 = 3.14 * r3² * h3
+│ ...  (50 veces)
+│ volumen50 = 3.14 * r50² * h50
+│
+│ = 150 líneas de código repetido
+└──────────────────────────┘
 
-Instrucciones = CUERPO
-
-Pizza terminada = RETORNO (return)
-```
-
----
-
-## Diapositiva 3: Sintaxis Básica
-```python
-def nombre_funcion(parámetros):
-    """Docstring: qué hace"""
-    # cuerpo de la función
-    return valor
-```
-
-Ejemplo:
-```python
-def sumar(a, b):
-    """Suma dos números"""
-    return a + b
+CON FUNCIÓN:
+┌────────────────────────────────────┐
+│ def volumen(r, h):                 │
+│     return 3.14159 * r**2 * h      │
+│                                    │
+│ for i in range(50):                │
+│     vol = volumen(radios[i], altos[i])
+│                                    │
+│ = 6 líneas elegantes
+└────────────────────────────────────┘
 ```
 
----
-
-## Diapositiva 4: Partes de una Función
+## Diapositiva 3: Anatomía de Función
 ```
-┌─────────────────────────────────────┐
-│ def sumar(a, b):                    │ ← Definición
-│     """Suma a + b"""                │ ← Docstring
-│     resultado = a + b               │ ← Cuerpo
-│     return resultado                │ ← Retorno
-└─────────────────────────────────────┘
+def volumen_cilindro(radio, altura):
+    """Calcula volumen de cilindro."""
+    return math.pi * (radio ** 2) * altura
 
-suma = sumar(5, 3)  ← Llamada
-print(suma)         ← Resultado: 8
+ ↓         ↓         ↓          ↓
+palabra   nombre    parámetros  cuerpo
+clave     función
 ```
 
----
+## Diapositiva 4: Parámetros y Return
+```
+PARÁMETROS = Entrada (lo que la función RECIBE)
+RETURN = Salida (lo que la función DEVUELVE)
 
-## Diapositiva 5: Ejemplos de Funciones
-```python
-# Sin parámetros
-def obtener_bienvenida():
-    return "Bienvenido"
+def area_rectangulo(base, altura):  ← PARÁMETROS
+    """Calcula área."""
+    area = base * altura
+    return area                      ← RETURN
 
-# Con un parámetro
-def duplicar(n):
-    return n * 2
-
-# Con múltiples parámetros
-def area_rectangulo(ancho, alto):
-    return ancho * alto
-
-# Con múltiples retornos
-def obtener_datos():
-    return "Juan", 25
+area = area_rectangulo(10, 5)  ← Llamar con argumentos
+# area = 50
 ```
 
----
-
-## Diapositiva 6: Parámetros vs Argumentos
+## Diapositiva 5: Ventaja Mayor
 ```
-Definición:
-def saludar(nombre):     ← 'nombre' es PARÁMETRO
-    return f"Hola, {nombre}"
+SIN FUNCIÓN: Cambiar fórmula = cambiar en 50 lugares
+CON FUNCIÓN: Cambiar fórmula = cambiar en 1 lugar
 
-Llamada:
-saludar("Juan")          ← "Juan" es ARGUMENTO
-```
+Antes:
+def volumen(r, h):
+    return 3.14159 * r**2 * h  ← Solo aquí
 
----
-
-## Diapositiva 7: Valor de Retorno
-```python
-# Retorna un valor
-def obtener_edad():
-    return 25
-
-edad = obtener_edad()
-print(edad)  # 25
-
-# Retorna múltiples
-def obtener_datos():
-    return "Juan", 25
-
-nombre, edad = obtener_datos()
-
-# Sin retorno (None)
-def solo_imprimir():
-    print("Hola")
-
-resultado = solo_imprimir()
-print(resultado)  # None
+Ahora todas las 50 llamadas usan la nueva fórmula
 ```
 
----
-
-## Diapositiva 8: Docstrings - Documentación
-```python
-def calcular_imc(peso, altura):
+## Diapositiva 6: Docstring (Documentación)
+```
+def area_trapecio(b1, b2, altura):
     """
-    Calcula el Índice de Masa Corporal.
+    Calcula área de trapecio.
+    Fórmula: A = ((b1+b2)/2) × h
     
-    Parámetros:
-        peso: kg
-        altura: metros
+    Args:
+        b1: base mayor (m)
+        b2: base menor (m)
+        altura: altura (m)
     
-    Retorna:
-        IMC (float)
+    Returns:
+        float: área en m²
     """
-    return peso / (altura ** 2)
+    return ((b1 + b2) / 2) * altura
+
+← Esto es ESPECIFICACIÓN DE INGENIERÍA
 ```
 
----
+## Diapositiva 7: Biblioteca de Funciones
+```
+"Biblioteca Civil"
 
-## Diapositiva 9: Funciones Matemáticas
-```python
-def maximo(a, b):
-    if a > b:
-        return a
-    else:
-        return b
+area_rectangulo(b, h)
+area_circulo(r)
+area_trapecio(b1, b2, h)
+volumen_cilindro(r, h)
+peso_concreto(vol_m3, densidad=2400)
+costo_material(vol_m3, precio)
 
-def minimo(a, b):
-    return b if b < a else a
-
-def valor_absoluto(n):
-    return n if n >= 0 else -n
+→ Una función para cada cálculo común
+→ Reutilizar en TODOS los proyectos
 ```
 
----
-
-## Diapositiva 10: Ventajas de Funciones
+## Diapositiva 8: Valores por Defecto
 ```
-✓ Reutilización
-✓ Claridad del código
-✓ Mantenibilidad
-✓ Modularidad
-✓ Fácil de probar
+def costo_concreto(volumen, precio_m3=1500):
+    return volumen * precio_m3
+
+# Sin especificar precio (usa default 1500)
+costo1 = costo_concreto(5)  → Q 7,500
+
+# Especificando precio diferente
+costo2 = costo_concreto(5, 1800)  → Q 9,000
 ```
 
+## Diapositiva 9: Comparación Código
+```
+SEMANA 9 (Sin funciones):
+═════════════════════════
+volumen = 0.3 * 0.3 * 3.2
+peso = volumen * 2400
+costo = volumen * 1500
+...
+
+SEMANA 10 (Con funciones):
+═════════════════════════
+volumen = volumen_columna(0.3, 3.2)
+peso = peso_concreto(volumen)
+costo = costo_concreto(volumen)
+...
+
+← Más limpio, profesional, mantenible
+```
+
+## Diapositiva 10: Próxima Clase
+```
+Clase B: Funciones más complejas
+  • Múltiples parámetros
+  • Return múltiple
+  • Scope de variables
+  • Funciones que llaman otras funciones
+```

@@ -1,139 +1,102 @@
-# Diapositivas: Variables, Tipos de Datos y Asignación
-
-## Diapositiva 1: Título
-**Variables, Tipos de Datos y Asignación**
-- Universidad Da Vinci de Guatemala
-- Fundamentos de Programación 1
-- Semana 3, Clase A
+# Diapositivas: Variables y Tipos de Datos
 
 ---
 
-## Diapositiva 2: ¿Qué es una Variable?
+## Diapositiva 1: Variable = Carpeta Etiquetada
+
 ```
-Una caja etiquetada en la memoria
-
-┌──────────────┐
-│ edad = 25    │
-└──────────────┘
-
-Puedes:
-- Crear variables
-- Guardar valores
-- Cambiar valores
-- Usar valores
+Sin variables:           Con variables:
+10 * 15 = 150           ancho = 10
+                        largo = 15
+Difícil de leer          area = ancho * largo
+No reutilizable         
+                        Claro
+                        Reutilizable
 ```
 
 ---
 
-## Diapositiva 3: Reglas de Nombres
-```
-✓ Pueden comenzar con: letra o _
-✓ Pueden contener: letras, números, _
-✓ Son case-sensitive: edad ≠ Edad
+## Diapositiva 2: Tipos de Datos
 
-✗ NO comienzan con número: 2edad
-✗ NO contienen espacios: mi edad
-✗ NO son palabras reservadas: if, for
+```
+int     → 5, 100, -30           (números enteros)
+float   → 3.5, 10.25, -0.5      (números decimales)
+str     → "Concreto", "210kg"   (texto)
+bool    → True, False            (sí/no)
 ```
 
 ---
 
-## Diapositiva 4: Asignación
+## Diapositiva 3: Ejemplos en Ingeniería
+
 ```
-variable = valor
-
-Lee de DERECHA A IZQUIERDA:
-El valor se ASIGNA a la variable
-
-edad = 25
-nombre = "Juan"
-altura = 1.75
-activo = True
+pisos = 5                    # int
+diametro = 0.30              # float (metros)
+proyecto = "Edificio Central" # str
+cumple_norma = True          # bool
 ```
 
 ---
 
-## Diapositiva 5: Tipos de Datos - int
+## Diapositiva 4: Operadores
+
 ```
-ENTEROS (int)
-
-edad = 25
-temperatura = -5
-cantidad = 0
-
-type(edad) → <class 'int'>
-
-Operaciones: +, -, *, /, //, %, **
+Suma:     10 + 5 = 15
+Resta:    10 - 5 = 5
+Producto: 10 * 5 = 50
+División: 10 / 5 = 2.0
+Potencia: 2 ** 3 = 8
 ```
 
 ---
 
-## Diapositiva 6: Tipos de Datos - float
+## Diapositiva 5: Prioridad de Operadores
+
 ```
-DECIMALES (float)
+1. ( )
+2. **
+3. *, /
+4. +, -
 
-altura = 1.75
-pi = 3.14159
-precio = 99.99
-
-type(altura) → <class 'float'>
-
-Python usa PUNTO para decimales
-```
-
----
-
-## Diapositiva 7: Tipos de Datos - str
-```
-CADENAS (str)
-
-nombre = "Juan"
-apellido = 'García'
-mensaje = "Hola Mundo"
-
-type(nombre) → <class 'str'>
-
-Pueden usar "comillas dobles" o 'simples'
+Ejemplo:
+2 + 3 * 4 = ?
+Primero: 3 * 4 = 12
+Luego: 2 + 12 = 14
 ```
 
 ---
 
-## Diapositiva 8: Tipos de Datos - bool
+## Diapositiva 6: Conversión de Tipos
+
 ```
-BOOLEANOS (bool)
-
-verdadero = True
-falso = False
-estoy_activo = True
-
-type(verdadero) → <class 'bool'>
-
-Solo dos valores: True o False
+"100" (texto)   → int("100") → 100 (número)
+3.14 (decimal)  → int(3.14) → 3 (entero)
+100 (número)    → str(100) → "100" (texto)
 ```
 
 ---
 
-## Diapositiva 9: Función type()
-```
-Para saber el tipo de una variable:
+## Diapositiva 7: input() - Obtener Datos del Usuario
 
-type(25)        → <class 'int'>
-type(3.14)      → <class 'float'>
-type("hola")    → <class 'str'>
-type(True)      → <class 'bool'>
+```python
+edad = input("¿Cuántos años? ")
+# Usuario escribe: 25
+# edad = "25" (texto)
+
+# Convertir:
+edad = int(edad)  # Ahora edad = 25 (número)
 ```
 
 ---
 
-## Diapositiva 10: Conversión de Tipos
-```
-int()   - convertir a entero
-float() - convertir a decimal
-str()   - convertir a cadena
-bool()  - convertir a booleano
+## Diapositiva 8: f-strings - Formato Profesional
 
-int("25")      → 25
-float("3.14")  → 3.14
-str(100)       → "100"
+```
+Sin formato:    3500.5
+Con formato:    Q 3,500.50
+
+print(f"Precio: {precio:,.2f} Q")
+       ↑        ↑       ↑↑↑↑
+       formato  variable .2f = 2 decimales
 ```
 

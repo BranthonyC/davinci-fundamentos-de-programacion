@@ -1,31 +1,17 @@
-# Reto Clase B - Semana 7 - Adivina Mi Número
+# Reto: Verificador de Muestras
 
-## Descripción
-
-Juego: computer "piensa" en un número (1-100), 
-usuario adivina con pistas.
-
-Aprenderemos while con condición de salida.
-
-## Solución
+Verificar 3 muestras de concreto
 
 ```python
-import random
+contador = 0
+aprobadas = 0
 
-numero_secreto = random.randint(1, 100)
-adivinanzas = 0
-adivinado = False
+while contador < 3:
+    f_c = float(input(f"Muestra {contador+1}: "))
+    if f_c >= 210:
+        aprobadas += 1
+    contador += 1
 
-while not adivinado:
-    intento = int(input("Adivina el número (1-100): "))
-    adivinanzas += 1
-    
-    if intento < numero_secreto:
-        print("El número es MAYOR")
-    elif intento > numero_secreto:
-        print("El número es MENOR")
-    else:
-        print(f"¡Correcto! Te tomó {adivinanzas} intentos")
-        adivinado = True
+print(f"Aprobadas: {aprobadas}/3")
 ```
 

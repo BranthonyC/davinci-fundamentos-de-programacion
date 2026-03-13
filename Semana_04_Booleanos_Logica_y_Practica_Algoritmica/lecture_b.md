@@ -1,220 +1,199 @@
-# Clase B: Práctica Algorítmica y Preparación para Primer Parcial
+# Estructuras Condicionales: if/elif/else
 
-## Introducción
+## Objetivo
 
-Esta clase es práctica intensiva. Resolveremos problemas que integran conceptos de semanas 1-4:
-- Algoritmos y pseudocódigo
-- Variables y tipos de datos
-- Expresiones aritméticas
-- Operadores de comparación y lógica
+Usar booleanos para **tomar decisiones** en el código: si X es verdadero, haz A; si no, haz B.
 
 ---
 
-## Ejercicio 1: Determinar Mayor de 3 Números
-
-### Pseudocódigo
-
-```
-ALGORITMO Mayor3
-  LEER a, b, c
-  mayor = a
-  SI b > mayor ENTONCES mayor = b
-  SI c > mayor ENTONCES mayor = c
-  ESCRIBIR mayor
-FIN
-```
-
-### Código Python
+## if: Si es verdadero...
 
 ```python
-a = int(input("Número 1: "))
-b = int(input("Número 2: "))
-c = int(input("Número 3: "))
+if condicion:
+    # hacer esto si es verdadero
+```
 
-mayor = a
-if b > mayor:
-    mayor = b
-if c > mayor:
-    mayor = c
+**Ejemplo:**
 
-print(f"El mayor es: {mayor}")
+```python
+f_c = 215
+if f_c >= 210:
+    print("APROBADO")
 ```
 
 ---
 
-## Ejercicio 2: Validar Rango de Edad
-
-### Problema
-
-Verifica si una persona puede entrar a un evento (18-65 años).
-
-### Código Python
+## else: Si no es verdadero...
 
 ```python
-edad = int(input("¿Tu edad? "))
-
-puede_entrar = (edad >= 18) and (edad <= 65)
-
-if puede_entrar:
-    print("Puedes entrar al evento")
+if condicion:
+    # hacer si es verdadero
 else:
-    if edad < 18:
-        print("Eres muy joven")
+    # hacer si es falso
+```
+
+**Ejemplo:**
+
+```python
+f_c = 200
+if f_c >= 210:
+    print("APROBADO")
+else:
+    print("RECHAZADO")
+```
+
+---
+
+## elif: Múltiples condiciones
+
+```python
+if condicion1:
+    # hacer esto
+elif condicion2:
+    # hacer esto (si condicion1 falsa)
+elif condicion3:
+    # hacer esto (si 1 y 2 falsas)
+else:
+    # hacer esto (todas falsas)
+```
+
+**Ejemplo: Clasificar Suelo**
+
+```python
+indice_plasticidad = 20
+
+if indice_plasticidad < 15:
+    tipo_suelo = "Arena"
+elif indice_plasticidad < 30:
+    tipo_suelo = "Limo"
+else:
+    tipo_suelo = "Arcilla"
+
+print(f"Tipo de suelo: {tipo_suelo}")
+```
+
+---
+
+## Ejemplo Ingenieril Completo: Clasificador de Concreto
+
+```python
+f_c = float(input("f'c (kg/cm²): "))
+
+if f_c < 175:
+    clasificacion = "Bajo"
+    uso = "No recomendado para estructura"
+elif f_c < 210:
+    clasificacion = "Estándar"
+    uso = "Estructuras simples, vivienda"
+elif f_c < 280:
+    clasificacion = "Intermedio"
+    uso = "Edificios medianos"
+elif f_c < 350:
+    clasificacion = "Alto"
+    uso = "Estructuras especiales, puentes"
+else:
+    clasificacion = "Muy Alto"
+    uso = "Aplicaciones especializadas"
+
+print(f"Clasificación: {clasificacion}")
+print(f"Uso recomendado: {uso}")
+```
+
+---
+
+## Anidamiento: if dentro de if
+
+```python
+if es_seguro:
+    if cumple_norma:
+        print("PROYECTO APROBADO")
     else:
-        print("Superaste la edad máxima")
-```
-
----
-
-## Ejercicio 3: Categoría de IMC
-
-### Problema
-
-Calcula IMC y determina categoría.
-
-### Código Python
-
-```python
-peso = float(input("Peso (kg): "))
-altura = float(input("Altura (m): "))
-
-imc = peso / (altura ** 2)
-
-if imc < 18.5:
-    categoria = "Bajo peso"
-elif imc < 25:
-    categoria = "Peso normal"
-elif imc < 30:
-    categoria = "Sobrepeso"
+        print("REVISAR NORMAS")
 else:
-    categoria = "Obesidad"
-
-print(f"Tu IMC: {imc:.2f}")
-print(f"Categoría: {categoria}")
+    print("RECHAZADO POR SEGURIDAD")
 ```
 
 ---
 
-## Ejercicio 4: Número Divisible
-
-### Problema
-
-Verifica si un número es divisible por 2, 3, 5 o todos.
-
-### Código Python
+## Ejemplo: Verificador de Carga Completo
 
 ```python
-numero = int(input("Número: "))
+print("=== VERIFICADOR DE CARGA ===\n")
 
-es_par = numero % 2 == 0
-es_div_3 = numero % 3 == 0
-es_div_5 = numero % 5 == 0
+carga = float(input("Carga actuante (kg): "))
+capacidad = float(input("Capacidad (kg): "))
+fs_minimo = 1.5
 
-if es_par:
-    print("Es divisible por 2")
+factor_seguridad = capacidad / carga
 
-if es_div_3:
-    print("Es divisible por 3")
+print(f"\nFactor de seguridad: {factor_seguridad:.2f}")
 
-if es_div_5:
-    print("Es divisible por 5")
-
-if es_par and es_div_3 and es_div_5:
-    print("¡Es divisible por 2, 3 y 5!")
-```
-
----
-
-## Ejercicio 5: Nota de Examen
-
-### Problema
-
-Calcula letra de calificación basada en porcentaje.
-
-### Código Python
-
-```python
-porcentaje = float(input("Porcentaje (0-100): "))
-
-if porcentaje >= 90:
-    letra = "A"
-elif porcentaje >= 80:
-    letra = "B"
-elif porcentaje >= 70:
-    letra = "C"
-elif porcentaje >= 60:
-    letra = "D"
+if factor_seguridad >= fs_minimo:
+    if factor_seguridad >= 2.0:
+        print("✓ MUY SEGURO")
+    elif factor_seguridad >= 1.5:
+        print("✓ SEGURO")
+    else:
+        print("⚠ MARGINAL")
 else:
-    letra = "F"
-
-print(f"Tu calificación: {letra}")
+    deficit = carga - (capacidad / fs_minimo)
+    print(f"✗ NO CUMPLE")
+    print(f"Aumentar capacidad en: {deficit:,.0f} kg")
 ```
 
 ---
 
-## Consejos para el Parcial
+## Sintaxis Correcta: Indentación (sangría)
 
-1. **Lee el problema completamente** antes de escribir código
-2. **Diseña pseudocódigo primero** - claridad antes que código
-3. **Identifica entrada y salida** - qué necesitas y qué entregas
-4. **Prueba con valores específicos** - casos normales, límite, error
-5. **Usa nombres descriptivos** - `edad` es mejor que `e`
-6. **Comenta código complejo** - explica la lógica
-7. **Verifica operadores** - `=` es asignación, `==` es comparación
+**IMPORTANTE:** Python usa la **indentación** (espacios) para definir bloques.
 
----
-
-## Preguntas Frecuentes para Examen
-
-**P: ¿Cuál es la diferencia entre = y ==?**
-A: `=` asigna valor, `==` compara.
-
-**P: ¿Qué retorna `input()`?**
-A: Siempre retorna una cadena (str), debe convertirse si necesitas número.
-
-**P: ¿Cómo se usa `and` vs `or`?**
-A: `and` requiere ambas verdaderas, `or` al menos una verdadera.
-
-**P: ¿Cuál es el orden de precedencia?**
-A: `**` → `*/%` → `+-` → comparaciones → `not` → `and` → `or`
-
----
-
-## Mini Quiz de Repaso
-
-### Pregunta 1
-¿Cuál es el resultado?
 ```python
-resultado = 5 + 3 * 2
+# CORRECTO
+if f_c >= 210:
+    print("OK")
+else:
+    print("NO")
+
+# INCORRECTO (error de indentación)
+if f_c >= 210:
+print("OK")  # ← SIN SANGRÍA
 ```
-A) 16  B) 11  C) 13  D) 8
-
-**Respuesta: B) 11** (3*2=6, 5+6=11)
-
-### Pregunta 2
-¿Cuál es el tipo?
-```python
-x = int(input("Número: "))
-```
-A) str  B) int  C) float  D) bool
-
-**Respuesta: B) int**
-
-### Pregunta 3
-¿Verdadero o Falso?
-```python
-(5 > 3) and (2 < 1)
-```
-A) True  B) False
-
-**Respuesta: B) False** (True and False = False)
 
 ---
 
-## Próxima Semana
+## Condiciones Complejas
 
-**Semana 5: Programación Secuencial**
-- Problemas del mundo real
-- Metodología de resolución
-- Casos prácticos
+```python
+# AND
+if capacidad >= carga and factor_seguridad >= 1.5:
+    print("PASA")
+
+# OR
+if tipo_suelo == "Arena" or tipo_suelo == "Grava":
+    print("Buen suelo de cimentación")
+
+# NOT
+if not es_lluvioso:
+    print("Buenas condiciones para construir")
+
+# Combinadas
+if (carga_ok and factor_ok) and not tiene_grietas:
+    print("APROBADO")
+```
+
+---
+
+## Resumen
+
+- ✓ **if:** ejecuta si verdadero
+- ✓ **else:** ejecuta si falso
+- ✓ **elif:** múltiples condiciones
+- ✓ **Indentación:** Python usa espacios para bloques
+- ✓ **Condiciones complejas:** and, or, not
+
+---
+
+## Próxima Clase
+
+**Ciclos:** repetir código múltiples veces con while y for.
 

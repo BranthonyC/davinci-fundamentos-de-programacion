@@ -1,223 +1,227 @@
-# Clase A: Booleanos, Operadores de Comparación y Lógica
+# Booleanos y Lógica: Las Decisiones del Ingeniero
 
-## Tipo Booleano
+## Objetivo
 
-En Python, el tipo `bool` tiene exactamente dos valores:
+Entender cómo Python **verifica condiciones** (verdadero/falso) para tomar decisiones.
+
+---
+
+## Booleano: Verdadero o Falso
+
+Un booleano (`bool`) es un tipo de dato con solo **dos valores posibles:**
 
 ```python
-verdadero = True
-falso = False
+True   # Verdadero
+False  # Falso
 ```
 
-**Nota:** True y False son palabras reservadas con mayúsculas iniciales.
+**En ingeniería, siempre hay verificaciones:**
+- ¿Cumple la norma? SÍ/NO
+- ¿Aguanta la carga? SÍ/NO
+- ¿Es seguro? SÍ/NO
+- ¿Pasa la inspección? SÍ/NO
 
 ---
 
 ## Operadores de Comparación
 
-Comparan dos valores y retornan un booleano.
+Estos devuelven `True` o `False`:
 
-### Los 6 Operadores
+| Operador | Significado | Ejemplo | Resultado |
+|---|---|---|---|
+| `==` | Igual a | `10 == 10` | `True` |
+| `!=` | No igual a | `10 != 5` | `True` |
+| `>` | Mayor que | `10 > 5` | `True` |
+| `<` | Menor que | `10 < 5` | `False` |
+| `>=` | Mayor o igual | `10 >= 10` | `True` |
+| `<=` | Menor o igual | `5 <= 10` | `True` |
 
-```python
-# 1. Igual a
-5 == 5       # True
-5 == 3       # False
+---
 
-# 2. No igual a
-5 != 3       # True
-5 != 5       # False
-
-# 3. Menor que
-5 < 10       # True
-5 < 3        # False
-
-# 4. Mayor que
-5 > 3        # True
-5 > 10       # False
-
-# 5. Menor o igual a
-5 <= 5       # True
-5 <= 3       # False
-
-# 6. Mayor o igual a
-5 >= 3       # True
-5 >= 10      # False
-```
-
-### Advertencia: == vs =
+## Ejemplo Ingenieril: Verificar Concreto
 
 ```python
-# = (asignación): guarda un valor
-x = 5
+f_c_medido = 215  # kg/cm²
+f_c_minimo = 210  # kg/cm²
 
-# == (comparación): compara valores
-if x == 5:
-    print("x es igual a 5")
+cumple = f_c_medido >= f_c_minimo
+print(cumple)  # True
 
-# Confundir es un ERROR muy común
+if cumple:
+    print("APROBADO")
+else:
+    print("RECHAZADO")
 ```
 
 ---
 
-## Operadores Lógicos
+## Operadores Lógicos: AND, OR, NOT
 
-Combinan expresiones booleanas.
+Permiten **combinar condiciones**:
 
-### AND (Y)
-
-Retorna True si AMBAS son verdaderas.
+### 1. AND (y) - AMBAS deben ser verdaderas
 
 ```python
-# Tabla de verdad
-True and True    # True
-True and False   # False
-False and True   # False
-False and False  # False
+edad = 30
+experiencia = 5
 
-# Ejemplo práctica
-edad = 20
-tiene_licencia = True
-
-puede_conducir = (edad >= 18) and tiene_licencia
+# Ambas condiciones deben cumplirse
+puede_firmar_planos = (edad >= 25) and (experiencia >= 3)
 # True and True = True
 ```
 
-### OR (O)
-
-Retorna True si AL MENOS una es verdadera.
-
+**Aplicación ingenieril:**
 ```python
-# Tabla de verdad
-True or True     # True
-True or False    # True
-False or True    # True
-False or False   # False
+carga_ok = carga_actuante <= capacidad
+factor_ok = factor_seguridad >= 1.5
 
-# Ejemplo
-es_estudiante = True
-es_jubilado = False
-
-paga_menos = es_estudiante or es_jubilado
-# True or False = True
+es_seguro = carga_ok and factor_ok
 ```
 
-### NOT (NO)
-
-Invierte el valor.
+### 2. OR (o) - AL MENOS UNA debe ser verdadera
 
 ```python
-not True   # False
-not False  # True
+# Si el concreto es de 210 O 280, es aceptable
+f_c = 280
+aceptable = (f_c == 210) or (f_c == 280)
+# False or True = True
+```
 
-# Ejemplo
-es_fin_semana = False
-es_laboral = not es_fin_semana
-# not False = True
+### 3. NOT (no) - Invierte la condición
+
+```python
+aprobado = True
+rechazado = not aprobado  # False
 ```
 
 ---
 
-## Precedencia: Comparación y Lógica
+## Tabla de Verdad
+
+| A | B | A and B | A or B | not A |
+|---|---|---------|--------|-------|
+| T | T | T | T | F |
+| T | F | F | T | F |
+| F | T | F | T | T |
+| F | F | F | F | T |
+
+---
+
+## Ejemplo Completo: Inspector de Columna
+
+```python
+# Datos
+carga_actuante = 50000      # kg
+capacidad_columna = 75000   # kg
+factor_seguridad_min = 1.5
+diametro = 0.35             # metros
+f_c = 210                   # kg/cm²
+
+# Cálculos
+factor_real = capacidad_columna / carga_actuante
+area_minima_requerida = 250  # cm² (ejemplo)
+
+# Verificaciones
+carga_ok = carga_actuante <= capacidad_columna
+factor_ok = factor_real >= factor_seguridad_min
+diametro_ok = diametro >= 0.30
+resistencia_ok = f_c >= 210
+
+# Decisión global
+es_seguro = carga_ok and factor_ok and diametro_ok and resistencia_ok
+
+# Mostrar resultados
+print(f"Carga OK: {carga_ok}")
+print(f"Factor OK: {factor_ok} ({factor_real:.2f} >= {factor_seguridad_min})")
+print(f"Diámetro OK: {diametro_ok}")
+print(f"Resistencia OK: {resistencia_ok}")
+print(f"\nRESULTADO: {'✓ SEGURO' if es_seguro else '✗ NO SEGURO'}")
+```
+
+---
+
+## Expresiones Booleanas Complejas
+
+```python
+# Verificar si un lote es apto para construcción
+precio_m2 = 3500
+area = 500
+pendiente = 8  # porcentaje
+
+# Criterios
+precio_razonable = precio_m2 <= 5000
+area_suficiente = area >= 400
+pendiente_aceptable = pendiente <= 15
+
+# Resultado
+es_apto = (precio_razonable and area_suficiente) and pendiente_aceptable
+
+if es_apto:
+    print("Lote apto para construcción")
+else:
+    print("Lote no recomendado")
+```
+
+---
+
+## Prioridad de Operadores Lógicos
 
 ```
-1. Comparación (<, >, ==, !=, etc.)
+1. Paréntesis ( )
 2. not
 3. and
 4. or
 ```
 
-### Ejemplos
-
+**Ejemplo:**
 ```python
-# 5 > 3 and 2 < 4
-True and True  # True
+a = True
+b = True
+c = False
 
-# not 5 == 3 or 2 > 1
-not False or True  # True or True = True
-
-# (5 > 3) and (2 < 4) or (1 == 1)
-True and True or True  # True
+a and b or c  # ¿(a and b) or c?
+# (True and True) or False
+# True or False
+# True
 ```
 
 ---
 
-## Expresiones Booleanas en Condicionales
+## Tipos de Verificaciones en Ingeniería
 
+### 1. Verificación de Normas
 ```python
-edad = 25
-
-# Expresión booleana simple
-if edad >= 18:
-    print("Eres mayor de edad")
-
-# Expresión booleana compuesta
-if edad >= 18 and edad < 65:
-    print("Estás en edad laboral")
-
-# Con NOT
-if not (edad < 18):
-    print("No eres menor de edad")
+f_c >= 210  # Concreto mínimo
 ```
 
----
-
-## Ejercicios de Lógica
-
-### Ejercicio 1: Acceso a Discoteca
-
+### 2. Verificación de Seguridad
 ```python
-edad = 21
-tiene_id = True
-
-puede_entrar = (edad >= 18) and tiene_id
-
-if puede_entrar:
-    print("Bienvenido a la discoteca")
-else:
-    print("No puedes entrar")
+factor_seguridad >= 1.5 and carga <= capacidad
 ```
 
-### Ejercicio 2: Acceso a Oferta
-
+### 3. Verificación de Compatibilidad
 ```python
-# Descuento si es estudiante O es jubilado
-es_estudiante = True
-es_jubilado = False
-
-tiene_descuento = es_estudiante or es_jubilado
-
-if tiene_descuento:
-    print("Tienes 20% de descuento")
+tipo_suelo == "Arena" or tipo_suelo == "Grava"
 ```
 
-### Ejercicio 3: Contraseña Válida
-
+### 4. Verificación Combinada
 ```python
-contraseña = "MiPass123"
-
-# Válida si tiene más de 8 caracteres Y contiene números
-tiene_largo = len(contraseña) > 8
-tiene_numero = any(c.isdigit() for c in contraseña)
-
-es_valida = tiene_largo and tiene_numero
-
-print(f"Contraseña válida: {es_valida}")
+cumple_norma and es_seguro and precio_aceptable
 ```
 
 ---
 
 ## Resumen
 
-| Concepto | Símbolo | Ejemplo |
-|----------|---------|---------|
-| Igual | == | 5 == 5 |
-| No igual | != | 5 != 3 |
-| Menor | < | 5 < 10 |
-| Mayor | > | 5 > 3 |
-| Menor o igual | <= | 5 <= 5 |
-| Mayor o igual | >= | 5 >= 3 |
-| Y | and | True and False |
-| O | or | True or False |
-| No | not | not False |
+- ✓ **bool** = True o False
+- ✓ **Comparadores:** `==`, `!=`, `>`, `<`, `>=`, `<=`
+- ✓ **Lógicos:** `and`, `or`, `not`
+- ✓ Combinan condiciones para **decisiones complejas**
+- ✓ Esencial para verificaciones en ingeniería
+
+---
+
+## Próxima Clase
+
+Usaremos booleanos con `if/elif/else` para tomar **decisiones en el código**.
 

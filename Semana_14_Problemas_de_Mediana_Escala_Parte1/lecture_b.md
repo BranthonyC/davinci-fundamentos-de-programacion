@@ -1,191 +1,65 @@
-# Clase B: Diseño y Comienzo de Implementación - Semana 14
+# Semana 14 - Clase B: Diseño + Primeras Funciones
 
-## Fase de Diseño
-
-### Paso 1: Estructura de Datos
-
-Para el sistema de estudiantes:
+## Estructura de Datos
 
 ```python
-def crear_sistema():
-    """Crea la estructura del sistema"""
-    return {
-        "estudiantes": [],
-        "siguiente_id": 1,
-        "materias": ["Matemáticas", "Español", "Historia", "Ciencias"]
-    }
+# Datos del proyecto
+proyecto = {
+    "nombre": "Casa en Guatemala",
+    "area_m2": 120,
+    "num_pisos": 2,
+    "zona_sismica": 2,
+    "acabado": "medio",
+}
 
-def crear_estudiante(nombre, email):
-    """Crea un nuevo estudiante"""
-    return {
-        "id": None,  # Se asignará al agregar
-        "nombre": nombre,
-        "email": email,
-        "calificaciones": {}
-    }
-```
-
-### Paso 2: Funciones de Gestión de Datos
-
-```python
-def agregar_estudiante(sistema, nombre, email):
-    """Agrega un estudiante al sistema"""
-    estudiante = crear_estudiante(nombre, email)
-    estudiante["id"] = sistema["siguiente_id"]
-    sistema["estudiantes"].append(estudiante)
-    sistema["siguiente_id"] += 1
-    return estudiante
-
-def obtener_estudiante(sistema, estudiante_id):
-    """Obtiene un estudiante por ID"""
-    for est in sistema["estudiantes"]:
-        if est["id"] == estudiante_id:
-            return est
-    return None
-
-def buscar_estudiante_por_nombre(sistema, nombre):
-    """Busca estudiantes por nombre"""
-    resultados = []
-    for est in sistema["estudiantes"]:
-        if nombre.lower() in est["nombre"].lower():
-            resultados.append(est)
-    return resultados
-```
-
-### Paso 3: Funciones de Calificaciones
-
-```python
-def agregar_calificacion(estudiante, materia, calificacion):
-    """Agrega una calificación a un estudiante"""
-    if 0 <= calificacion <= 100:
-        estudiante["calificaciones"][materia] = calificacion
-        return True
-    return False
-
-def calcular_promedio_estudiante(estudiante):
-    """Calcula el promedio de un estudiante"""
-    if not estudiante["calificaciones"]:
-        return 0
-    
-    total = sum(estudiante["calificaciones"].values())
-    cantidad = len(estudiante["calificaciones"])
-    return total / cantidad
-
-def obtener_estado(promedio):
-    """Obtiene el estado basado en promedio"""
-    if promedio >= 80:
-        return "Excelente"
-    elif promedio >= 70:
-        return "Bueno"
-    elif promedio >= 60:
-        return "Aceptable"
-    else:
-        return "En Riesgo"
-```
-
-### Paso 4: Funciones de Reporte
-
-```python
-def generar_reporte_estudiante(estudiante):
-    """Genera un reporte para un estudiante"""
-    promedio = calcular_promedio_estudiante(estudiante)
-    estado = obtener_estado(promedio)
-    
-    reporte = f"""
-    {'='*50}
-    REPORTE DE ESTUDIANTE
-    {'='*50}
-    ID: {estudiante['id']}
-    Nombre: {estudiante['nombre']}
-    Email: {estudiante['email']}
-    
-    Calificaciones:
-    {generar_tabla_calificaciones(estudiante)}
-    
-    Promedio: {promedio:.2f}
-    Estado: {estado}
-    {'='*50}
-    """
-    
-    return reporte
-
-def generar_tabla_calificaciones(estudiante):
-    """Genera una tabla de calificaciones"""
-    tabla = ""
-    for materia, calificacion in estudiante["calificaciones"].items():
-        tabla += f"    {materia}: {calificacion}\n"
-    return tabla
-```
-
-### Paso 5: Menú Principal
-
-```python
-def mostrar_menu():
-    """Muestra el menú principal"""
-    print("\n" + "="*50)
-    print("SISTEMA DE GESTIÓN DE ESTUDIANTES")
-    print("="*50)
-    print("1. Agregar estudiante")
-    print("2. Agregar calificación")
-    print("3. Ver reporte de estudiante")
-    print("4. Listar todos los estudiantes")
-    print("5. Buscar estudiante")
-    print("6. Salir")
-    return input("Opción: ")
-
-def procesar_opcion(sistema, opcion):
-    """Procesa la opción del usuario"""
-    if opcion == "1":
-        nombre = input("Nombre: ")
-        email = input("Email: ")
-        agregar_estudiante(sistema, nombre, email)
-        print("Estudiante agregado")
-    
-    elif opcion == "2":
-        est_id = int(input("ID del estudiante: "))
-        est = obtener_estudiante(sistema, est_id)
-        
-        if est:
-            materia = input("Materia: ")
-            calificacion = float(input("Calificación: "))
-            
-            if agregar_calificacion(est, materia, calificacion):
-                print("Calificación registrada")
-            else:
-                print("Calificación inválida")
-        else:
-            print("Estudiante no encontrado")
-    
-    elif opcion == "3":
-        est_id = int(input("ID del estudiante: "))
-        est = obtener_estudiante(sistema, est_id)
-        
-        if est:
-            print(generar_reporte_estudiante(est))
-        else:
-            print("Estudiante no encontrado")
-    
-    elif opcion == "6":
-        return False
-    
-    return True
-
-def main():
-    """Programa principal"""
-    sistema = crear_sistema()
-    activo = True
-    
-    while activo:
-        opcion = mostrar_menu()
-        activo = procesar_opcion(sistema, opcion)
-    
-    print("Hasta luego")
-
-if __name__ == "__main__":
-    main()
+# Precios unitarios
+precios = {
+    "concreto_m3": 1500,
+    "acero_kg": 25,
+    "block_m2": 80,
+    "mortero_saco": 50,
+    "pintura_m2": 25,
+    "azulejo_m2": 150,
+    "electricidad_m2": 30,
+    "plomeria_m2": 40,
+}
 ```
 
 ---
 
-**Próxima semana**: Completar implementación, testing y refinamiento.
+## Funciones Implementadas
 
+```python
+import math
+
+def area_losa(area_m2):
+    """Área de losa principal."""
+    return area_m2
+
+def altura_total(num_pisos, altura_piso=3.2):
+    """Altura total de la edificación."""
+    return num_pisos * altura_piso
+
+def perimetro_estimado(area_m2):
+    """Perímetro estimado (asumiendo forma cuadrada)."""
+    lado = math.sqrt(area_m2)
+    return 4 * lado
+
+def volumen_cimientos(perimetro, profundidad=0.8, ancho=0.4):
+    """Volumen de cimientos."""
+    return perimetro * profundidad * ancho
+
+def area_paredes(perimetro, altura):
+    """Área total de paredes."""
+    return perimetro * altura
+
+def costo_partida(cantidad, precio_unitario, factor_indirecto=1.0):
+    """Calcula costo de partida con indirectos."""
+    return cantidad * precio_unitario * factor_indirecto
+```
+
+---
+
+## Próxima Semana
+
+Implementar TODAS las partidas y generar presupuesto completo.

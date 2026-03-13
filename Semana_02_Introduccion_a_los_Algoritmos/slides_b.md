@@ -1,133 +1,163 @@
-# Diapositivas: Pseudocódigo, Diagramas de Flujo y Proceso de Programación
-
-## Diapositiva 1: Título
-**Herramientas de Algoritmos: Pseudocódigo y Diagramas de Flujo**
-- Universidad Da Vinci de Guatemala
-- Fundamentos de Programación 1
-- Semana 2, Clase B
+# Diapositivas: Flowcharts y Pseudocódigo
 
 ---
 
-## Diapositiva 2: Pseudocódigo
+## Diapositiva 1: ¿Qué es Pseudocódigo?
+
+### Código que parece inglés/español
+
 ```
-Mezcla de lenguaje natural + estructura de código
-No es ejecutable
-Independiente del lenguaje de programación
-Puente entre algoritmo y código
+Pseudocódigo:      Python:
+LEER x      →      x = input()
+SI x > 10   →      if x > 10:
+IMPRIMIR x  →      print(x)
+FIN SI      →      (fin del bloque)
 ```
+
+**Ventaja:** Lo entiende cualquiera, sin necesidad de saber Python.
 
 ---
 
-## Diapositiva 3: Sintaxis de Pseudocódigo
-```
-ALGORITMO nombre
-  ENTRADA: variables de entrada
-  SALIDA: variables de salida
-  
-  INICIO
-    instrucción 1
-    instrucción 2
-    ...
-  FIN
-```
+## Diapositiva 2: Elementos del Pseudocódigo
+
+| Elemento | Pseudocódigo | Python |
+|---|---|---|
+| Asignar | `x = 10` | `x = 10` |
+| Entrada | `LEER x` | `x = input()` |
+| Salida | `IMPRIMIR x` | `print(x)` |
+| Decisión | `SI...ENTONCES` | `if...else` |
+| Ciclo | `MIENTRAS...HACER` | `while...` |
 
 ---
 
-## Diapositiva 4: Estructuras de Control en Pseudocódigo
+## Diapositiva 3: Flowchart - Símbolos
+
 ```
-SI condición ENTONCES
-  acciones
-FIN SI
+Óvalo:          Rectángulo:      Rombo:
+┌────┐          ┌────┐           ◇
+│INICIO  PROCESO    ¿Decisión?
+└────┘          └────┘           ◇
 
-MIENTRAS condición HACER
-  acciones
-FIN MIENTRAS
-
-PARA i = 1 HASTA n HACER
-  acciones
-FIN PARA
+Flecha:         Paralelogramo:
+  ↓               ┌────┐
+Flujo          │ENTRADA
+             └────┘
 ```
 
 ---
 
-## Diapositiva 5: Ejemplo - Mayor de 3 Números (Pseudocódigo)
-```
-ALGORITMO EncontrarMayor
-  LEER a, b, c
-  mayor = a
-  SI b > mayor ENTONCES mayor = b
-  SI c > mayor ENTONCES mayor = c
-  ESCRIBIR mayor
-FIN
-```
+## Diapositiva 4: Ejemplo Simple - Verificar Concreto
 
----
-
-## Diapositiva 6: Símbolos de Diagrama de Flujo
 ```
-[Óvalo]        = Inicio/Fin
-[Rectángulo]   = Proceso
-[Rombo]        = Decisión
-[Paralelogramo]= Entrada/Salida
-[Flechas]      = Flujo
-```
+PSEUDOCÓDIGO:          FLOWCHART:
 
----
-
-## Diapositiva 7: Diagrama de Flujo - Mayor
-```
-    [Inicio]
-       ↓
-   [LEER a,b,c]
-       ↓
-    [mayor=a]
-       ↓
-    ◇ b>mayor?
-   / \
-  SÍ  NO
-  ↓   ↓
- [mayor=b]
-   ↓
-   ... (similarmente con c)
-   ↓
- [ESCRIBIR mayor]
-   ↓
-  [Fin]
+INICIO                 ┌──────┐
+  LEER f_c             │INICIO
+  SI f_c >= 210        └──┬───┘
+    IMPRIMIR "OK"         │
+  SINO                     ▼
+    IMPRIMIR "FALLA"    ┌──────┐
+  FIN SI                │LEER f_c
+FIN                     └──┬───┘
+                           │
+                           ▼
+                        ◇ f_c>=210?
+                       /╲
+                    SÍ/  \NO
+                     /    \
+                    ▼      ▼
+                  [OK]   [FALLA]
+                   |      |
+                   └──┬───┘
+                      ▼
+                   ┌──────┐
+                   │ FIN  │
+                   └──────┘
 ```
 
 ---
 
-## Diapositiva 8: Proceso Completo
+## Diapositiva 5: Ejemplo - Decisiones Múltiples
+
 ```
-1. Entender Problema
-   ↓
-2. Diseñar Algoritmo (Pseudocódigo)
-   ↓
-3. Crear Diagrama de Flujo
-   ↓
-4. Codificar (Python)
-   ↓
-5. Probar
-   ↓
-6. Programa Funcional
+ALGORITMO: Determinar w/c
+
+SI f_c <= 175  → w_c = 0.60
+SI f_c <= 210  → w_c = 0.57
+SI f_c <= 280  → w_c = 0.50
+SINO           → w_c = 0.45
 ```
 
 ---
 
-## Diapositiva 9: Python vs Pseudocódigo
+## Diapositiva 6: Ejemplo - Ciclo While
+
 ```
-Pseudocódigo              Python
-───────────────           ──────────
-LEER a                    a = int(input("a: "))
-SI a > b ENTONCES         if a > b:
-ESCRIBIR a                    print(a)
+PSEUDOCÓDIGO:          FLOWCHART:
+
+INICIO                 ┌──────┐
+  total = 0            │INICIO
+  MIENTRAS precio≠0:   └──┬───┘
+    LEER precio           │
+    total += precio       ▼
+  FIN MIENTRAS         ┌──────────┐
+  IMPRIMIR total       │total = 0 │
+FIN                    └──┬───────┘
+                          │
+                          ▼
+                       ◇ precio≠0?
+                      /╲
+                    SÍ/  \NO
+                    /      \
+                   ▼        ▼
+              [LEER]    [IMPRIMIR]
+               │        [total]
+               │            │
+               └─────┬──────┘
+                     ▼
+                  ┌──────┐
+                  │ FIN  │
+                  └──────┘
 ```
 
 ---
 
-## Diapositiva 10: Próxima Semana
-**Variables, Tipos de Datos y Expresiones**
-- ¿Qué es una variable?
-- int, float, str, bool
-- Operadores aritméticos
+## Diapositiva 7: Pasos para Diseñar un Algoritmo
+
+```
+1. Define el problema
+   ¿Qué necesito?
+   
+2. Identifica entrada
+   ¿Qué datos recibo?
+   
+3. Define procesos
+   ¿Qué cálculos?
+   
+4. Define salida
+   ¿Qué muestro?
+   
+5. Pseudocódigo
+   Describe los pasos
+   
+6. Flowchart
+   Dibuja el flujo
+   
+7. Código Python
+   Implementa
+```
+
+---
+
+## Diapositiva 8: Herramientas
+
+```
+Draw.io              Lucidchart           Mermaid
+(Gratis)            (Freemium)         (Código)
+
+Diagrama visual    Diagrama visual    Escribe código
+en línea           en línea           → Diagrama
+
+✓ Fácil            ✓ Profesional      ✓ Versionable
+```
 

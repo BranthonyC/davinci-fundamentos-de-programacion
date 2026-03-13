@@ -1,282 +1,268 @@
-# Clase B: Expresiones Aritméticas, Entrada/Salida y F-Strings
+# Expresiones, input() y Formato Profesional
 
-## Parte 1: Operadores Aritméticos
+## Objetivo
 
-### Los 7 Operadores Básicos
-
-```python
-# 1. Suma
-resultado = 5 + 3  # 8
-
-# 2. Resta
-resultado = 5 - 3  # 2
-
-# 3. Multiplicación
-resultado = 5 * 3  # 15
-
-# 4. División (retorna float)
-resultado = 5 / 2  # 2.5
-
-# 5. División Entera (solo la parte entera)
-resultado = 5 // 2  # 2
-
-# 6. Módulo (residuo de la división)
-resultado = 5 % 2   # 1
-
-# 7. Potencia
-resultado = 2 ** 3  # 8 (2 elevado a 3)
-```
-
-### Ejemplos Prácticos
-
-```python
-# Cálculo de área de un rectángulo
-base = 5
-altura = 3
-area = base * altura  # 15
-
-# Cálculo de cambio
-precio = 50
-pagado = 100
-cambio = pagado - precio  # 50
-
-# Conversión de temperatura
-celsius = 25
-fahrenheit = celsius * 9/5 + 32  # 77.0
-```
+Aprender a:
+1. Obtener datos del usuario con `input()`
+2. Convertir tipos de datos
+3. Hacer cálculos con variables
+4. Mostrar resultados con formato profesional (f-strings)
 
 ---
 
-## Parte 2: Precedencia de Operadores
+## Entrada de Datos: input()
 
-**¿Cuál es el resultado?**
+Hasta ahora escribíamos datos en el código. Pero necesitamos que el **usuario ingrese datos**.
 
-```python
-resultado = 2 + 3 * 4
-```
-
-¿Es (2 + 3) * 4 = 20? ¿O es 2 + (3 * 4) = 14?
-
-**Respuesta:** 14, porque la multiplicación tiene mayor precedencia.
-
-### Orden de Precedencia (del mayor al menor)
-
-```
-1. ** (potencia)
-2. *, /, //, % (multiplicación, división, módulo)
-3. +, - (suma, resta)
-```
-
-### Ejemplos
+### Syntax Básico
 
 ```python
-# Sin paréntesis (usa precedencia)
-resultado = 2 + 3 * 4  # 14 (3*4 primero)
-resultado = 10 - 2 * 3  # 4 (2*3 primero)
-resultado = 2 ** 3 * 4  # 32 (2**3 primero = 8, luego 8*4)
-
-# Con paréntesis (ignora precedencia)
-resultado = (2 + 3) * 4  # 20
-resultado = (10 - 2) * 3  # 24
+variable = input("Escribe un mensaje para el usuario: ")
 ```
 
-### Paréntesis para Claridad
+**Importante:** `input()` siempre devuelve **texto (str)**, incluso si escribes números.
 
 ```python
-# Confuso
-resultado = 10 + 5 * 2 - 3 / 2
-
-# Claro
-resultado = 10 + (5 * 2) - (3 / 2)
-resultado = (10 + (5 * 2)) - (3 / 2)
-```
-
----
-
-## Parte 3: Función `print()`
-
-Ya la hemos usado, pero hay más:
-
-### Print Básico
-
-```python
-print("Hola Mundo")
-print(42)
-print(3.14)
-print(True)
-```
-
-### Print Múltiples Argumentos
-
-```python
-# Imprime separadas por espacio
-print("Mi edad es", 25)  # Mi edad es 25
-
-# Puedes especificar separador
-print("A", "B", "C", sep="-")  # A-B-C
-
-# Y terminador
-print("Línea 1", end="")
-print("Línea 2")
-# Resultado: Línea 1Línea 2 (sin salto de línea)
-```
-
----
-
-## Parte 4: Función `input()`
-
-Para obtener datos del usuario:
-
-```python
-nombre = input("¿Cuál es tu nombre? ")
-# Usuario escribe: Juan
-# nombre = "Juan"
-
 edad = input("¿Cuál es tu edad? ")
-# Usuario escribe: 25
-# edad = "25" (es una CADENA, no un número)
-```
-
-### Importante: `input()` Retorna Cadena
-
-```python
-edad = input("Edad: ")  # Usuario escribe: 25
-print(type(edad))       # <class 'str'>
-print(edad + 1)         # ERROR: no se puede sumar cadena + número
-
-# Solución: convertir
-edad = int(input("Edad: "))
-print(type(edad))       # <class 'int'>
-print(edad + 1)         # Funciona
-```
-
-### Ejemplo Completo
-
-```python
-nombre = input("¿Tu nombre? ")
-edad = int(input("¿Tu edad? "))
-altura = float(input("¿Tu altura en metros? "))
-
-print(nombre)       # Cadena
-print(edad + 1)     # Número
-print(altura * 100) # Decimal
+print(type(edad))  # <class 'str'>
+print(edad + 10)   # ERROR: no puedes sumar texto + número
 ```
 
 ---
 
-## Parte 5: F-Strings (Formatted String Literals)
+## Conversión de Tipos (Casting)
 
-La forma moderna y elegante de formatear texto:
-
-### Sintaxis
+Necesitas convertir el texto a número:
 
 ```python
-nombre = "Juan"
-edad = 25
-
-# f-string (lo recomendado)
-print(f"Mi nombre es {nombre} y tengo {edad} años")
-# Resultado: Mi nombre es Juan y tengo 25 años
+edad = input("¿Cuál es tu edad? ")
+edad = int(edad)  # Convierte "25" → 25
+print(edad + 10)  # Ahora: 35 (suma de números)
 ```
 
-### Con Expresiones
+**Forma más elegante:**
 
 ```python
-a = 5
-b = 3
-
-# Puedes hacer operaciones dentro de {}
-print(f"5 + 3 = {a + b}")  # 5 + 3 = 8
-print(f"5 * 3 = {a * b}")  # 5 * 3 = 15
-print(f"5 / 3 = {a / b}")  # 5 / 3 = 1.6666666666666667
-```
-
-### Formateo de Números
-
-```python
-precio = 99.999999
-
-# 2 decimales
-print(f"Precio: ${precio:.2f}")  # Precio: $100.00
-
-# Sin decimales
-print(f"Cantidad: {100.7:.0f}")  # Cantidad: 101
-
-# Alineación
-print(f"|{nombre:>10}|")  # Alineado a la derecha
-print(f"|{nombre:<10}|")  # Alineado a la izquierda
-print(f"|{nombre:^10}|")  # Centrado
-```
-
-### Ejemplos Prácticos
-
-```python
-# Calculadora simple
-num1 = 10
-num2 = 3
-
-print(f"{num1} + {num2} = {num1 + num2}")
-print(f"{num1} - {num2} = {num1 - num2}")
-print(f"{num1} * {num2} = {num1 * num2}")
-print(f"{num1} / {num2} = {num1 / num2:.2f}")
-
-# Información personal
-nombre = "Ana"
-edad = 30
-ciudad = "Guatemala"
-
-print(f"Hola, soy {nombre}")
-print(f"Tengo {edad} años")
-print(f"Soy de {ciudad}")
+edad = int(input("¿Cuál es tu edad? "))
 ```
 
 ---
 
-## Parte 6: Programa Completo Ejemplo
+## Ejemplo Ingenieril: Calcular Área
+
+Sin `input()`:
+```python
+ancho = 10
+largo = 15
+area = ancho * largo
+print(area)  # 150
+```
+
+Con `input()`:
+```python
+ancho = float(input("Ancho del lote (m): "))
+largo = float(input("Largo del lote (m): "))
+area = ancho * largo
+print(f"Área: {area:.2f} m²")
+```
+
+**Ejecución:**
+```
+Ancho del lote (m): 10
+Largo del lote (m): 15
+Área: 150.00 m²
+```
+
+---
+
+## Conversiones Comunes
+
+| input() devuelve | Convertir a | Ejemplo |
+|---|---|---|
+| `"25"` | int | `int("25")` → `25` |
+| `"3.5"` | float | `float("3.5")` → `3.5` |
+| `"nombre"` | str | Ya es str, no convierte |
+| `"True"` | bool | `bool("True")` → `True` |
+
+---
+
+## Expresiones Útiles
+
+Una **expresión** es una combinación de variables y operadores.
 
 ```python
-# Programa: Calculadora de Índice de Masa Corporal (IMC)
+# Expresión aritmética
+area = ancho * largo
 
-print("=== Calculadora de IMC ===")
-print()
+# Expresión con prioridad
+costo_total = subtotal * (1 + 0.12)  # subtotal × 1.12
 
-# Obtener entrada
-nombre = input("¿Tu nombre? ")
-peso = float(input("¿Tu peso en kg? "))
-altura = float(input("¿Tu altura en m? "))
+# Expresión booleana (resultado: True/False)
+cumple = f_c >= 210
+```
 
-print()
+---
 
-# Calcular IMC
-imc = peso / (altura ** 2)
+## Formato Profesional: f-strings
 
-# Mostrar resultado con f-string
-print(f"Hola {nombre}")
-print(f"Tu IMC es: {imc:.2f}")
+Los números sin formato se ven feos:
 
-# Categoría
-if imc < 18.5:
-    categoria = "Bajo peso"
-elif imc < 25:
-    categoria = "Peso normal"
-elif imc < 30:
-    categoria = "Sobrepeso"
+```python
+precio = 3500.5
+print(precio)  # 3500.5
+```
+
+Con f-strings:
+
+```python
+print(f"Precio: {precio:,.2f} Q")  # Precio: 3,500.50 Q
+```
+
+### Opciones de Formato
+
+| Formato | Ejemplo | Resultado |
+|---|---|---|
+| `{x}` | `{3500.5}` | `3500.5` |
+| `{x:.2f}` | `{3500.5:.2f}` | `3500.50` |
+| `{x:,.2f}` | `{3500.5:,.2f}` | `3,500.50` |
+| `{x:>10}` | `{25:>10}` | `        25` (alineado derecha) |
+| `{x:<10}` | `{25:<10}` | `25        ` (alineado izquierda) |
+
+---
+
+## Ejemplo Completo: Presupuesto de un Lote
+
+```python
+# ====================================
+# PRESUPUESTO DE LOTE
+# ====================================
+
+print("Ingresa los datos del lote:")
+ancho = float(input("  Ancho (m): "))
+largo = float(input("  Largo (m): "))
+precio_m2 = float(input("  Precio por m² (Q): "))
+
+# Cálculos
+area = ancho * largo
+costo_total = area * precio_m2
+
+# Mostrar reporte
+print("\n" + "=" * 50)
+print("REPORTE DEL LOTE")
+print("=" * 50)
+print(f"Dimensiones: {ancho:.2f} m × {largo:.2f} m")
+print(f"Área: {area:.2f} m²")
+print(f"Precio por m²: Q {precio_m2:,.2f}")
+print(f"COSTO TOTAL: Q {costo_total:,.2f}")
+print("=" * 50)
+```
+
+**Ejecución:**
+```
+Ingresa los datos del lote:
+  Ancho (m): 25.5
+  Largo (m): 40.3
+  Precio por m² (Q): 3500
+
+==================================================
+REPORTE DEL LOTE
+==================================================
+Dimensiones: 25.50 m × 40.30 m
+Área: 1028.15 m²
+Precio por m²: Q 3,500.00
+COSTO TOTAL: Q 3,598,525.00
+==================================================
+```
+
+---
+
+## Uso de Variables en Strings
+
+### Concatenación (antigua, no recomendada):
+```python
+nombre = "Edificio Central"
+pisos = 5
+print("Proyecto: " + nombre + ", pisos: " + str(pisos))
+```
+
+### f-strings (moderna, recomendada):
+```python
+nombre = "Edificio Central"
+pisos = 5
+print(f"Proyecto: {nombre}, pisos: {pisos}")
+```
+
+---
+
+## Cálculos Comunes en Ingeniería Civil
+
+### 1. Presupuesto
+```python
+cantidad = int(input("Cantidad de ladrillos: "))
+precio_unitario = float(input("Precio unitario (Q): "))
+total = cantidad * precio_unitario
+print(f"Total: Q {total:,.2f}")
+```
+
+### 2. Área y Volumen
+```python
+largo = float(input("Largo (m): "))
+ancho = float(input("Ancho (m): "))
+alto = float(input("Alto (m): "))
+area = largo * ancho
+volumen = area * alto
+print(f"Área: {area:.2f} m²")
+print(f"Volumen: {volumen:.2f} m³")
+```
+
+### 3. Conversiones de Unidades
+```python
+pies = float(input("Pies: "))
+metros = pies * 0.3048
+print(f"{pies} pies = {metros:.4f} metros")
+```
+
+### 4. Factores de Seguridad
+```python
+carga = float(input("Carga actuante (kg): "))
+capacidad = float(input("Capacidad (kg): "))
+fs = capacidad / carga
+print(f"Factor de seguridad: {fs:.2f}")
+if fs >= 1.5:
+    print("✓ SEGURO")
 else:
-    categoria = "Obesidad"
-
-print(f"Categoría: {categoria}")
+    print("✗ NO SEGURO")
 ```
 
 ---
 
-## Resumen de Nuevos Conceptos
+## Manejo de Errores (Introducción)
 
-| Concepto | Ejemplo |
-|----------|---------|
-| Operadores | `+`, `-`, `*`, `/`, `//`, `%`, `**` |
-| Precedencia | `**` antes que `*/%` antes que `+-` |
-| `input()` | `nombre = input("Nombre: ")` (retorna str) |
-| `print()` | `print(f"Hola {nombre}")` |
-| F-string | `f"Valor: {var:.2f}"` |
-| Conversión | `int()`, `float()`, `str()` |
+Si el usuario ingresa datos incorrectos:
+
+```python
+numero = int(input("Número: "))  # Si escribe "abc" → ERROR
+```
+
+Por ahora, **confiamos en que el usuario ingrese datos correctos**. Más adelante aprenderemos `try/except`.
+
+---
+
+## Resumen
+
+- ✓ **input()** = obtener datos del usuario (siempre texto)
+- ✓ **Conversión:** `int()`, `float()`, `str()` para cambiar tipos
+- ✓ **f-strings:** formato profesional `{variable:.2f}`
+- ✓ **Prioridad de operadores** igual a matemática
+- ✓ Ahora puedes hacer programas **interactivos** con datos reales
+
+---
+
+## Próxima Clase
+
+**Decisiones con if/else:**
+- Si X es verdadero, haz A
+- Si no, haz B
+
+Ejemplo: "Si el concreto cumple norma, imprimir APROBADO. Si no, RECHAZADO."
 

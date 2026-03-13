@@ -1,141 +1,148 @@
-# 🎯 Reto Clase A - Desafío Relámpago x5
+# Retos Clase A - Semana 09: 5 Mini-Retos de Ingeniería Civil
 
-## ⏱️ Tiempo estimado: 25 min
-## 🛠️ Herramienta recomendada: Python Tutor / Thonny / VSCode
+Resuelve cada reto en MÁXIMO 5 minutos. Usa Python.
 
-## 📋 Descripción
-Este reto es un repaso intensivo de 8 semanas de contenido. Consiste en 5 mini-desafíos cortos (5 minutos cada uno) que cubren todos los temas vistos: variables, operadores, condicionales, bucles y entrada/salida.
+---
 
-El objetivo es que los estudiantes **adivinen el output** ANTES de ejecutar el código. El profesor escribe cada programa en vivo mientras los estudiantes observan sin ver la salida, luego todos predicen qué pasará, finalmente se ejecuta y se verifica. Es una forma lúdica y rápida de revisar conceptos clave antes del examen.
+## Reto 1: Volumen de Concreto para Columnas
 
-## 🎬 Guión para el Profesor (Live Coding)
+Una estructura tiene **8 columnas idénticas**:
+- Base: 30 cm × 30 cm
+- Altura: 3.2 m
+- Densidad concreto: 2400 kg/m³
 
-### Paso 1: Explica la dinámica
-"Voy a escribir 5 programas. Ustedes me dicen qué creen que imprime ANTES de ejecutar. ¡Sin mirar la pantalla de output!"
+**Calcula:**
+1. Volumen total de concreto (en m³)
+2. Peso total (en kg)
+3. Costo total si el concreto cuesta Q1500/m³
 
-### Paso 2: Escribe Desafío 1 en vivo
-```python
-# DESAFÍO 1: ¿Qué imprime?
-x = 10
-y = 3
-print(x // y)
-print(x % y)
+**Entrada esperada:** (código con variables)
+**Salida esperada:**
 ```
-Pausa. Pregunta: "¿Qué aparece en pantalla?" Recoge respuestas. Ejecuta.
-
-### Paso 3: Escribe Desafío 2 en vivo
-```python
-# DESAFÍO 2: ¿Qué imprime?
-nombre = "Python"
-numero = 5
-print(nombre * numero)
-```
-Pausa. Pregunta: "¿Qué aparece?" Recoge respuestas. Ejecuta.
-
-### Paso 4: Escribe Desafío 3 en vivo
-```python
-# DESAFÍO 3: ¿Qué imprime?
-for i in range(1, 4):
-    print(i * 2)
-```
-Pausa. Pregunta: "¿Cuántas líneas? ¿Qué números?" Recoge respuestas. Ejecuta.
-
-### Paso 5: Escribe Desafío 4 en vivo
-```python
-# DESAFÍO 4: ¿Qué imprime?
-temperatura = 15
-if temperatura < 10:
-    print("Muy frío")
-elif temperatura < 20:
-    print("Frío")
-else:
-    print("Normal")
-```
-Pausa. Pregunta: "¿Cuál es el mensaje?" Recoge respuestas. Ejecuta.
-
-### Paso 6: Escribe Desafío 5 en vivo
-```python
-# DESAFÍO 5: ¿Qué imprime?
-suma = 0
-for numero in range(1, 4):
-    suma += numero
-print(suma)
-```
-Pausa. Pregunta: "¿Cuál es el resultado final?" Recoge respuestas. Ejecuta.
-
-### Paso 7: Reflexión
-"¿Cuál fue el más difícil? ¿Por qué? Eso es exactamente lo que practicaremos en el examen."
-
-## 💻 Código Inicio (escribir en vivo)
-```python
-# DESAFÍO 1
-x = 10
-y = 3
-print(x // y)
-print(x % y)
-
-# DESAFÍO 2
-nombre = "Python"
-numero = 5
-print(nombre * numero)
-
-# DESAFÍO 3
-for i in range(1, 4):
-    print(i * 2)
-
-# DESAFÍO 4
-temperatura = 15
-if temperatura < 10:
-    print("Muy frío")
-elif temperatura < 20:
-    print("Frío")
-else:
-    print("Normal")
-
-# DESAFÍO 5
-suma = 0
-for numero in range(1, 4):
-    suma += numero
-print(suma)
+Volumen total: 2.304 m³
+Peso total: 5,529.6 kg
+Costo total: Q 3,456.00
 ```
 
-## ✅ Solución Esperada
+---
 
-```python
-# DESAFÍO 1 - OUTPUT:
-# 3
-# 1
+## Reto 2: Verificación de Especificación
 
-# DESAFÍO 2 - OUTPUT:
-# PythonPythonPythonPythonPython
+Se hizo una prueba de resistencia de concreto:
+- Especificación mínima requerida: **f'c = 210 kg/cm²**
+- Resultado de prueba: **f'c = 245 kg/cm²**
 
-# DESAFÍO 3 - OUTPUT:
-# 2
-# 4
-# 6
+**Escribe código que:**
+1. Verifique si cumple la especificación
+2. Si cumple: imprima "✓ CUMPLE" + por cuánto excede
+3. Si no cumple: imprima "✗ RECHAZADO" + cuánto le falta
 
-# DESAFÍO 4 - OUTPUT:
-# Frío
+**Prueba con:**
+- Caso 1: 245 kg/cm² (debe cumplir)
+- Caso 2: 185 kg/cm² (no debe cumplir)
 
-# DESAFÍO 5 - OUTPUT:
-# 6
+---
+
+## Reto 3: Presupuesto Total (Ciclo While)
+
+Tienes una lista de 5 materiales para una obra:
+
+```
+Material 1: Q 1,200
+Material 2: Q 850
+Material 3: Q 2,100
+Material 4: Q 450
+Material 5: Q 1,900
 ```
 
-## 🤔 Preguntas para la Clase
-- En Desafío 1: ¿Cuál es la diferencia entre // y %?
-- En Desafío 2: ¿Por qué la multiplicación de string por número repite el string?
-- En Desafío 3: ¿Por qué el bucle imprime 3 números si range(1,4) empieza en 1?
-- En Desafío 4: ¿Qué hubiera pasado si temperatura fuera 5? ¿Y si fuera 25?
-- En Desafío 5: ¿Cómo cambiaría el resultado si range fuera range(1, 5)?
+**Escribe un programa con WHILE que:**
+1. Acumule el costo total
+2. Imprima cada material + costo acumulado
+3. Al final, imprima el total
 
-## 🔥 Variación Avanzada (si hay tiempo)
-"Ahora ustedes inventan un Desafío 6. Pueden mezclar condicionales con bucles. Escriban el código y pruébenlo. ¿Cuál es el más confuso que pueden crear?"
+**Salida esperada:**
+```
+Material 1: Q 1,200 | Total: Q 1,200
+Material 2: Q 850   | Total: Q 2,050
+Material 3: Q 2,100 | Total: Q 4,150
+Material 4: Q 450   | Total: Q 4,600
+Material 5: Q 1,900 | Total: Q 6,500
 
-Ejemplo:
-```python
-# Desafío 6 (creado por estudiantes)
-for x in range(1, 6):
-    if x % 2 == 0:
-        print(x)
+PRESUPUESTO TOTAL: Q 6,500
 ```
 
+---
+
+## Reto 4: Tabla de Cargas vs Profundidad (Ciclo For)
+
+Una especificación ingeniería dice:
+- Para cada tonelada de carga, la profundidad mínima de cimentación = 0.2 m + 0.0 m
+
+**Genera una tabla con FOR que muestre:**
+- Carga de 5T a 15T en pasos de 1T
+- Profundidad requerida para cada carga
+
+**Salida esperada:**
+```
+TABLA: Carga vs Profundidad Cimentación
+─────────────────────────────────────
+Carga (T)  | Profundidad (m)
+─────────────────────────────────────
+5          | 1.00
+6          | 1.20
+7          | 1.40
+...
+15         | 3.00
+─────────────────────────────────────
+```
+
+---
+
+## Reto 5: Clasificación de Suelo
+
+Tienes un análisis de suelo:
+- Índice de Plasticidad (IP): 35%
+- Humedad: 18%
+
+**Clasificación por plasticidad:**
+- IP < 7%: Arena
+- 7% ≤ IP < 20%: Limo
+- IP ≥ 20%: Arcilla
+
+**Clasificación por humedad:**
+- Humedad > 20%: Saturado
+- 10% ≤ Humedad ≤ 20%: Húmedo
+- Humedad < 10%: Seco
+
+**Escribe código que:**
+1. Determine el tipo de suelo
+2. Determine el estado de humedad
+3. Imprima una **recomendación**:
+   - Si es Arcilla Saturada: "❌ No es apto para cimentación"
+   - Si es Arena Seca: "✓ Excelente para cimentación"
+   - Otros: "⚠️ Requiere análisis adicional"
+
+**Salida esperada:**
+```
+Tipo de suelo: Arcilla
+Estado: Húmedo
+Recomendación: ⚠️ Requiere análisis adicional
+```
+
+---
+
+## Soluciones Esperadas (Después de Clase)
+
+Se proporcionarán las soluciones para auto-evaluación.
+
+---
+
+## Consejos para Resolver
+
+1. **Reto 1**: Variables + Aritmética
+2. **Reto 2**: Variables + IF/ELSE
+3. **Reto 3**: WHILE + acumulador
+4. **Reto 4**: FOR + rango
+5. **Reto 5**: Múltiples IF/ELIF
+
+Usa formato F-strings para salida limpia: `f"Valor: {variable:,.2f}"`

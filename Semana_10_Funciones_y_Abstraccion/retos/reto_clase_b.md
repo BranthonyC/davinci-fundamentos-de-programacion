@@ -1,219 +1,220 @@
-# 🎯 Reto Clase B - La Caja Negra
+# Retos Clase B - Semana 10: Biblioteca de Fórmulas de Ingeniería
 
-## ⏱️ Tiempo estimado: 30 min
-## 🛠️ Herramienta recomendada: VSCode / Thonny
+## Objetivo
+**Construir un conjunto (biblioteca) de funciones reutilizables para cálculos civiles comunes.**
 
-## 📋 Descripción
-Este reto es una actividad **lúdica e interactiva** que desarrolla la intuición sobre funciones.
+---
 
-El profesor muestra SOLO la llamada a una función y su salida. Los estudiantes deben **adivinar qué hay dentro de la función** (la "caja negra"). Es como ingeniería inversa: ven la entrada y salida, deducen la lógica interna.
+## Tu Tarea: Implementar 5 Funciones
 
-Luego, el profesor revela la función real. Los estudiantes comparan y descubren cuán próxima fue su adivinanza. Finalmente, los estudiantes CREAN su propia "caja negra" para que un compañero adivine.
+### Función 1: Área de Círculo
+```python
+import math
 
-Esto enseña:
-1. Cómo pensar en funciones como transformaciones (entrada → lógica → salida)
-2. Que hay múltiples maneras de lograr el mismo resultado
-3. Que abstraer es ocultar detalles innecesarios
-
-## 🎬 Guión para el Profesor (Live Coding)
-
-### Paso 1: Explica la dinámica
-"Voy a mostrar una función misteriosa. Solo verán cómo se LLAMA y qué RETORNA. No verán el código adentro. Adivinan qué hace. Luego revelo el código. ¡A ver quién está más cerca!"
-
-### Paso 2: Muestra Caja Negra 1
-"Aquí está la función en acción:"
-
-```
-resultado = misterio1(5)
-print(resultado)  # Salida: 25
+def area_circulo(radio):
+    """Calcula área de círculo.
+    
+    Aplicación civil: tanques, columnas circulares, pozos
+    
+    Args:
+        radio: radio en metros
+    
+    Returns:
+        float: área en m²
+    """
+    # Implementa aquí
+    pass
 ```
 
-"¿Qué hace misterio1? ¿Qué pasa adentro?"
+**Prueba:** 
+```python
+assert area_circulo(2) == math.pi * 4
+```
 
-Recolecta adivinanzas. Luego revela:
+---
+
+### Función 2: Área de Rectángulo
+```python
+def area_rectangulo(base, altura):
+    """Calcula área de rectángulo.
+    
+    Aplicación civil: secciones de vigas, losas, muros
+    
+    Args:
+        base: en metros
+        altura: en metros
+    
+    Returns:
+        float: área en m²
+    """
+    # Implementa aquí
+    pass
+```
+
+**Prueba:**
+```python
+assert area_rectangulo(5, 3) == 15
+```
+
+---
+
+### Función 3: Volumen de Prisma
+```python
+def volumen_prisma(area_base, altura):
+    """Calcula volumen de cualquier prisma.
+    
+    Aplicación civil: losas, columnas, muros
+    
+    Args:
+        area_base: área de la base en m²
+        altura: altura en metros
+    
+    Returns:
+        float: volumen en m³
+    """
+    # Implementa aquí
+    pass
+```
+
+**Prueba:**
+```python
+# Volumen losa: 10m × 8m × 0.15m
+area = area_rectangulo(10, 8)
+vol = volumen_prisma(area, 0.15)
+assert vol == 12.0
+```
+
+---
+
+### Función 4: Peso de Concreto
+```python
+def peso_concreto(volumen_m3, densidad=2400):
+    """Calcula peso de concreto.
+    
+    Aplicación civil: calcular carga estructural
+    
+    Args:
+        volumen_m3: volumen en m³
+        densidad: densidad del concreto (default: 2400 kg/m³)
+    
+    Returns:
+        float: peso en kilogramos
+    """
+    # Implementa aquí
+    pass
+```
+
+**Prueba:**
+```python
+assert peso_concreto(1) == 2400
+assert peso_concreto(5) == 12000
+```
+
+---
+
+### Función 5: Verificar Especificación
+```python
+def resistencia_cumple(fc_obtenido, fc_minimo=210):
+    """Verifica si f'c cumple especificación.
+    
+    Aplicación civil: control de calidad de concreto
+    
+    Args:
+        fc_obtenido: resistencia medida (kg/cm²)
+        fc_minimo: resistencia mínima especificada (default: 210)
+    
+    Returns:
+        bool: True si cumple, False si no
+    """
+    # Implementa aquí
+    pass
+```
+
+**Prueba:**
+```python
+assert resistencia_cumple(245) == True
+assert resistencia_cumple(185) == False
+assert resistencia_cumple(210) == True
+```
+
+---
+
+## Ahora: Usa tu Biblioteca
+
+Una vez implementadas todas las funciones, úsalas JUNTAS para resolver este problema:
+
+### Problema: Presupuesto de Losa
+
+Se va a fundir una losa de concreto:
+- Dimensiones: 10m × 8m × 0.15m
+- Densidad: 2400 kg/m³
+- Precio del concreto: Q1,500/m³
+- f'c especificado: 210 kg/cm²
+- f'c obtenido en prueba: 245 kg/cm²
+
+**Calcula y reporte:**
+1. Área de losa
+2. Volumen total
+3. Peso total
+4. Costo total
+5. ¿Cumple especificación?
 
 ```python
-def misterio1(x):
-    return x * x
+# Solución (usando tu biblioteca)
+
+print("LOSA DE CONCRETO")
+print("-" * 50)
+
+# Dimensiones
+largo = 10
+ancho = 8
+espesor = 0.15
+precio_m3 = 1500
+
+# 1. Área
+area = area_rectangulo(largo, ancho)
+print(f"Área: {area} m²")
+
+# 2. Volumen
+volumen = volumen_prisma(area, espesor)
+print(f"Volumen: {volumen} m³")
+
+# 3. Peso
+peso = peso_concreto(volumen)
+print(f"Peso: {peso:,.0f} kg")
+
+# 4. Costo
+costo = volumen * precio_m3
+print(f"Costo: Q {costo:,.2f}")
+
+# 5. Verificar especificación
+fc_obtenido = 245
+cumple = resistencia_cumple(fc_obtenido)
+print(f"Cumple especificación: {cumple}")
+
+print("-" * 50)
 ```
 
-"¡Es el cuadrado! ¿Lo vieron venir? Otros podrían escribirlo como x**2 o x*x. Es lo mismo."
-
-### Paso 3: Muestra Caja Negra 2
+**Salida esperada:**
 ```
-resultado = misterio2(10)
-print(resultado)  # Salida: 100
-```
-
-"¿Qué hace misterio2?"
-
-Recolecta adivinanzas. Revela:
-
-```python
-def misterio2(x):
-    return (x - 5) * (x + 5)
+LOSA DE CONCRETO
+──────────────────────────────────────────────
+Área: 80 m²
+Volumen: 12.0 m³
+Peso: 28,800 kg
+Costo: Q 18,000.00
+Cumple especificación: True
+──────────────────────────────────────────────
 ```
 
-"¿Sorpresa? Aquí hay una fórmula algebraica: (x-5)*(x+5). ¿Saben por qué misterio1(10) y misterio2(10) dan el mismo resultado? Porque (10-5)*(10+5) = 5*15 = 75... espera, eso es 75, no 100. Déjenme revisar... No, misterio2 debería ser (x-5)*(x+5) = x² - 25. Entonces misterio2(10) = 100 - 25 = 75. Ah, cambié el ejemplo. Déjanme ajustar."
+---
 
-[Profesor redefine]
+## Envío
 
-```python
-def misterio2(x):
-    return x ** 2
-```
+**Archivo:** `week10_biblioteca_civil.py`
 
-"Esperen, eso es igual a misterio1. Déjen que lo corrijo en vivo. Déjenme probar algo diferente..."
-
-```
-resultado = misterio2(3)
-print(resultado)  # Salida: 9
-```
-
-"¿Qué es misterio2 aquí?"
-
-```python
-def misterio2(n):
-    return n * 3
-```
-
-"¡Multiplica por 3!"
-
-### Paso 4: Muestra Caja Negra 3
-```
-resultado = misterio3("hola")
-print(resultado)  # Salida: 4
-```
-
-"¿Qué hace misterio3?"
-
-Recolecta adivinanzas. Revela:
-
-```python
-def misterio3(palabra):
-    return len(palabra)
-```
-
-"¡Devuelve la longitud! 'hola' tiene 4 letras."
-
-### Paso 5: Muestra Caja Negra 4
-```
-resultado = misterio4(7)
-print(resultado)  # Salida: [1, 2, 3, 4, 5, 6, 7]
-```
-
-"¿Qué hace misterio4?"
-
-Recolecta adivinanzas. Revela:
-
-```python
-def misterio4(n):
-    return list(range(1, n+1))
-```
-
-"¡Crea una lista del 1 al n!"
-
-### Paso 6: Los estudiantes crean su Caja Negra
-"Ahora ustedes. En grupo, creen una función misteriosa. Decidan:
-1. Qué parámetro recibe
-2. Qué retorna
-3. Escriban el código
-
-Luego me la muestran. Yo llamo la función y la clase adivina qué hace."
-
-Ejemplo que pueden crear:
-```python
-def misterio5(x):
-    return x * 2 + 1
-```
-
-Llamada: misterio5(5) → Salida: 11
-
-### Paso 7: Reflexión
-"¿Qué aprendimos? Las funciones son máquinas. No necesitamos saber cómo funcionan por dentro para usarlas. Solo necesitamos saber qué entrada espera y qué salida da. ¡ESO es abstracción!"
-
-## 💻 Código Inicio (escribir en vivo)
-
-```python
-# CAJAS NEGRAS - El estudiante SOLO ve esto
-
-# Caja Negra 1
-def misterio1(x):
-    return x * x
-
-# Caja Negra 2
-def misterio2(n):
-    return n * 3
-
-# Caja Negra 3
-def misterio3(palabra):
-    return len(palabra)
-
-# Caja Negra 4
-def misterio4(n):
-    return list(range(1, n+1))
-
-# Llamadas de ejemplo
-print(misterio1(5))        # ¿Qué aparece?
-print(misterio2(7))        # ¿Qué aparece?
-print(misterio3("python")) # ¿Qué aparece?
-print(misterio4(5))        # ¿Qué aparece?
-```
-
-## ✅ Solución Esperada
-
-```python
-# DESPUÉS DE ADIVINANZAS, EL PROFESOR REVELA:
-
-def misterio1(x):
-    return x * x
-
-def misterio2(n):
-    return n * 3
-
-def misterio3(palabra):
-    return len(palabra)
-
-def misterio4(n):
-    return list(range(1, n+1))
-
-# OUTPUT ESPERADO:
-# 25
-# 21
-# 6
-# [1, 2, 3, 4, 5]
-```
-
-## 🤔 Preguntas para la Clase
-- ¿Cómo deducen qué hace una función solo viendo entrada/salida?
-- ¿Hay múltiples formas de lograr el mismo resultado?
-- ¿Por qué es útil pensar en funciones como "cajas negras"?
-- ¿Cuánta información necesitan saber de una función para usarla?
-- Si misterio1(x) retorna x*x, ¿cuál sería misterio1(-5)?
-
-## 🔥 Variación Avanzada (si hay tiempo)
-
-Creen JUNTOS una "Caja Negra Desafío":
-```python
-def desafio(lista):
-    resultado = []
-    for numero in lista:
-        if numero % 2 == 0:
-            resultado.append(numero)
-    return resultado
-```
-
-Llamada: desafio([1, 2, 3, 4, 5, 6])
-
-¿Qué retorna? (Pista: solo números pares)
-
-Luego: "¿Podrían escribir esto de otra forma?"
-
-Respuesta posible:
-```python
-def desafio_v2(lista):
-    return [x for x in lista if x % 2 == 0]
-```
-
-¡Dos formas diferentes, mismo resultado! Eso es programación creativa.
-
+Debe contener:
+- 5 funciones implementadas
+- Pruebas de cada función (asserts)
+- Solución del problema de la losa
+- Docstrings profesionales

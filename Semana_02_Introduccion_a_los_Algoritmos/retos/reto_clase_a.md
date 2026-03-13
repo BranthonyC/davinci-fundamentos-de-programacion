@@ -1,235 +1,206 @@
-# Reto Clase A - El Algoritmo de la Mañana
+# Reto de Clase A: El Algoritmo de la Mezcla de Concreto
 
-## Tiempo estimado: 30 minutos
-## Herramienta recomendada: VSCode, Excalidraw (para dibujar el algoritmo)
+## Objetivo
 
-## Descripción
+Escribir un **pseudocódigo** y luego **código Python** para calcular los materiales necesarios para producir una cantidad de concreto de cierta resistencia.
 
-Un algoritmo es una serie de pasos ordenados para resolver un problema. Todos hacemos algoritmos sin darnos cuenta: cuando nos despertamos, seguimos un algoritmo de la mañana (levantarse, ducharse, desayunar, etc.).
+---
 
-En este reto, vamos a:
-1. Escribir en pseudocódigo el algoritmo de NUESTRA mañana
-2. Buscar ineficiencias
-3. Optimizar pasos
-4. Votar qué rutina es más eficiente
-5. Programarla en Python
+## Contexto
 
-## Guión para el Profesor (Live Coding)
+En Guatemala, la norma mínima de concreto es **f'c = 210 kg/cm²**. Pero los ingenieros usan la siguiente tabla de **relación agua-cemento (w/c)** según la resistencia:
 
-### Paso 1: Escribe TU algoritmo de la mañana en pseudocódigo
-Dibuja en la pizarra o Excalidraw:
+| f'c (kg/cm²) | w/c | Agua (L/m³) | Cemento (kg) |
+|---|---|---|---|
+| 175 | 0.60 | 180 | 300 |
+| 210 | 0.57 | 180 | 315 |
+| 280 | 0.50 | 190 | 380 |
+| 350 | 0.45 | 200 | 444 |
+
+---
+
+## Paso 1: Escribir Pseudocódigo
+
+Antes de codificar, describe los pasos en lenguaje natural:
+
 ```
-1. Despertarse
-2. Salir de la cama
-3. Ir al baño
-4. Ducharse
-5. ...
+ALGORITMO: Calcular Mezcla de Concreto
+
+INICIO
+  IMPRIMIR "Ingresa la resistencia deseada (f'c)"
+  LEER f_c
+  
+  IMPRIMIR "Ingresa el volumen en m³"
+  LEER volumen_m3
+  
+  // Determinar w/c según f'c
+  SI f_c <= 175 ENTONCES
+    w_c = 0.60
+    agua_por_m3 = 180
+    cemento_por_m3 = 300
+  SINO SI f_c <= 210 ENTONCES
+    w_c = 0.57
+    agua_por_m3 = 180
+    cemento_por_m3 = 315
+  SINO SI f_c <= 280 ENTONCES
+    w_c = 0.50
+    agua_por_m3 = 190
+    cemento_por_m3 = 380
+  SINO
+    w_c = 0.45
+    agua_por_m3 = 200
+    cemento_por_m3 = 444
+  FIN SI
+  
+  // Calcular cantidades totales
+  agua_total = agua_por_m3 * volumen_m3
+  cemento_total = cemento_por_m3 * volumen_m3
+  arena_total = cemento_total * 2.5  // Aproximado
+  grava_total = cemento_total * 4.0  // Aproximado
+  
+  // Mostrar resultados
+  IMPRIMIR "Para f'c = " + f_c + " kg/cm²"
+  IMPRIMIR "Volumen = " + volumen_m3 + " m³"
+  IMPRIMIR "Necesitas:"
+  IMPRIMIR "  • Agua: " + agua_total + " kg"
+  IMPRIMIR "  • Cemento: " + cemento_total + " kg"
+  IMPRIMIR "  • Arena: " + arena_total + " kg"
+  IMPRIMIR "  • Grava: " + grava_total + " kg"
+FIN
 ```
 
-### Paso 2: Cuenta cuántos pasos tiene
-"Mi mañana tiene 15 pasos"
+---
 
-### Paso 3: Identifica redundancias
-"Veo que voy al baño dos veces, podría optimizar"
-
-### Paso 4: Crea una versión mejorada
-"Versión optimizada: 10 pasos"
-
-### Paso 5: Codifica una versión simplificada en Python
-Muestra cada paso como una función que imprime qué estamos haciendo
-
-### Paso 6: Pide estudiantes que agreguen sus pasos
-Crea una rutina colaborativa
-
-## Código Inicio (escribir esto primero en vivo)
+## Paso 2: Código Python
 
 ```python
-# CLASE EN VIVO - Semana 2, Clase A
-# Tema: Algoritmo de la Mañana (Introducción a Algoritmos)
-# Herramienta: VSCode o Thonny
+# ================================================
+# ALGORITMO: CALCULADOR DE MEZCLA DE CONCRETO
+# ================================================
 
 print("=" * 60)
-print("EL ALGORITMO DE MI MAÑANA")
-print("=" * 60 + "\n")
-
-# Mi rutina matutina en pseudocódigo
-# Paso 1: Levantarme
-print("PASO 1: Abro los ojos")
-print("PASO 1.1: Me siento en la cama")
-print("PASO 1.2: Pongo los pies en el piso")
-
-# Paso 2: Asearme
-print("\nPASO 2: Voy al baño")
-print("PASO 2.1: Me cepillo los dientes")
-print("PASO 2.2: Me ducho")
-
-# Paso 3: Desayunar
-print("\nPASO 3: Voy a la cocina")
-print("PASO 3.1: Preparo café")
-print("PASO 3.2: Preparo tostadas")
-
-# Contar pasos
-pasos_totales = 7
-tiempo_minutos = 45
-
-print(f"\nTiempo total: {tiempo_minutos} minutos para {pasos_totales} pasos")
-print(f"Promedio por paso: {tiempo_minutos / pasos_totales:.1f} minutos")
-```
-
-## Solución Esperada
-
-```python
-# CLASE EN VIVO - Semana 2, Clase A
-# Tema: Algoritmo de la Mañana (Introducción a Algoritmos)
-# Herramienta: VSCode o Thonny
-
+print("CALCULADOR DE MEZCLA DE CONCRETO")
 print("=" * 60)
-print("EL ALGORITMO DE MI MAÑANA")
-print("=" * 60 + "\n")
 
-# Mi rutina matutina detallada
-print("VERSIÓN INICIAL (Ineficiente):")
-print("1. Despertarme")
-print("2. Salir de la cama")
-print("3. Ir al baño")
-print("4. Cepillarme dientes")
-print("5. Ducharme")
-print("6. Secarse")
-print("7. Ir a la habitación")
-print("8. Buscar ropa")
-print("9. Ponerse ropa")
-print("10. Ir a la cocina")
-print("11. Preparar café")
-print("12. Esperar a que se prepare")
-print("13. Preparar tostadas")
-print("14. Esperar a que se calienten")
-print("15. Desayunar")
+# Entrada de datos
+f_c = float(input("\nIngresa f'c deseado (kg/cm²): "))
+volumen_m3 = float(input("Ingresa volumen (m³): "))
 
-pasos_iniciales = 15
-tiempo_inicial = 60  # minutos
-
-print(f"\nPasos: {pasos_iniciales}")
-print(f"Tiempo: {tiempo_inicial} minutos")
-
-# Ahora vamos a optimizar
-print("\n" + "=" * 60)
-print("VERSIÓN OPTIMIZADA (Eficiente):")
-print("=" * 60 + "\n")
-
-# Optimizaciones
-print("Cambios:")
-print("- Poner café mientras nos duchamos (paralelismo)")
-print("- Poner tostadas mientras nos visten (paralelismo)")
-print("- Eliminar búsqueda de ropa (preparar la noche anterior)")
-
-optimizaciones = [
-    "Poner café mientras ducha",
-    "Poner tostadas mientras viste",
-    "Ropa preparada noche anterior"
-]
-
-print("\nAlgoritmo optimizado:")
-paso = 1
-print(f"{paso}. Despertarme")
-paso += 1
-print(f"{paso}. Salir de la cama")
-paso += 1
-print(f"{paso}. Poner café (mientras me ducho)")
-paso += 1
-print(f"{paso}. Ir al baño")
-paso += 1
-print(f"{paso}. Ducharme")
-paso += 1
-print(f"{paso}. Secarse y ponerse ropa (preparada)")
-paso += 1
-print(f"{paso}. Poner tostadas")
-paso += 1
-print(f"{paso}. Desayunar")
-
-pasos_optimizados = paso - 1
-tiempo_optimizado = 35  # minutos
-
-print(f"\nPasos: {pasos_optimizados}")
-print(f"Tiempo: {tiempo_optimizado} minutos")
-
-# Comparación
-print("\n" + "=" * 60)
-print("COMPARACIÓN")
-print("=" * 60)
-print(f"\nPasos reducidos: {pasos_iniciales} -> {pasos_optimizados} ({pasos_iniciales - pasos_optimizados} pasos menos)")
-print(f"Tiempo reducido: {tiempo_inicial} -> {tiempo_optimizado} ({tiempo_inicial - tiempo_optimizado} minutos menos)")
-print(f"Eficiencia mejorada: {((tiempo_inicial - tiempo_optimizado) / tiempo_inicial) * 100:.1f}%")
-
-# Ahora preguntamos a los estudiantes
-print("\n" + "=" * 60)
-print("¿CUÁL ES TU RUTINA MATUTINA?")
-print("=" * 60 + "\n")
-
-tu_tiempo_minutos = int(input("¿Cuántos minutos te toma? "))
-tu_pasos = int(input("¿Cuántos pasos principales tienes? "))
-
-print(f"\nTu rutina: {tu_pasos} pasos en {tu_tiempo_minutos} minutos")
-print(f"Promedio por paso: {tu_tiempo_minutos / tu_pasos:.1f} minutos")
-
-# Comparar
-if tu_tiempo_minutos < tiempo_optimizado:
-    print(f"¡Eres más rápido que el profesor en {tiempo_optimizado - tu_tiempo_minutos} minutos!")
-elif tu_tiempo_minutos > tiempo_inicial:
-    print(f"Podrías optimizar {tu_tiempo_minutos - tiempo_inicial} minutos")
+# Determinar w/c y cantidades por m³
+if f_c <= 175:
+    w_c = 0.60
+    agua_por_m3 = 180
+    cemento_por_m3 = 300
+elif f_c <= 210:
+    w_c = 0.57
+    agua_por_m3 = 180
+    cemento_por_m3 = 315
+elif f_c <= 280:
+    w_c = 0.50
+    agua_por_m3 = 190
+    cemento_por_m3 = 380
 else:
-    print("Tu rutina es bastante eficiente")
+    w_c = 0.45
+    agua_por_m3 = 200
+    cemento_por_m3 = 444
+
+# Calcular cantidades totales
+agua_total = agua_por_m3 * volumen_m3
+cemento_total = cemento_por_m3 * volumen_m3
+arena_total = cemento_total * 2.5  # Aproximado
+grava_total = cemento_total * 4.0  # Aproximado
+
+# Mostrar resultados
+print("\n" + "-" * 60)
+print("RESULTADOS")
+print("-" * 60)
+print(f"Resistencia (f'c): {f_c} kg/cm²")
+print(f"Relación agua-cemento (w/c): {w_c}")
+print(f"Volumen total: {volumen_m3} m³")
+
+print("\nMATERIALES NECESARIOS:")
+print(f"  • Agua:    {agua_total:,.0f} kg ({agua_total:,.0f} litros)")
+print(f"  • Cemento: {cemento_total:,.0f} kg")
+print(f"  • Arena:   {arena_total:,.0f} kg")
+print(f"  • Grava:   {grava_total:,.0f} kg")
+
+# Cálculo de peso total y costo (bonus)
+peso_total = agua_total + cemento_total + arena_total + grava_total
+costo_por_m3 = 2500  # Quetzales (aproximado)
+costo_total = costo_por_m3 * volumen_m3
+
+print(f"\nPeso total: {peso_total:,.0f} kg")
+print(f"Costo estimado (Q {costo_por_m3}/m³): Q {costo_total:,.2f}")
+
+print("=" * 60)
 ```
 
-## Preguntas para la Clase
+---
 
-1. **¿Qué significa que un algoritmo sea "eficiente"?**
-   - Respuesta esperada: Que use menos pasos o menos tiempo para lograr el mismo resultado.
+## Salida Esperada
 
-2. **¿Cuál es la diferencia entre los pasos 1 a 5 de mi algoritmo y los pasos 1 a 8 del tuyo?**
-   - Respuesta esperada: Que tenemos diferentes formas de hacer las mismas cosas. Ambas son válidas, pero una puede ser más rápida.
+```
+============================================================
+CALCULADOR DE MEZCLA DE CONCRETO
+============================================================
 
-3. **¿Dónde encontraste la mayor pérdida de tiempo en TU rutina?**
-   - Dejar que piensen: buscar ropa, esperar café, distracciones
+Ingresa f'c deseado (kg/cm²): 210
+Ingresa volumen (m³): 1.5
 
-4. **¿Podrías paralelizar (hacer simultáneamente) algún paso de tu rutina?**
-   - Respuesta esperada: Sí, muchas tareas pueden hacerse en paralelo si se planifican bien.
+------------------------------------------------------------
+RESULTADOS
+------------------------------------------------------------
+Resistencia (f'c): 210 kg/cm²
+Relación agua-cemento (w/c): 0.57
+Volumen total: 1.5 m³
 
-5. **¿Cuál sería el algoritmo de la mañana más RÁPIDO posible? ¿Sacrificarías algo?**
-   - Dejar que discutan: menos higiene, menos desayuno, etc.
+MATERIALES NECESARIOS:
+  • Agua:    270 kg (270 litros)
+  • Cemento: 472 kg
+  • Arena:   1,182 kg
+  • Grava:   1,890 kg
 
-## Variación Avanzada (si hay tiempo)
+Peso total: 3,814 kg
+Costo estimado (Q 2,500/m³): Q 3,750.00
+============================================================
+```
+
+---
+
+## Variantes (Desafíos Adicionales)
+
+### Variante 1: Agregar verificación de slump
 
 ```python
-# Implementar un sistema de prioridades
+print("¿Cuál es el slump deseado (cm)? (0-20)")
+slump = float(input())
 
-rutinas = {
-    "Profesor Carlos": {
-        "pasos": 8,
-        "tiempo": 35,
-        "optimizaciones": ["Paralelismo", "Preparación previa"]
-    },
-    "Estudiante 1": {
-        "pasos": 12,
-        "tiempo": 50,
-        "optimizaciones": []
-    },
-    "Estudiante 2": {
-        "pasos": 6,
-        "tiempo": 25,
-        "optimizaciones": ["Muchas", "Demasiadas"]
-    }
-}
-
-print("RANKING DE EFICIENCIA:")
-print("-" * 60)
-
-# Ordenar por tiempo
-rutinas_ordenadas = sorted(rutinas.items(), key=lambda x: x[1]["tiempo"])
-
-posicion = 1
-for nombre, datos in rutinas_ordenadas:
-    print(f"{posicion}. {nombre}: {datos['tiempo']} minutos ({datos['pasos']} pasos)")
-    print(f"   Optimizaciones: {', '.join(datos['optimizaciones']) if datos['optimizaciones'] else 'Ninguna'}")
-    posicion += 1
+if slump < 5:
+    print("⚠️ Mezcla muy seca, puede no fluir bien")
+elif slump > 15:
+    print("⚠️ Mezcla muy húmeda, resistencia comprometida")
+else:
+    print("✓ Slump dentro del rango")
 ```
+
+### Variante 2: Calcular número de sacos
+
+```python
+peso_saco_cemento = 42.5  # kg por saco (norma)
+sacos_necesarios = cemento_total / peso_saco_cemento
+print(f"Sacos de cemento: {sacos_necesarios:.1f}")
+```
+
+### Variante 3: Guardar en archivo (próximas semanas)
+
+---
+
+## Criterios de Éxito
+
+✓ Pseudocódigo está bien estructurado  
+✓ Código Python corre sin errores  
+✓ Acepta entrada del usuario  
+✓ Calcula correctamente según f'c  
+✓ Muestra resultados formateados  
+✓ (Bonus) Calcula costo aproximado  
 

@@ -1,129 +1,165 @@
-# Diapositivas: Lenguajes de Programación, Traductores e Introducción a Python
-
-## Diapositiva 1: Título
-**Lenguajes de Programación, Traductores e Introducción a Python**
-- Universidad Da Vinci de Guatemala
-- Fundamentos de Programación 1
-- Semana 1, Clase B
+# Diapositivas: Tu Primera Herramienta - Python
 
 ---
 
-## Diapositiva 2: El Problema
-```
-El CPU entiende:  10110010 01100001
-Nosotros escribimos: Python, Java, C++
+## Diapositiva 1: Python en Tu Máquina
 
-¿Cómo cerramos la brecha?
+### ¿Dónde está Python?
+
 ```
+Windows / Mac / Linux
+      ↓
+   Símbolo del sistema / Terminal
+      ↓
+   python --version
+      ↓
+   Python 3.10.x ✓ (ya está)
+```
+
+Si no lo ves: descarga en www.python.org (es gratis)
 
 ---
 
-## Diapositiva 3: Jerarquía de Lenguajes
+## Diapositiva 2: Tres Formas de Usar Python
+
 ```
-          BAJO NIVEL
-         (Difícil, rápido)
-               ↑
-    - Código de Máquina
-    - Ensamblador (Assembly)
-    
-         ALTO NIVEL
-        (Fácil, slower)
-               ↑
-    - Python
-    - Java
-    - C++
-    - JavaScript
+1. INTERACTIVO           2. ARCHIVO .py          3. IDE
+   (rápido, probar)       (profesional, guardar) (visual, fácil)
+   
+   >>> print("Hola")      mi_programa.py          Thonny
+   Hola                   [código guardado]       [click aquí]
+   
+   Para aprender          Para proyectos          Para principiantes
 ```
+
+**Hoy:** Modo interactivo → Archivos .py
 
 ---
 
-## Diapositiva 4: Código de Máquina vs Ensamblador vs Python
-```
-Máquina: 10110000 01100001
-Asm:     MOV AX, 5
-Python:  x = 5
-```
+## Diapositiva 3: Tu Primera Línea de Código
 
----
+### `print()` = muestra en pantalla
 
-## Diapositiva 5: Compilador - Proceso
-```
-┌──────────────┐
-│ Código Fuente│  Ejemplo: C++, Java, Rust
-└──────┬───────┘
-       │
-       ↓ COMPILADOR (antes de ejecutar)
-       │
-       ↓
-   Código Máquina
-       │
-       ↓ EJECUTAR
-       ↓
-     OUTPUT
-```
-
----
-
-## Diapositiva 6: Intérprete - Proceso
-```
-┌──────────────┐
-│ Código Fuente│  Ejemplo: Python, JavaScript
-└──────┬───────┘
-       │
-       ↓ EJECUTAR
-       │ (INTÉRPRETE traduce línea por línea)
-       ↓
-     OUTPUT
-```
-
----
-
-## Diapositiva 7: Compilador vs Intérprete
-| Característica | Compilador | Intérprete |
-|---|---|---|
-| Velocidad | Rápido | Lento |
-| Desarrollo | Lento (compile) | Rápido |
-| Errores | Antes de ejecutar | Mientras ejecuta |
-| Portabilidad | Específico del SO | Universal |
-| Ejemplo | C++, Java | Python, JavaScript |
-
----
-
-## Diapositiva 8: ¿Por Qué Python?
-```
-✓ Fácil de aprender
-✓ Sintaxis clara
-✓ Muy versátil
-✓ Enorme comunidad
-✓ Usado por Google, Netflix, Spotify
-```
-
----
-
-## Diapositiva 9: Tu Primer Programa
 ```python
-print("Hola Mundo")
+>>> print("Hola, Ingeniero Civil")
+Hola, Ingeniero Civil
 ```
 
-**Eso es todo.**
-
-- `print` = función para mostrar texto
-- `"Hola Mundo"` = el mensaje
-- Presiona Enter → Sale el resultado
+| Código | Resultado |
+|---|---|
+| `print(10)` | 10 |
+| `print(10 + 5)` | 15 |
+| `print("Área")` | Área |
 
 ---
 
-## Diapositiva 10: Cómo Ejecutar Python
-**Opción 1: Python IDLE**
-- Aplicación gráfica
-- Escribir y ejecutar directamente
+## Diapositiva 4: Python como Calculadora
 
-**Opción 2: Terminal**
-```bash
-python archivo.py
+### Operaciones básicas:
+
+```
++   Suma           10 + 5 = 15
+-   Resta          10 - 5 = 5
+*   Multiplicación 10 * 5 = 50
+/   División       10 / 5 = 2.0
+**  Potencia       2 ** 3 = 8
+%   Módulo         10 % 3 = 1
 ```
 
-**Opción 3: Google Colab (en línea)**
-- colab.research.google.com
-- Sin instalar nada
+**Aplicación:** Cálculo de área de un lote
+
+```python
+>>> 10 * 15
+150
+```
+
+---
+
+## Diapositiva 5: Variables = Cajas Etiquetadas
+
+```
+Sin Python (Excel):
+┌────────────┐
+│   Cell A1  │ = 10
+└────────────┘
+
+Con Python:
+ancho = 10
+largo = 15
+area = ancho * largo  # 150
+```
+
+**Ventaja:** El nombre `area` describe qué es (vs "A1")
+
+---
+
+## Diapositiva 6: Conversión de Unidades
+
+### Problema real en Guatemala
+
+```
+Material en pies (ft) → necesito metros (m)
+1 pie = 0.3048 metros
+
+100 ft = 100 * 0.3048 = 30.48 m
+
+Con Python:
+pies = 100
+metros = pies * 0.3048
+print(f"{pies} ft = {metros:.4f} m")
+```
+
+| De | A | Convertir |
+|---|---|---|
+| Pies | Metros | × 0.3048 |
+| Acres | m² | × 4046.86 |
+| kg/cm² | MPa | × 0.0981 |
+
+---
+
+## Diapositiva 7: Orden de Operaciones
+
+### Python respeta la matemática
+
+```
+1. Paréntesis ( )
+2. Potencias **
+3. * y /
+4. + y -
+```
+
+**Ejemplo:**
+
+```python
+2 + 3 * 4 = ?
+
+Paso 1: 3 * 4 = 12
+Paso 2: 2 + 12 = 14
+```
+
+**Aplicación:** Cálculo de carga sísmica
+
+```python
+peso = 100
+carga_sismica = peso * 0.30
+```
+
+---
+
+## Diapositiva 8: Formato Bonito (f-strings)
+
+### De aquí:
+```python
+area = 250.5
+print(area)
+# Output: 250.5
+```
+
+### A aquí:
+```python
+print(f"Área: {area:.2f} m²")
+# Output: Área: 250.50 m²
+```
+
+**Esto es un REPORTE profesional, no solo números.**
 

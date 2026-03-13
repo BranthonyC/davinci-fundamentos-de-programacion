@@ -1,113 +1,185 @@
-# Diapositivas: Repaso de Conceptos Clave - Semana 09
+# Diapositivas - Semana 09 Clase A: Repaso Interactivo
 
-## Diapositiva 1: Contenido del Curso
-- **Semanas 1-2**: Variables, tipos de datos, input/output
-- **Semanas 3-4**: Operadores, expresiones, precedencia
-- **Semanas 5-6**: Condicionales (if, elif, else)
-- **Semanas 7-8**: Bucles (while, for), break, continue
-
----
-
-## Diapositiva 2: Variables y Tipos
+## Diapositiva 1: Portada
 ```
-Variable = Contenedor de datos en memoria
-
-Tipos principales:
-- int: 42, -5, 0
-- float: 3.14, -2.5, 0.0
-- str: "Hola", 'Python'
-- bool: True, False
+┌─────────────────────────────────────────────────┐
+│      SEMANA 09 - CLASE A: REPASO INTERACTIVO    │
+│                                                 │
+│    Python para Ingenieros Civiles Reales        │
+│                                                 │
+│    "De 20 minutos a mano → 10 segundos en      │
+│     Python"                                     │
+└─────────────────────────────────────────────────┘
 ```
 
----
+## Diapositiva 2: Objetivos
+- ✓ Repasar VARIABLES con un caso real de ingeniería civil
+- ✓ Repasar CONDICIONALES para verificación de especificaciones
+- ✓ Repasar CICLOS WHILE para acumulación de datos
+- ✓ Repasar CICLOS FOR para generar tablas
+- ✓ Entender que Python = herramienta para trabajar más rápido
 
-## Diapositiva 3: Operadores Aritméticos
+## Diapositiva 3: Variables - Problema Real
 ```
-+ suma           10 + 5 = 15
-- resta          10 - 5 = 5
-* multiplicación 10 * 5 = 50
-/ división       10 / 5 = 2.0
-// div entera    10 // 3 = 3
-% módulo         10 % 3 = 1
-** potencia      2 ** 3 = 8
-```
+COLUMNA DE CONCRETO
+┌──────────────┐
+│   30 cm      │ ← base
+│   x          │
+│   30 cm      │
+├──────────────┤
+│              │
+│    3.2 m     │ ← altura
+│    alto      │
+│              │
+└──────────────┘
 
----
-
-## Diapositiva 4: Comparaciones y Lógica
-```
-== igual        5 == 5 → True
-!= distinto     5 != 3 → True
-< menor         3 < 5 → True
-> mayor         5 > 3 → True
-<= menor/igual  5 <= 5 → True
-
-and (y)         True and True → True
-or (o)          False or True → True
-not (no)        not True → False
+A mano: 900 cm² × 320 cm = ... (15 minutos)
+Python: area_cm2 = 30 ** 2  (1 segundo)
 ```
 
----
-
-## Diapositiva 5: Condicionales (if/elif/else)
+## Diapositiva 4: Variables - Código
 ```python
-if condición1:
-    # código si condición1 es verdadera
-elif condición2:
-    # código si condición2 es verdadera
+# Variables con UNIDADES claras
+base_cm = 30
+altura_cm = 320        # 3.2 m
+densidad_concreto = 2400  # kg/m³
+
+# Cálculos paso a paso
+area_base = base_cm ** 2
+print(f"Área base: {area_base} cm²")
+# Output: Área base: 900 cm²
+```
+
+## Diapositiva 5: Condicionales - Verificación
+```
+ESPECIFICACIÓN: f'c ≥ 210 kg/cm²
+
+┌─ Prueba: f'c = 245 kg/cm² ─┐
+│ ¿245 ≥ 210?                │
+│ SÍ → ✓ CUMPLE              │
+└────────────────────────────┘
+
+┌─ Prueba: f'c = 180 kg/cm² ─┐
+│ ¿180 ≥ 210?                │
+│ NO → ✗ RECHAZADO           │
+└────────────────────────────┘
+```
+
+## Diapositiva 6: Condicionales - Código
+```python
+if fc_prueba >= 210:
+    print("✓ CUMPLE")
 else:
-    # código si ninguna es verdadera
+    print("✗ RECHAZADO")
+
+# Múltiple: clasificación de suelo
+if plasticidad < 7:
+    tipo = "Arena"
+elif plasticidad < 20:
+    tipo = "Limo"
+else:
+    tipo = "Arcilla"
 ```
 
----
+## Diapositiva 7: While - Acumulación
+```
+PRESUPUESTO DE 5 MATERIALES
 
-## Diapositiva 6: Bucle While
+Material 1: Q 1200  |  Total:  Q 1,200
+Material 2: Q  850  |  Total:  Q 2,050
+Material 3: Q 2100  |  Total:  Q 4,150
+Material 4: Q  450  |  Total:  Q 4,600
+Material 5: Q 1900  |  Total:  Q 6,500 ← Final
+
+A mano: sumar 5 veces (tedioso)
+While: acumular automáticamente
+```
+
+## Diapositiva 8: While - Código
 ```python
-while condición:
-    # código que se repite
-    # mientras condición sea verdadera
-    # actualiza la condición
+presupuesto = 0
+indice = 0
+materiales = [1200, 850, 2100, 450, 1900]
+
+while indice < len(materiales):
+    presupuesto += materiales[indice]
+    indice += 1
+
+print(f"Total: Q {presupuesto}")
 ```
-Cuidado: evita bucles infinitos
 
----
+## Diapositiva 9: For - Tablas de Datos
+```
+CARGA vs PROFUNDIDAD CIMENTACIÓN
 
-## Diapositiva 7: Bucle For
+Carga (T)  | Profundidad (m)
+    5      |      1.0
+    6      |      1.2
+    7      |      1.4
+   ...     |     ...
+   15      |      3.0
+
+A mano: 11 filas = 20 minutos
+For: generar automáticamente
+```
+
+## Diapositiva 10: For - Código
 ```python
-for variable in secuencia:
-    # código que se repite
-    # para cada elemento
-
-for i in range(5):  # i = 0, 1, 2, 3, 4
-    print(i)
+print("Carga | Profundidad")
+for carga in range(5, 16):
+    profundidad = 0.2 * carga
+    print(f"{carga:>4} | {profundidad:>11.2f}")
 ```
 
----
-
-## Diapositiva 8: Palabras Clave de Control
+## Diapositiva 11: Resumen - Conceptos
 ```
-break     - sale del bucle inmediatamente
-continue  - salta a la siguiente iteración
-pass      - no hace nada (placeholder)
-```
-
----
-
-## Diapositiva 9: Input/Output
-```python
-nombre = input("¿Cuál es tu nombre? ")
-print(f"Hola, {nombre}!")
-
-numero = int(input("Ingresa un número: "))
-print(f"Número * 2 = {numero * 2}")
+CONCEPTO    → USO EN INGENIERÍA
+────────────────────────────────────
+Variables   → Guardar medidas del proyecto
+Condicionales → Verificar especificaciones
+While       → Acumular cantidades
+For         → Generar tablas de datos
 ```
 
----
+## Diapositiva 12: Comparación Tiempo
+```
+TAREA: Presupuesto de 10 materiales
 
-## Diapositiva 10: Resumen - Estructuras Principales
-1. **Secuencia**: instrucciones una tras otra
-2. **Selección**: decidir qué hacer (if/elif/else)
-3. **Repetición**: hacer algo múltiples veces (for/while)
+     CON LÁPIZ Y PAPEL
+     ┌──────────────────┐
+     │ ~20 minutos      │
+     │ + errores        │
+     │ + tomar apuntes  │
+     └──────────────────┘
 
-Combina estas para resolver cualquier problema.
+     CON PYTHON
+     ┌──────────────────┐
+     │ ~30 segundos     │
+     │ cero errores     │
+     │ resultados claros│
+     └──────────────────┘
+```
 
+## Diapositiva 13: Próximas Semanas
+```
+Semana 09: REPASO (esta semana)
+          ↓
+Semana 10: FUNCIONES (fórmulas reutilizables)
+          ↓
+Semana 11-15: PROYECTOS (cosas reales)
+          ↓
+Semana 16: ¡Muestra tu estimador de costos!
+```
+
+## Diapositiva 14: Cierre
+```
+Hasta ahora:
+✓ Guardas datos en variables
+✓ Verificas condiciones
+✓ Repites tareas (mientras y para)
+
+Próximo: FUNCIONES
+→ Reutilizar código
+→ Proyectos más grandes
+→ Código profesional
+```

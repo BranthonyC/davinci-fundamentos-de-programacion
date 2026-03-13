@@ -1,133 +1,49 @@
-# Clase B: Patrones con while y Ejercicios Prácticos
+# Ciclo While Avanzado: break y continue
 
-## Patrón 1: Suma de N Números
-
-```python
-n = int(input("¿Cuántos números? "))
-suma = 0
-contador = 0
-
-while contador < n:
-    numero = int(input(f"Número {contador + 1}: "))
-    suma = suma + numero
-    contador = contador + 1
-
-promedio = suma / n
-print(f"Suma: {suma}")
-print(f"Promedio: {promedio}")
-```
-
----
-
-## Patrón 2: Buscar Número
+## break: Salir del Ciclo
 
 ```python
-numero_secreto = 42
-intento = None
-
-while intento != numero_secreto:
-    intento = int(input("Adivina el número: "))
+while True:
+    entrada = input("Enter (q para salir): ")
     
-    if intento < numero_secreto:
-        print("Muy bajo")
-    elif intento > numero_secreto:
-        print("Muy alto")
-    else:
-        print("¡Correcto!")
+    if entrada == "q":
+        break  # Sale del while
+    
+    print(f"Escribiste: {entrada}")
 ```
 
 ---
 
-## Patrón 3: Validación Repetida
+## continue: Saltar a Siguiente Iteración
+
+```python
+contador = 0
+while contador < 10:
+    contador = contador + 1
+    
+    if contador % 2 == 0:  # Si es par
+        continue  # Salta a siguiente iteración
+    
+    print(contador)  # Solo imprime impares
+```
+
+---
+
+## Ejemplo: Entrada con Validación
 
 ```python
 while True:
     try:
-        edad = int(input("Edad (0-150): "))
+        area = float(input("Área (m²): "))
         
-        if 0 <= edad <= 150:
-            print(f"Edad válida: {edad}")
-            break
-        else:
-            print("Fuera de rango")
-    except ValueError:
-        print("Debes ingresar un número")
-```
-
----
-
-## Patrón 4: Tabla de Multiplicar
-
-```python
-numero = int(input("¿Tabla de cuál número? "))
-multiplicador = 1
-
-while multiplicador <= 10:
-    resultado = numero * multiplicador
-    print(f"{numero} x {multiplicador} = {resultado}")
-    multiplicador += 1
-```
-
----
-
-## Patrón 5: Máximo y Mínimo
-
-```python
-cantidad = int(input("¿Cuántos números? "))
-contador = 0
-maximo = None
-minimo = None
-
-while contador < cantidad:
-    numero = int(input(f"Número {contador + 1}: "))
-    
-    if contador == 0:
-        maximo = numero
-        minimo = numero
-    else:
-        if numero > maximo:
-            maximo = numero
-        if numero < minimo:
-            minimo = numero
-    
-    contador += 1
-
-print(f"Máximo: {maximo}")
-print(f"Mínimo: {minimo}")
-```
-
----
-
-## Ejercicio: Juego de Números
-
-```python
-import random
-
-numero_secreto = random.randint(1, 100)
-intentos = 0
-
-print("¡Adivina el número entre 1 y 100!")
-
-while True:
-    intento = int(input("Tu intento: "))
-    intentos += 1
-    
-    if intento < numero_secreto:
-        print("Muy bajo")
-    elif intento > numero_secreto:
-        print("Muy alto")
-    else:
-        print(f"¡Ganaste en {intentos} intentos!")
+        if area <= 0:
+            print("Error: Área debe ser positiva")
+            continue
+        
         break
+    except ValueError:
+        print("Error: Ingresa un número")
+
+print(f"Área válida: {area} m²")
 ```
-
----
-
-## Resumen de Patrones
-
-1. **Acumulador:** Suma valores
-2. **Contador:** Cuenta iteraciones
-3. **Búsqueda:** Encuentra un valor
-4. **Validación:** Asegura entrada válida
-5. **Estadísticas:** Máximo, mínimo, promedio
 

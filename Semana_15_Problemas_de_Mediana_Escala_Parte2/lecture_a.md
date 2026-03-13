@@ -1,114 +1,102 @@
-# Clase A: Implementación Completa - Semana 15
+# Semana 15 - Clase A: Implementación Completa
 
-## Completar la Implementación
+## Hook
+**"Esta semana implementamos el estimador COMPLETO. Al final tendrás un programa que puedes usar en tu carrera."**
 
-En esta semana completamos el sistema iniciado en Semana 14.
+---
 
-### Elementos Adicionales a Implementar
+## Implementar Partida por Partida
 
-#### 1. Validación Robusta
-
+### 1. Cimientos
 ```python
-def validar_email(email):
-    """Valida un formato de email"""
-    return "@" in email and "." in email
-
-def validar_nombre(nombre):
-    """Valida el nombre"""
-    return len(nombre) > 0 and nombre.replace(" ", "").isalpha()
-
-def obtener_entrada_valida(solicitud, tipo, validador):
-    """Obtiene entrada válida del usuario"""
-    while True:
-        try:
-            entrada = input(solicitud)
-            if validador(entrada):
-                return entrada
-            print("Entrada inválida")
-        except Exception as e:
-            print(f"Error: {e}")
+def costo_cimientos(area_m2, perimetro, precio_m3=1500):
+    volumen = perimetro * 0.8 * 0.4
+    return volumen * precio_m3
 ```
 
-#### 2. Manejo de Errores con Try/Except
-
+### 2. Columnas
 ```python
-def agregar_calificacion_segura(estudiante, materia, calificacion_str):
-    """Agrega calificación con manejo de errores"""
-    try:
-        calificacion = float(calificacion_str)
-        
-        if not (0 <= calificacion <= 100):
-            return False, "Calificación debe estar entre 0 y 100"
-        
-        estudiante["calificaciones"][materia] = calificacion
-        return True, "Calificación registrada"
+def costo_columnas(num_pisos, area_m2, precio_m3=1500):
+    num_columnas = int(area_m2 / 25)  # aprox
+    volumen_columna = 0.3 * 0.3 * 3.2 * num_pisos
+    volumen_total = volumen_columna * num_columnas
+    return volumen_total * precio_m3
+```
+
+### 3. Losas
+```python
+def costo_losas(num_pisos, area_m2, precio_m3=1500):
+    volumen = area_m2 * num_pisos * 0.15  # espesor 15cm
+    return volumen * precio_m3
+```
+
+### 4. Paredes
+```python
+def costo_paredes(area_m2, perimetro, num_pisos, precio_block=80, precio_mortero=50):
+    altura = num_pisos * 3.2
+    area_paredes = perimetro * altura
+    bloques = int(area_paredes / (0.20 * 0.15)) * 1.05
+    sacos_mortero = int(area_paredes / 5)
     
-    except ValueError:
-        return False, "Debe ingresar un número válido"
-    except Exception as e:
-        return False, f"Error: {e}"
+    costo_bloques = bloques * precio_block
+    costo_mortero = sacos_mortero * precio_mortero
+    return costo_bloques + costo_mortero
 ```
 
-#### 3. Pruebas de Funciones
-
+### 5. Instalaciones y Acabados
 ```python
-def prueba_crear_estudiante():
-    """Prueba la función crear_estudiante"""
-    est = crear_estudiante("Juan", "juan@example.com")
-    assert est["nombre"] == "Juan"
-    assert est["email"] == "juan@example.com"
-    print("✓ Prueba crear_estudiante pasada")
+def costo_instalaciones(area_m2, precio_electricidad=30, precio_plomeria=40):
+    return area_m2 * (precio_electricidad + precio_plomeria)
 
-def prueba_calcular_promedio():
-    """Prueba el cálculo de promedio"""
-    est = crear_estudiante("Juan", "juan@example.com")
-    est["calificaciones"] = {"Mat": 80, "Esp": 90}
-    promedio = calcular_promedio_estudiante(est)
-    assert promedio == 85
-    print("✓ Prueba calcular_promedio pasada")
-
-def ejecutar_pruebas():
-    """Ejecuta todas las pruebas"""
-    prueba_crear_estudiante()
-    prueba_calcular_promedio()
-    print("\n✓ Todas las pruebas pasaron")
+def costo_acabados(area_m2, acabado_nivel=2):
+    precios_acabado = {1: 50, 2: 100, 3: 150}
+    precio = precios_acabado.get(acabado_nivel, 100)
+    return area_m2 * precio
 ```
 
-#### 4. Características Avanzadas
+---
 
-**Búsqueda avanzada:**
-```python
-def buscar_estudiantes_por_estado(sistema, estado_buscado):
-    """Busca estudiantes por estado"""
-    resultados = []
-    for est in sistema["estudiantes"]:
-        promedio = calcular_promedio_estudiante(est)
-        estado = obtener_estado(promedio)
-        if estado == estado_buscado:
-            resultados.append(est)
-    return resultados
-```
+## Función Principal
 
-**Estadísticas:**
 ```python
-def obtener_estadisticas(sistema):
-    """Obtiene estadísticas del sistema"""
-    promedios = []
-    for est in sistema["estudiantes"]:
-        promedios.append(calcular_promedio_estudiante(est))
+def estimador_costo_casa(area_m2, num_pisos, acabado_nivel=2):
+    """Estima costo completo de casa."""
     
-    if not promedios:
-        return None
+    perimetro = 4 * (area_m2 ** 0.5)
+    
+    # Calcular cada partida
+    cimientos = costo_cimientos(area_m2, perimetro)
+    columnas = costo_columnas(num_pisos, area_m2)
+    losas = costo_losas(num_pisos, area_m2)
+    paredes = costo_paredes(area_m2, perimetro, num_pisos)
+    instalaciones = costo_instalaciones(area_m2)
+    acabados = costo_acabados(area_m2, acabado_nivel)
+    
+    # Subtotal
+    subtotal = cimientos + columnas + losas + paredes + instalaciones + acabados
+    
+    # Mano de obra (20% del costo directo)
+    mano_obra = subtotal * 0.20
+    
+    # Total
+    total = subtotal + mano_obra
     
     return {
-        "cantidad_estudiantes": len(sistema["estudiantes"]),
-        "promedio_general": sum(promedios) / len(promedios),
-        "promedio_maximo": max(promedios),
-        "promedio_minimo": min(promedios)
+        "cimientos": cimientos,
+        "columnas": columnas,
+        "losas": losas,
+        "paredes": paredes,
+        "instalaciones": instalaciones,
+        "acabados": acabados,
+        "subtotal": subtotal,
+        "mano_obra": mano_obra,
+        "total": total,
+        "costo_m2": total / area_m2,
     }
 ```
 
 ---
 
-**Próxima semana**: Presentación final del proyecto único.
+## Próxima Clase
 
+Refinar, validar, y generar reportes profesionales.

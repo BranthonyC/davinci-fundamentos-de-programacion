@@ -1,146 +1,125 @@
-# Diapositivas: Scope, Parámetros Avanzados y Composición - Semana 10
+# Diapositivas - Semana 10 Clase B: Funciones Avanzadas
 
-## Diapositiva 1: Scope - Local vs Global
+## Diapositiva 1: Portada
+```
+SEMANA 10 - CLASE B: FUNCIONES AVANZADAS
+Múltiples parámetros, return múltiple, scope, jerarquía
+```
+
+## Diapositiva 2: Return Múltiple
+```
+def analizar_concreto(fc_obtenido, fc_minimo=210):
+    cumple = fc_obtenido >= fc_minimo
+    exceso = fc_obtenido - fc_minimo
+    return cumple, exceso, "CUMPLE"
+
+ok, exc, estado = analizar_concreto(245)
+# ok = True, exc = 35, estado = "CUMPLE"
+```
+
+## Diapositiva 3: Scope Local vs Global
+```
+def calcular():
+    area = 10 * 5  ← Variable LOCAL
+    return area
+
+resultado = calcular()
+print(resultado)  ← OK (5 está retornada)
+print(area)       ← ERROR: area no existe aquí
+```
+
+## Diapositiva 4: Jerarquía de Funciones
+```
+NIVEL 1: Funciones geométricas básicas
+area_circulo(r)
+area_rectangulo(b, h)
+
+        ↓ USAN NIVEL 1
+
+NIVEL 2: Funciones de volumen
+volumen_cilindro(r, h) → usa area_circulo
+volumen_losa(l, a, e) → usa area_rectangulo
+
+        ↓ USAN NIVEL 2
+
+NIVEL 3: Funciones de costo
+costo_cilindro(r, h) → usa volumen_cilindro
+costo_losa(l, a, e) → usa volumen_losa
+
+        ↓ USAN NIVEL 3
+
+NIVEL 4: Sistema completo
+presupuesto_estructura() → usa todas las anteriores
+```
+
+## Diapositiva 5: Biblioteca Completa
+```
+PROYECTO DE INGENIERÍA
+       ↓
+presupuesto_total()
+       ↓
+├─ costo_cimientos()
+├─ costo_columnas()
+├─ costo_losa()
+├─ costo_paredes()
+└─ costo_acabados()
+```
+
+## Diapositiva 6: Ventaja Profesional
+```
+Ingeniero 1 (Sin funciones):
+- 500 líneas de código
+- Cada proyecto repite código
+- Si hay error, corregir en múltiples lugares
+
+Ingeniero 2 (Con funciones):
+- 50 líneas de código
+- Reutiliza "biblioteca" de funciones
+- Si hay error, corregir en 1 lugar
+- Código elegante y profesional
+```
+
+## Diapositiva 7: Reglas Buenas
+```
+✓ Parámetros: Pasa datos a la función
+✓ Return: Devuelve resultados
+✗ Global: NO uses (mala práctica)
+✓ Local: Variables dentro de función
+✓ Docstring: Documentación clara
+```
+
+## Diapositiva 8: Ejemplo Real
 ```python
-# Variable GLOBAL
-contador = 0
-
-def incrementar():
-    global contador     # Usar global
-    contador += 1
-
-# Variable LOCAL
-def crear_nombre():
-    nombre = "Juan"    # Solo existe aquí
-    return nombre
-```
-
----
-
-## Diapositiva 2: Regla de Alcance
-```
-Variable → Busca en:
-1. Función actual (local)
-2. Función exterior (si está dentro)
-3. Programa completo (global)
-4. Funciones built-in (si existe)
-```
-
----
-
-## Diapositiva 3: Parámetros por Defecto
-```python
-def saludar(nombre, saludo="Hola"):
-    return f"{saludo}, {nombre}"
-
-# Con valor por defecto
-print(saludar("Juan"))
-# Resultado: Hola, Juan
-
-# Sobreescribir
-print(saludar("Juan", "Buenos días"))
-# Resultado: Buenos días, Juan
-```
-
----
-
-## Diapositiva 4: Argumentos Nombrados
-```python
-def presentar(nombre, edad, ciudad):
-    return f"{nombre} tiene {edad} años"
-
-# Posicional
-presentar("Juan", 25, "Madrid")
-
-# Nombrado
-presentar(edad=25, nombre="Juan", ciudad="Madrid")
-
-# Mezclar
-presentar("Juan", ciudad="Madrid", edad=25)
-```
-
----
-
-## Diapositiva 5: *args - Múltiples Argumentos
-```python
-def sumar_todos(*numeros):
-    total = 0
-    for num in numeros:
-        total += num
-    return total
-
-print(sumar_todos(1, 2, 3))        # 6
-print(sumar_todos(1, 2, 3, 4, 5))  # 15
-```
-
----
-
-## Diapositiva 6: **kwargs - Parámetros Clave
-```python
-def crear_perfil(**datos):
-    for clave, valor in datos.items():
-        print(f"{clave}: {valor}")
-
-crear_perfil(nombre="Juan", edad=25, ciudad="Madrid")
-```
-
----
-
-## Diapositiva 7: Composición - Funciones Anidadas
-```python
-def funcion_externa():
-    x = 10
+def verificar_columna(fc, base, altura, especificacion=210):
+    # Verificar resistencia
+    ok_fc = fc >= especificacion
     
-    def funcion_interna():
-        print(x)  # Accede a x
+    # Verificar dimensión
+    ok_dim = abs(base - 30) < 0.5
     
-    funcion_interna()
+    # Estado general
+    ok_general = ok_fc and ok_dim
+    
+    return ok_general, ok_fc, ok_dim
 
-funcion_externa()  # 10
+estado, r, d = verificar_columna(245, 30.1, 3.2)
 ```
 
----
-
-## Diapositiva 8: Funciones Llamando Funciones
-```python
-def obtener_edad():
-    return int(input("Edad: "))
-
-def categorizar_edad(edad):
-    if edad < 18:
-        return "menor"
-    return "adulto"
-
-def mostrar_categoria():
-    edad = obtener_edad()
-    cat = categorizar_edad(edad)
-    print(f"Eres {cat}")
-
-mostrar_categoria()
+## Diapositiva 9: Próximas Semanas
+```
+Semana 11: Pequeños proyectos (presupuesto casa)
+Semana 12: Diseño Top-Down (master plan → detalles)
+Semana 13: Diseño Bottom-Up (piezas → edificio)
+Semana 14-15: Proyectos MEDIANOS (completos)
+Semana 16: Presentación final
 ```
 
----
-
-## Diapositiva 9: Ejemplo - Sistema de Calificaciones
+## Diapositiva 10: Ya Sabes
 ```
-obtener_calificaciones() → devuelve 3 notas
-        ↓
-calcular_promedio() → devuelve promedio
-        ↓
-determinar_letra() → devuelve A/B/C/D/F
-        ↓
-mostrar_resultado() → imprime todo
-```
+✓ Variables: guardar datos
+✓ Condicionales: tomar decisiones
+✓ Ciclos: repetir acciones
+✓ Funciones: reutilizar código
 
----
-
-## Diapositiva 10: Buenas Prácticas
+PRÓXIMO: Proyectos pequeños pero REALES
 ```
-✓ Nombres descriptivos
-✓ Una función = Una responsabilidad
-✓ Documentación (docstrings)
-✓ Parámetros claros
-✓ Valores por defecto
-✗ Evita variables globales
-```
-

@@ -1,12 +1,12 @@
-# Diapositivas: Continuación
-
-## Diapositiva 1: Título
-**Continuación del Tema**
-- Universidad Da Vinci de Guatemala
-- Fundamentos de Programación 1
+# Diapositivas: For Avanzado
 
 ---
 
-## Diapositiva 2-10: Contenido
-(Ver lecture_b.md para detalles)
+## Diapositivas 1-8: Listas y Filtrado
+
+```
+for item in lista:
+    if condicion:
+        hacer algo
+```
 

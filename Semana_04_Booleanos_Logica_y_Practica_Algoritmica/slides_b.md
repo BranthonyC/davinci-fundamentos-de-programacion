@@ -1,124 +1,99 @@
-# Diapositivas: Práctica y Preparación para Parcial
-
-## Diapositiva 1: Título
-**Práctica Algorítmica y Preparación para Primer Parcial**
-- Universidad Da Vinci de Guatemala
-- Fundamentos de Programación 1
-- Semana 4, Clase B
+# Diapositivas: if/elif/else
 
 ---
 
-## Diapositiva 2: Resumen Semanas 1-4
+## Diapositiva 1: if - Si es verdadero
+
 ```
-Semana 1: Hardware, Software, Lenguajes
-Semana 2: Algoritmos, Pseudocódigo
-Semana 3: Variables, Tipos, Expresiones, Input/Output
-Semana 4: Booleanos, Operadores Lógicos
+if condicion:
+    hacer esto
 ```
 
 ---
 
-## Diapositiva 3: Ejercicio 1 - Mayor de 3
-```python
-a = int(input("Número 1: "))
-b = int(input("Número 2: "))
-c = int(input("Número 3: "))
+## Diapositiva 2: else - Si no es verdadero
 
-mayor = a
-if b > mayor: mayor = b
-if c > mayor: mayor = c
-
-print(f"Mayor: {mayor}")
 ```
-
----
-
-## Diapositiva 4: Ejercicio 2 - Rango de Edad
-```python
-edad = int(input("Edad: "))
-
-puede_entrar = (edad >= 18) and (edad <= 65)
-
-if puede_entrar:
-    print("Puedes entrar")
+if condicion:
+    hacer A
 else:
-    print("No puedes entrar")
+    hacer B
 ```
 
 ---
 
-## Diapositiva 5: Ejercicio 3 - Categoría IMC
-```python
-peso = float(input("Peso: "))
-altura = float(input("Altura: "))
+## Diapositiva 3: elif - Múltiples opciones
 
-imc = peso / (altura ** 2)
-
-if imc < 18.5:
-    print("Bajo peso")
-elif imc < 25:
-    print("Normal")
-elif imc < 30:
-    print("Sobrepeso")
+```
+if condicion1:
+    hacer A
+elif condicion2:
+    hacer B
+elif condicion3:
+    hacer C
 else:
-    print("Obesidad")
+    hacer D
 ```
 
 ---
 
-## Diapositiva 6: Ejercicio 4 - Divisibilidad
-```python
-n = int(input("Número: "))
+## Diapositiva 4: Ejemplo - Clasificar Suelo
 
-if n % 2 == 0:
-    print("Divisible por 2")
-if n % 3 == 0:
-    print("Divisible por 3")
+```
+IP < 15 → Arena
+15 <= IP < 30 → Limo
+IP >= 30 → Arcilla
 ```
 
 ---
 
-## Diapositiva 7: Ejercicio 5 - Calificación
-```python
-pct = float(input("Porcentaje: "))
+## Diapositiva 5: Anidamiento
 
-if pct >= 90: letra = "A"
-elif pct >= 80: letra = "B"
-elif pct >= 70: letra = "C"
-elif pct >= 60: letra = "D"
-else: letra = "F"
-
-print(f"Calificación: {letra}")
+```
+if A:
+    if B:
+        hacer esto
+    else:
+        hacer eso
+else:
+    hacer otra cosa
 ```
 
 ---
 
-## Diapositiva 8: Consejos para Parcial
+## Diapositiva 6: Indentación (IMPORTANTE)
+
 ```
-✓ Lee completo el problema
-✓ Diseña pseudocódigo
-✓ Prueba con varios valores
-✓ Usa nombres claros
-✓ Comenta código complejo
-✓ = es asignación, == es comparación
-✓ input() retorna cadena
+CORRECTO:          INCORRECTO:
+if x > 10:         if x > 10:
+    print("ok")    print("ok")  ← Sin sangría
 ```
 
 ---
 
-## Diapositiva 9: Errores Comunes
+## Diapositiva 7: Condiciones Complejas
+
 ```
-❌ if x = 5:        (asignación, debe ser ==)
-❌ input("Edad")    (retorna cadena, no número)
-❌ "hola" + 5       (no puedes sumar cadena + número)
-❌ True, False      (mayúsculas iniciales)
+AND:  if A and B:
+OR:   if A or B:
+NOT:  if not A:
+MIX:  if (A and B) or C:
 ```
 
 ---
 
-## Diapositiva 10: Próxima Semana
-**Programación Secuencial**
-- Metodología Polya
-- Problemas del mundo real
-- Casos prácticos
+## Diapositiva 8: Flujo de Decisión
+
+```
+inicio
+  ↓
+¿condición?
+  / \
+sí/  \no
+ /    \
+[A]   [B]
+ \    /
+  ↓  ↓
+ fin
+```
 

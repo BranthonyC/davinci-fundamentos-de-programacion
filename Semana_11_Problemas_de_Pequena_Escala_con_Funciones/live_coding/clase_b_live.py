@@ -1,211 +1,107 @@
-# ================================================================
-# SEMANA 11 - CLASE B: SISTEMA DE CALIFICACIONES
-# ================================================================
-# Tema: Composición de funciones - cada función llama a la anterior
-# Duración: 50 minutos de live coding
-# Herramienta recomendada: VSCode o Thonny
-# 
-# Objetivo: Ver cómo funciones se encadenan: 
-# entrada → transformación 1 → transformación 2 → salida
-# ================================================================
+"""
+SEMANA 11 - CLASE B: LIVE CODING
+Calculadora de Columnas - Presupuesto Completo
+"""
 
-# === PASO 1: FUNCIÓN DE ENTRADA ===
-# Recolecta datos del usuario
+print("\n" + "="*70)
+print("LIVE CODING - SEMANA 11 CLASE B: CALCULADORA DE COLUMNAS")
+print("="*70)
 
-def obtener_calificaciones():
-    """Solicita al usuario ingresar calificaciones hasta que escriba 'fin'"""
-    print("\nIngresa las calificaciones (números del 0 al 100)")
-    print("Escribe 'fin' cuando termines\n")
+import math
+
+# FUNCIONES BÁSICAS
+def volumen_columna(lado_cm, altura_m):
+    """Volumen de columna cuadrada."""
+    lado_m = lado_cm / 100
+    return (lado_m ** 2) * altura_m
+
+def peso_columna(lado_cm, altura_m, densidad=2400):
+    """Peso en kg."""
+    volumen = volumen_columna(lado_cm, altura_m)
+    return volumen * densidad
+
+def costo_columna_concreto(lado_cm, altura_m, precio_m3=1500):
+    """Costo de concreto."""
+    volumen = volumen_columna(lado_cm, altura_m)
+    return volumen * precio_m3
+
+def costo_columna_total(lado_cm, altura_m, precio_m3=1500):
+    """Costo total incluyendo acero (aprox)."""
+    concreto = costo_columna_concreto(lado_cm, altura_m, precio_m3)
+    peso = peso_columna(lado_cm, altura_m)
+    acero = (peso * 0.01) * 25  # 1% en acero @ Q25/kg
+    return concreto + acero
+
+# GENERAR REPORTE
+def reporte_columna(numero, lado_cm, altura_m):
+    """Reporte de una columna."""
+    vol = volumen_columna(lado_cm, altura_m)
+    peso = peso_columna(lado_cm, altura_m)
+    costo = costo_columna_total(lado_cm, altura_m)
     
-    calificaciones = []
+    print(f"Columna {numero}: {lado_cm}cm × {altura_m}m")
+    print(f"  Volumen: {vol:.4f} m³")
+    print(f"  Peso: {peso:,.0f} kg")
+    print(f"  Costo: Q {costo:,.2f}")
     
-    while True:
-        entrada = input("Calificación: ")
+    return {"volumen": vol, "peso": peso, "costo": costo}
+
+# PRESUPUESTO MÚLTIPLES COLUMNAS
+def presupuesto_columnas(lista_columnas):
+    """Calcula presupuesto de varias columnas."""
+    
+    print("\nTABLA: PRESUPUESTO DE COLUMNAS")
+    print("="*70)
+    print(f"{'#':<3} {'Lado':<8} {'Altura':<8} {'Volumen':<12} {'Peso':<12} {'Costo':<12}")
+    print("="*70)
+    
+    total_volumen = 0
+    total_peso = 0
+    total_costo = 0
+    
+    for i, (lado, altura) in enumerate(lista_columnas, 1):
+        vol = volumen_columna(lado, altura)
+        peso = peso_columna(lado, altura)
+        costo = costo_columna_total(lado, altura)
         
-        # Si el usuario escribe 'fin', terminamos
-        if entrada.lower() == "fin":
-            if len(calificaciones) == 0:
-                print("Debes ingresar al menos una calificación")
-                continue
-            break
+        total_volumen += vol
+        total_peso += peso
+        total_costo += costo
         
-        try:
-            nota = float(entrada)
-            
-            # Validar rango
-            if 0 <= nota <= 100:
-                calificaciones.append(nota)
-            else:
-                print("Error: La calificación debe estar entre 0 y 100")
-        
-        except ValueError:
-            print("Error: Debes ingresar un número válido")
+        print(f"{i:<3} {lado:<8} {altura:<8.2f} {vol:<12.4f} {peso:<12.0f} Q {costo:<11,.0f}")
     
-    return calificaciones
-
-
-# === PASO 2: TRANSFORMACIÓN 1 - CALCULAR PROMEDIO ===
-# Convierte lista de números en un único promedio
-
-def calcular_promedio(calificaciones):
-    """Calcula el promedio de una lista de calificaciones"""
-    if len(calificaciones) == 0:
-        return 0
+    print("="*70)
+    print(f"{'TOTAL':<30} {total_volumen:<12.4f} {total_peso:<12.0f} Q {total_costo:<11,.0f}")
+    print("="*70)
     
-    # Suma todos los números y divide por la cantidad
-    suma_total = sum(calificaciones)
-    cantidad = len(calificaciones)
-    promedio = suma_total / cantidad
-    
-    return promedio
-
-
-# === PASO 3: TRANSFORMACIÓN 2 - ASIGNAR LETRA ===
-# Convierte promedio numérico en una letra
-
-def obtener_letra_asignada(promedio):
-    """Convierte un promedio numérico a una letra (A, B, C, D, F)"""
-    if promedio >= 90:
-        return "A"
-    elif promedio >= 80:
-        return "B"
-    elif promedio >= 70:
-        return "C"
-    elif promedio >= 60:
-        return "D"
-    else:
-        return "F"
-
-
-# === PASO 4: TRANSFORMACIÓN 3 - CREAR DESCRIPCIÓN ===
-# Convierte letra en una descripción verbal
-
-def obtener_descripcion(letra):
-    """Retorna una descripción verbal para cada letra"""
-    descripciones = {
-        "A": "¡Excelente!",
-        "B": "Muy bien",
-        "C": "Aprobado",
-        "D": "Aprobado por poco",
-        "F": "Reprobado"
+    return {
+        "volumen_total": total_volumen,
+        "peso_total": total_peso,
+        "costo_total": total_costo,
+        "num_columnas": len(lista_columnas),
     }
-    return descripciones.get(letra, "Desconocido")
 
+# DATOS DEL PROYECTO
+columnas = [
+    (30, 3.2),  # Lado 30cm, altura 3.2m
+    (30, 3.2),
+    (30, 3.2),
+    (40, 3.5),  # Lado 40cm, altura 3.5m
+    (40, 3.5),
+    (35, 3.2),  # Lado 35cm, altura 3.2m
+    (35, 3.2),
+    (30, 3.2),
+]
 
-# === PASO 5: FUNCIÓN DE SALIDA - MOSTRAR RESULTADO ===
-# Presenta toda la información de forma bonita
+# GENERAR PRESUPUESTO
+presupuesto = presupuesto_columnas(columnas)
 
-def mostrar_resultado(calificaciones, promedio, letra, descripcion):
-    """Imprime un reporte formateado del resultado final"""
-    print("\n" + "="*50)
-    print("                    RESULTADO FINAL")
-    print("="*50)
-    print(f"Calificaciones ingresadas: {calificaciones}")
-    print(f"Cantidad: {len(calificaciones)}")
-    print(f"Promedio: {promedio:.2f}/100")
-    print(f"Letra asignada: {letra}")
-    print(f"Evaluación: {descripcion}")
-    print("="*50 + "\n")
+# RESUMEN
+print(f"\nRESUMEN EJECUTIVO:")
+print(f"  Total columnas: {presupuesto['num_columnas']}")
+print(f"  Concreto total: {presupuesto['volumen_total']:.3f} m³")
+print(f"  Peso total: {presupuesto['peso_total']:,.0f} kg ({presupuesto['peso_total']/1000:.1f} T)")
+print(f"  Presupuesto: Q {presupuesto['costo_total']:,.2f}")
+print(f"  Promedio por columna: Q {presupuesto['costo_total'] / presupuesto['num_columnas']:,.2f}")
 
-
-# === PASO 6: FUNCIÓN ORQUESTADORA - main() ===
-# Coordina la cadena de transformaciones
-
-def main():
-    """Función principal que coordina todo el flujo"""
-    
-    # PASO 1: Recolectar datos
-    calificaciones = obtener_calificaciones()
-    
-    # PASO 2: Si hay datos, procesamos
-    if len(calificaciones) > 0:
-        
-        # TRANSFORMACIÓN 1: número
-        promedio = calcular_promedio(calificaciones)
-        print(f"\nPromedio calculado: {promedio:.2f}")
-        
-        # TRANSFORMACIÓN 2: letra
-        letra = obtener_letra_asignada(promedio)
-        print(f"Letra asignada: {letra}")
-        
-        # TRANSFORMACIÓN 3: descripción
-        descripcion = obtener_descripcion(letra)
-        
-        # SALIDA: mostrar todo
-        mostrar_resultado(calificaciones, promedio, letra, descripcion)
-    
-    else:
-        print("No se ingresaron calificaciones. Intenta de nuevo.")
-
-
-# === PASO 7: FUNCIÓN AUXILIAR - ANÁLISIS ADICIONAL ===
-# Información extra sobre las calificaciones
-
-def mostrar_analisis(calificaciones, promedio):
-    """Muestra análisis estadístico adicional"""
-    print("\n" + "="*50)
-    print("                    ANÁLISIS ADICIONAL")
-    print("="*50)
-    print(f"Máxima calificación: {max(calificaciones):.2f}")
-    print(f"Mínima calificación: {min(calificaciones):.2f}")
-    print(f"Rango: {max(calificaciones) - min(calificaciones):.2f}")
-    
-    # Contar cuántas están por encima del promedio
-    por_encima = [c for c in calificaciones if c > promedio]
-    print(f"Calificaciones por encima del promedio: {len(por_encima)}")
-    
-    print("="*50 + "\n")
-
-
-# === PASO 8: FLUJO COMPLETO ===
-# Versión mejorada que incluye análisis adicional
-
-def main_completo():
-    """Versión expandida con análisis adicional"""
-    
-    calificaciones = obtener_calificaciones()
-    
-    if len(calificaciones) > 0:
-        promedio = calcular_promedio(calificaciones)
-        letra = obtener_letra_asignada(promedio)
-        descripcion = obtener_descripcion(letra)
-        
-        # Mostrar resultado principal
-        mostrar_resultado(calificaciones, promedio, letra, descripcion)
-        
-        # NUEVO: Mostrar análisis adicional
-        mostrar_analisis(calificaciones, promedio)
-    
-    else:
-        print("No se ingresaron calificaciones.")
-
-
-# === EJECUTAR ===
-if __name__ == "__main__":
-    # Descomentar la línea que quieras ejecutar:
-    
-    # main()           # Versión básica
-    main_completo()  # Versión con análisis adicional
-
-
-# FLUJO VISUAL:
-# obtener_calificaciones()
-#           ↓
-#    [80, 90, 85]
-#           ↓
-# calcular_promedio()
-#           ↓
-#        85.0
-#           ↓
-# obtener_letra_asignada()
-#           ↓
-#         "B"
-#           ↓
-# obtener_descripcion()
-#           ↓
-#       "Muy bien"
-#           ↓
-# mostrar_resultado()
-#           ↓
-#     (Imprime resultado bonito)
-
+print("\n" + "="*70)

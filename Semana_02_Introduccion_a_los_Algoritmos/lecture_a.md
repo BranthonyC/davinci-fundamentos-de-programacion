@@ -1,238 +1,257 @@
-# Clase A: Introducción a los Algoritmos
+# ¿Qué es un Algoritmo? Procedimientos en Ingeniería Civil
 
-## ¿Qué es un Algoritmo?
+## Introducción: Algoritmos en la Vida Real
 
-Un **algoritmo** es un conjunto de instrucciones ordenadas y finitas que, cuando se ejecutan, resuelven un problema específico.
+Un **algoritmo** es simplemente un **conjunto de pasos exactos en orden** para lograr algo.
 
-**Definición técnica:** Un procedimiento paso a paso, sin ambigüedad, que llega a un resultado en un tiempo finito.
+**Analogía de construcción:**
 
-**Definición práctica:** La receta para hacer algo.
+> **Procedimiento de Obra: "Cómo hacer concreto"**
+>
+> 1. Medir agua: 180 litros
+> 2. Verter en mezcla
+> 3. Agregar cemento: 420 kg
+> 4. Mezclar 2 minutos
+> 5. Agregar arena: 630 kg
+> 6. Mezclar 3 minutos
+> 7. Agregar grava: 1050 kg
+> 8. Mezclar 5 minutos
+> 9. Revisar consistencia (slump test)
+> 10. Transportar inmediatamente
+>
+> **Si te saltás un paso, el concreto no sirve.**
 
----
-
-## Ejemplos Cotidianos de Algoritmos
-
-### Algoritmo 1: Hacer una Taza de Café
-
-```
-INICIO
-  1. Poner agua en la cafetera
-  2. Encender la cafetera
-  3. MIENTRAS el café no esté listo, esperar
-  4. Verter el café en una taza
-  5. Añadir azúcar (opcional)
-  6. Revolver
-FIN
-```
-
-### Algoritmo 2: Seguir una Receta de Cocina
-
-```
-INICIO
-  1. Reunir los ingredientes
-  2. Precalentar el horno a 180°C
-  3. Mezclar harina y azúcar
-  4. Añadir huevos
-  5. Revolver bien
-  6. Verter en molde
-  7. REPETIR cada 5 minutos: revisar si está cocido
-  8. Sacar del horno
-FIN
-```
-
-### Algoritmo 3: Cruzar la Calle Seguramente
-
-```
-INICIO
-  1. Llegar al semáforo
-  2. MIENTRAS el semáforo esté en rojo, ESPERAR
-  3. Mirar a izquierda
-  4. Mirar a derecha
-  5. SI no vienen carros, cruzar
-  6. SI vienen carros, VOLVER AL PASO 3
-  7. Llegar al otro lado
-FIN
-```
+Ese es un **algoritmo de construcción**.
 
 ---
 
-## Diferencia: Algoritmo vs Programa
+## ¿Qué es un Algoritmo en Programación?
 
-| Aspecto | Algoritmo | Programa |
-|---------|-----------|----------|
-| Lenguaje | Pseudocódigo, Natural | Lenguaje de programación |
-| Ejecución | Manual o mental | En computadora |
-| Detalle | General | Específico |
-| Ejemplo | "Saca la raíz cuadrada" | `import math; result = math.sqrt(x)` |
+Un algoritmo es exactamente lo mismo, pero **en código**:
 
-**Analogía:** El algoritmo es el plano, el programa es la casa construida.
+```python
+# Algoritmo: Cómo calcular el volumen de una columna cilíndrica
+
+# Paso 1: Obtener datos
+diametro = 0.30  # metros
+altura = 3.0     # metros
+
+# Paso 2: Calcular radio
+radio = diametro / 2
+
+# Paso 3: Aplicar fórmula
+import math
+volumen = math.pi * (radio ** 2) * altura
+
+# Paso 4: Mostrar resultado
+print(f"Volumen: {volumen:.4f} m³")
+```
+
+**Cada línea es un "paso" del algoritmo.**
 
 ---
 
 ## Características de un Buen Algoritmo
 
-### 1. **Finitud**
-Debe terminar en un número finito de pasos.
+### 1. **Preciso**
+Cada paso debe ser claro, sin ambigüedad.
 
-❌ Malo:
-```
-REPETIR INFINITAMENTE:
-  Sumar 1 a X
-```
+**Malo:** "Agrega cemento" (¿cuánto?)  
+**Bueno:** "Agrega 420 kg de cemento Portland"
 
-✓ Bueno:
-```
-REPETIR MIENTRAS X < 100:
-  Sumar 1 a X
-```
+### 2. **Completo**
+Todos los pasos necesarios están ahí.
 
-### 2. **Precisión**
-Cada instrucción debe ser clara y unívoca.
+**Malo:** Calcular volumen sin especificar fórmula  
+**Bueno:** V = π × r² × h (fórmula explícita)
 
-❌ Malo:
-```
-Corta el pollo en pedazos
-```
+### 3. **Ordenado**
+El orden importa. No puedes agregar grava antes de mezclar agua y cemento.
 
-✓ Bueno:
-```
-Corta el pollo en cubos de 2 cm x 2 cm
-```
-
-### 3. **Efectividad**
-Las operaciones deben ser simples y realizables.
-
-❌ Malo:
-```
-Encuentra la raíz cúbica de 1729 mentalmente
-```
-
-✓ Bueno:
-```
-Usa una calculadora para encontrar la raíz cúbica de 1729
-```
-
-### 4. **Entrada (Input)**
-Generalmente necesita datos iniciales.
-
-Ejemplo: El algoritmo de "mayor de 3 números" necesita esos 3 números como entrada.
-
-### 5. **Salida (Output)**
-Produce un resultado.
-
-Ejemplo: El número mayor.
+### 4. **Finito**
+El algoritmo debe terminar en algún momento (no ciclo infinito).
 
 ---
 
-## Algoritmos en la Vida Diaria
+## Ejemplo Ingenieril: Verificación de Concreto
 
-Sin darte cuenta, usas algoritmos constantemente:
+**Problema:** Tienes muestras de concreto y necesitas saber si cumplen la norma.
 
-- **Ir al trabajo:** Algoritmo de navegación
-- **Buscar algo en Google:** Algoritmo de búsqueda
-- **Pedir comida en app:** Algoritmo de recomendación
-- **Netflix sugiere películas:** Algoritmo de predicción
-- **Juego de ajedrez IA:** Algoritmo de decisión
+**Norma guatemalteca:** f'c mínimo = 210 kg/cm²
 
----
-
-## Niveles de Abstracción
-
-### Nivel 1: Descripción Natural
+### Algoritmo en Lenguaje Natural
 
 ```
-Encuentra el número más grande entre tres números
+ALGORITMO: Verificar si concreto cumple norma
+
+Paso 1: Obtener el f'c medido de la muestra
+Paso 2: Definir f'c mínimo = 210 kg/cm²
+Paso 3: Comparar: ¿f'c medido >= 210?
+Paso 4a: Si SÍ → Imprimir "APROBADO"
+Paso 4b: Si NO → Imprimir "RECHAZADO"
+Paso 5: Fin
 ```
 
-### Nivel 2: Pseudocódigo
-
-```
-INICIO
-  Leer numero1, numero2, numero3
-  mayor = numero1
-  SI numero2 > mayor ENTONCES
-    mayor = numero2
-  FIN SI
-  SI numero3 > mayor ENTONCES
-    mayor = numero3
-  FIN SI
-  Mostrar mayor
-FIN
-```
-
-### Nivel 3: Diagrama de Flujo
-
-```
-  [Inicio]
-     ↓
-[Lee n1, n2, n3]
-     ↓
-[mayor = n1]
-     ↓
-  n2 > mayor?
-   /       \
-  SÍ        NO
-  ↓         ↓
-[mayor=n2] [continúa]
-  ↓         ↓
-  ----------
-     ↓
-  n3 > mayor?
-   /       \
-  SÍ        NO
-  ↓         ↓
-[mayor=n3] [continúa]
-  ↓         ↓
-  ----------
-     ↓
- [Muestra mayor]
-     ↓
-  [Fin]
-```
-
-### Nivel 4: Código Python
+### Algoritmo en Código Python
 
 ```python
-numero1 = int(input("Primer número: "))
-numero2 = int(input("Segundo número: "))
-numero3 = int(input("Tercer número: "))
+# Obtener datos
+f_prime_medido = 215  # kg/cm²
+f_prime_minimo = 210  # kg/cm²
 
-mayor = numero1
-if numero2 > mayor:
-    mayor = numero2
-if numero3 > mayor:
-    mayor = numero3
-
-print(f"El mayor es: {mayor}")
+# Comparar
+if f_prime_medido >= f_prime_minimo:
+    print("APROBADO - El concreto cumple norma")
+else:
+    print("RECHAZADO - El concreto NO cumple norma")
 ```
 
 ---
 
-## El Proceso Completo: Del Problema al Código
+## Algoritmo Más Complejo: Diseño de Mezcla de Concreto
 
-1. **Entender el problema** - ¿Qué necesito resolver?
-2. **Pensar en el algoritmo** - ¿Cuáles son los pasos?
-3. **Escribir pseudocódigo** - Descripción clara
-4. **Hacer diagrama de flujo** - Visualización
-5. **Codificar** - Traducir a Python
-6. **Probar** - ¿Funciona?
-7. **Depurar** - Si hay errores, arreglar
+Este es un algoritmo **real** que usan los ingenieros:
+
+### Datos Iniciales
+- Resistencia deseada (f'c)
+- Asentamiento (slump)
+- Tamaño máximo de agregado
+- Relación agua-cemento (w/c)
+
+### Pasos del Algoritmo
+
+```
+1. DETERMINAR LA RELACIÓN AGUA-CEMENTO (w/c)
+   Basado en f'c deseado y normas
+   
+   Ejemplo: si f'c = 210 kg/cm² → w/c ≈ 0.57
+
+2. CALCULAR VOLUMEN DE AGUA
+   Según asentamiento deseado
+   
+   Ejemplo: Para slump = 7.5 cm → 180 litros/m³
+
+3. CALCULAR CANTIDAD DE CEMENTO
+   Cemento = Agua / (w/c)
+   
+   Ejemplo: 180 / 0.57 = 315 kg
+
+4. CALCULAR VOLUMEN DE AGREGADOS
+   Arena + Grava = 1 m³ - Agua - Cemento (volúmenes)
+   
+5. DISTRIBUIR ENTRE ARENA Y GRAVA
+   Típicamente: 40% arena, 60% grava
+   
+6. VERIFICAR QUE LA MEZCLA SEA CONSISTENTE
+   
+7. AJUSTAR SI ES NECESARIO
+   
+8. FIN
+```
 
 ---
 
-## Puntos Clave para Recordar
+## Ejemplo Simplificado en Código
 
-1. **Algoritmo ≠ Programa** - Algoritmo es el "qué", programa es el "cómo"
-2. **Toda programación comienza con un algoritmo** - No codifiques sin pensar primero
-3. **Los algoritmos resuelven problemas específicos** - No son mágicos, son pasos lógicos
-4. **Puedes describir algoritmos sin código** - En pseudocódigo o lenguaje natural
+```python
+# ALGORITMO: Diseño de Mezcla de Concreto (simplificado)
+
+print("=" * 60)
+print("CALCULADOR DE MEZCLA DE CONCRETO")
+print("=" * 60)
+
+# Paso 1: Datos iniciales
+volumen_m3 = 1.0  # 1 metro cúbico de concreto
+f_prime = 210     # kg/cm² deseado
+
+# Paso 2: Determinar relación agua-cemento
+if f_prime <= 175:
+    w_c = 0.60
+elif f_prime <= 210:
+    w_c = 0.57
+else:
+    w_c = 0.50
+
+print(f"\nPara f'c = {f_prime} kg/cm²")
+print(f"Relación agua-cemento (w/c) = {w_c}")
+
+# Paso 3: Calcular agua
+agua_litros = 180  # litros por m³
+agua_kg = agua_litros  # 1 litro ≈ 1 kg
+
+# Paso 4: Calcular cemento
+cemento_kg = agua_kg / w_c
+
+# Paso 5: Calcular agregados (arena + grava)
+arena_kg = cemento_kg * 2.5  # aproximadamente
+grava_kg = agua_kg + cemento_kg + arena_kg * 0.5  # ajuste
+
+print(f"\nPara {volumen_m3} m³ de concreto necesitas:")
+print(f"  • Agua: {agua_kg:.0f} kg")
+print(f"  • Cemento: {cemento_kg:.0f} kg")
+print(f"  • Arena: {arena_kg:.0f} kg")
+print(f"  • Grava: {grava_kg:.0f} kg")
+
+total_kg = agua_kg + cemento_kg + arena_kg + grava_kg
+print(f"\nPeso total: {total_kg:.0f} kg")
+
+print("=" * 60)
+```
 
 ---
 
-## Para la Próxima Clase B
+## Algoritmos que Usan los Ingenieros Civiles
 
-Aprenderemos:
-- Herramientas formales: Pseudocódigo y Diagramas de Flujo
-- El proceso de programación paso a paso
-- Ejemplos prácticos en Python
+| Algoritmo | Entrada | Salida | Ejemplo |
+|---|---|---|---|
+| Cálculo de área | Dimensiones | m² | Área de lote: 10×15=150m² |
+| Diseño de mezcla | f'c, slump | kg de cada material | Cemento, arena, grava |
+| Verificación de carga | Carga, capacidad | PASA/FALLA | ¿Aguanta la columna? |
+| Presupuesto | Precios, cantidades | Q total | Costo de obra |
+| Clasificación de suelo | Propiedades | Tipo de suelo | Arcilla, arena, limo |
+
+---
+
+## ¿Por Qué es Importante Aprender Algoritmos?
+
+1. **Claridad**: Te obliga a pensar en **orden** de los pasos
+2. **Reutilización**: Un buen algoritmo se puede usar 1000 veces sin cambios
+3. **Comunicación**: Otros ingenieros pueden entender tu lógica
+4. **Eficiencia**: Un algoritmo bien diseñado ahorra tiempo y dinero
+5. **Confiabilidad**: Si el algoritmo es correcto, el código siempre funcionará
+
+---
+
+## De Aquí a Pseudocódigo
+
+La **próxima clase** veremos:
+- **Pseudocódigo**: escribir algoritmos antes de código (usando lenguaje casi natural)
+- **Flowcharts (diagramas de flujo)**: dibujar el algoritmo visualmente
+- Así los ingenieros entienden tu lógica sin necesidad de conocer Python
+
+---
+
+## Ejercicio Rápido: Tu Algoritmo
+
+Escribe los pasos para:
+**"Calcular el costo de una losa de concreto"**
+
+Ejemplo:
+```
+Paso 1: Obtener dimensiones de la losa (largo, ancho, espesor)
+Paso 2: Calcular área = largo × ancho
+Paso 3: Calcular volumen = área × espesor
+Paso 4: Calcular precio = volumen × costo_por_m³
+Paso 5: Mostrar el precio total
+```
+
+---
+
+## Resumen
+
+- ✓ Un **algoritmo** = procedimiento de pasos exactos en orden
+- ✓ Ingeniería ya usa algoritmos (procedimientos de obra)
+- ✓ Programación es escribir algoritmos en código
+- ✓ Un algoritmo debe ser: preciso, completo, ordenado, finito
+- ✓ Próxima clase: dibujar algoritmos con flowcharts
 

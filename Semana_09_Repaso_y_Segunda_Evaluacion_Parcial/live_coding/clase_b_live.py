@@ -1,142 +1,178 @@
-# ================================================================
-# SEMANA 09 - CLASE B: DETECCIÓN DE ERRORES (Debugging Intensivo)
-# ================================================================
-# Tema: Identificar y corregir 5 tipos de errores comunes
-# Duración: 50 minutos de live coding
-# Herramienta recomendada: VSCode o Thonny
-# 
-# Estrategia: Mostramos un programa con error, se ejecuta, vemos
-# el error, explicamos QUÉ está mal y POR QUÉ, luego lo arreglamos
-# en vivo. Esto prepara a estudiantes para el examen.
-# ================================================================
+"""
+SEMANA 09 - CLASE B: LIVE CODING - DEPURACIÓN DE PROGRAMAS
 
-# === ERROR 1: SINTAXIS - CADENA SIN CERRAR ===
-# Tipo: SyntaxError
-# ¿Qué falta? Una comilla de cierre
-# Severidad: El programa no corre en absoluto
+5 Programas con ERRORES intentionales que se corrigen EN VIVO
 
-# Código CON ERROR:
-# nombre = "Juan
-# print(nombre)
+Instructor: Ejecuta cada programa, muestra el error, identifica el problema,
+            y corrige línea por línea frente a los estudiantes
+"""
 
-# ERROR: SyntaxError: unterminated string literal
-# Explicación: Python no sabe dónde termina el string. 
-# Las comillas deben venir en parejas: " ... "
+# ==============================================================================
+# PROGRAMA 1: CÁLCULO DE ÁREA DE CÍRCULO
+# ==============================================================================
 
-# CÓDIGO CORREGIDO:
-nombre = "Juan"
-print(nombre)
+print("\n" + "="*70)
+print("PROGRAMA 1: ÁREA DE CÍRCULO (ERROR EN FÓRMULA)")
+print("="*70)
 
-# OUTPUT ESPERADO:
-# Juan
+import math
 
+# VERSIÓN CON ERROR (muestra primero)
+print("\n--- VERSIÓN CON ERROR ---")
+radio = 1.5  # metros (tanque de 3m de diámetro)
+area_incorrecta = radio * radio  # ← ERROR: debería ser π × r²
+print(f"Radio: {radio} m")
+print(f"Área (INCORRECTA): {area_incorrecta} m²")
 
-# === ERROR 2: NOMBREVARIABLE INCORRECTO ===
-# Tipo: NameError
-# ¿Qué falta? Variable definida de forma diferente
-# Severidad: El programa corre hasta esa línea, luego falla
-
-# Código CON ERROR:
-# edad = 25
-# print(edád)  # ¡Acento! Python ve edád como otra variable
-
-# ERROR: NameError: name 'edád' is not defined
-# Explicación: Definimos 'edad' pero usamos 'edád'
-# Python es case-sensitive y acentos-sensitive
-# CONSEJO: Evita acentos en nombres de variables
-
-# CÓDIGO CORREGIDO:
-edad = 25
-print(edad)
-
-# OUTPUT ESPERADO:
-# 25
+# VERSIÓN CORREGIDA
+print("\n--- VERSIÓN CORREGIDA ---")
+area_correcta = math.pi * (radio ** 2)
+print(f"Área (correcta): {area_correcta:.4f} m²")
+print(f"(Usando fórmula: A = π × r² = {math.pi:.4f} × {radio}² = {area_correcta:.4f} m²)")
 
 
-# === ERROR 3: TIPO INCOMPATIBLE ===
-# Tipo: TypeError
-# ¿Qué falta? Conversión de tipos
-# Severidad: El programa corre pero falla en la operación
+# ==============================================================================
+# PROGRAMA 2: CONVERSIÓN DE UNIDADES
+# ==============================================================================
 
-# Código CON ERROR:
-# numero = "10"
-# resultado = numero + 5
-# print(resultado)
+print("\n" + "="*70)
+print("PROGRAMA 2: CONVERSIÓN METRO A CENTÍMETRO (ERROR EN FACTOR)")
+print("="*70)
 
-# ERROR: TypeError: can only concatenate str (not "int") to str
-# Explicación: 'numero' es string ("10"), no número (10)
-# No puedes sumar string + int directamente
-# Solución: Convierte con int()
+# VERSIÓN CON ERROR
+print("\n--- VERSIÓN CON ERROR ---")
+metros = 5.5
+centimetros_incorrectos = metros * 10  # ← ERROR: factor incorrecto
+print(f"{metros} metros = {centimetros_incorrectos} centímetros (INCORRECTO)")
 
-# CÓDIGO CORREGIDO:
-numero = "10"
-resultado = int(numero) + 5
-print(resultado)
-
-# OUTPUT ESPERADO:
-# 15
+# VERSIÓN CORREGIDA
+print("\n--- VERSIÓN CORREGIDA ---")
+centimetros_correctos = metros * 100  # Factor correcto: 1m = 100cm
+print(f"{metros} metros = {centimetros_correctos} centímetros (CORRECTO)")
+print(f"(Conversión: 1 metro = 100 centímetros)")
 
 
-# === ERROR 4: INDENTACIÓN FALTANTE ===
-# Tipo: IndentationError
-# ¿Qué falta? Espacios al inicio de la línea
-# Severidad: El programa no corre
+# ==============================================================================
+# PROGRAMA 3: VERIFICACIÓN DE ESPECIFICACIÓN
+# ==============================================================================
 
-# Código CON ERROR:
-# for i in range(5):
-# print(i)
+print("\n" + "="*70)
+print("PROGRAMA 3: VERIFICACIÓN DE RESISTENCIA (ERROR EN OPERADOR)")
+print("="*70)
 
-# ERROR: IndentationError: expected an indented block
-# Explicación: El código DENTRO del for debe estar indentado (movido a la derecha)
-# Python usa indentación para saber qué código está "adentro" del bloque
+especificacion = 210  # kg/cm²
+prueba = 245          # kg/cm²
 
-# CÓDIGO CORREGIDO:
-for i in range(5):
-    print(i)
+# VERSIÓN CON ERROR
+print("\n--- VERSIÓN CON ERROR ---")
+print(f"Especificación: {especificacion} kg/cm²")
+print(f"Resultado prueba: {prueba} kg/cm²")
 
-# OUTPUT ESPERADO:
-# 0
-# 1
-# 2
-# 3
-# 4
+if prueba < especificacion:  # ← ERROR: debería ser >=
+    print("✓ CUMPLE especificación (INCORRECTO)")
+else:
+    print("✗ NO CUMPLE (INCORRECTO)")
 
-
-# === ERROR 5: ASIGNACIÓN vs COMPARACIÓN ===
-# Tipo: SyntaxError
-# ¿Qué falta? Distinguir = de ==
-# Severidad: Muy sutil. Es el error más frecuente en exámenes
-
-# Código CON ERROR:
-# numero = 10
-# if numero = 10:  # ¡Asignación! Debería ser comparación
-#     print("Es diez")
-
-# ERROR: SyntaxError: invalid syntax
-# Explicación:
-# = es ASIGNACIÓN: numero = 10 (le damos un valor)
-# == es COMPARACIÓN: numero == 10 (preguntamos si son iguales)
-# En condicionales SIEMPRE usamos ==
-
-# CÓDIGO CORREGIDO:
-numero = 10
-if numero == 10:
-    print("Es diez")
-
-# OUTPUT ESPERADO:
-# Es diez
+# VERSIÓN CORREGIDA
+print("\n--- VERSIÓN CORREGIDA ---")
+if prueba >= especificacion:  # Operador correcto
+    diferencia = prueba - especificacion
+    print(f"✓ CUMPLE especificación")
+    print(f"  Excede en {diferencia} kg/cm²")
+else:
+    print("✗ NO CUMPLE")
 
 
-# ================================================================
-# SESIÓN DE PRÁCTICA: CREA TU PROPIO ERROR
-# ================================================================
-# Ahora ustedes inventan un programa con un error.
-# Lo ejecutan, capturan el error, y se lo muestran al profesor.
-# El profesor lo corrige en vivo y explica qué aprendemos.
+# ==============================================================================
+# PROGRAMA 4: VARIABLE NO DEFINIDA
+# ==============================================================================
 
-# Ejemplo que podrían crear:
-# suma = 0
-# for x in range(1 10):  # ERROR: Falta coma
-#     suma += x
-# print(suma)
+print("\n" + "="*70)
+print("PROGRAMA 4: CÁLCULO DE PESO (VARIABLE FALTANTE)")
+print("="*70)
 
+# VERSIÓN CON ERROR (comentada, sin ejecutar)
+print("\n--- VERSIÓN CON ERROR (código comentado) ---")
+print("""
+numero_vigas = 5
+# peso_viga_kg = 120  ← ESTA LÍNEA ESTÁ COMENTADA (ERROR)
+
+peso_total = numero_vigas * peso_viga_kg  # ← Error: NameError
+print(f"Peso total: {peso_total} kg")
+""")
+print("ERROR: NameError: name 'peso_viga_kg' is not defined")
+
+# VERSIÓN CORREGIDA
+print("\n--- VERSIÓN CORREGIDA ---")
+numero_vigas = 5
+peso_viga_kg = 120  # ← Se descomenta o define la variable
+
+peso_total = numero_vigas * peso_viga_kg
+print(f"Número de vigas: {numero_vigas}")
+print(f"Peso por viga: {peso_viga_kg} kg")
+print(f"Peso total: {peso_total} kg")
+
+
+# ==============================================================================
+# PROGRAMA 5: CONDICIÓN DE CICLO INVERTIDA
+# ==============================================================================
+
+print("\n" + "="*70)
+print("PROGRAMA 5: TABLA DE PRECIOS (ERROR EN CONDICIÓN WHILE)")
+print("="*70)
+
+# VERSIÓN CON ERROR
+print("\n--- VERSIÓN CON ERROR (primeras 3 iteraciones) ---")
+print("Código con error:")
+print("  while precio >= 5:")
+print("      print(...)")
+print()
+
+precio = 1
+contador = 0
+print("Primeras iteraciones (si se ejecuta):")
+while precio >= 5 and contador < 3:  # Solo 3 iteraciones para mostrar
+    print(f"  Material: Q {precio}")
+    precio += 1
+    contador += 1
+print("  ... (entra en BUCLE INFINITO)")
+
+# VERSIÓN CORREGIDA
+print("\n--- VERSIÓN CORREGIDA ---")
+print("Código correcto:")
+print("  while precio <= 5:")
+print("      print(...)")
+print()
+
+precio = 1
+while precio <= 5:
+    print(f"Material: Q {precio}")
+    precio += 1
+print("✓ Ciclo completado correctamente")
+
+
+# ==============================================================================
+# RESUMEN DE ERRORES
+# ==============================================================================
+
+print("\n" + "="*70)
+print("RESUMEN: TIPOS DE ERRORES COMUNES")
+print("="*70)
+
+errores = [
+    ("Fórmula Matemática", "A = r*r", "A = π*r²", "Verificar la fórmula correcta"),
+    ("Conversión de Unidades", "m * 10", "m * 100", "1 metro = 100 centímetros"),
+    ("Operador de Comparación", "prueba < especificacion", "prueba >= especificacion", "Pensar en la lógica"),
+    ("Variable No Definida", "# variable = valor", "variable = valor", "Descomentar o definir"),
+    ("Condición de Ciclo", "while x >= 5", "while x <= 5", "Leer cuidadosamente"),
+]
+
+for i, (tipo, incorrecto, correcto, consejo) in enumerate(errores, 1):
+    print(f"\n{i}. {tipo}")
+    print(f"   ❌ Incorrecto: {incorrecto}")
+    print(f"   ✓ Correcto:   {correcto}")
+    print(f"   💡 Consejo:   {consejo}")
+
+print("\n" + "="*70)
+print("FIN DE LIVE CODING - CLASE B")
+print("="*70)

@@ -1,295 +1,387 @@
-# Clase B: Lenguajes de Programación, Traductores e Introducción a Python
+# Tu Primera Herramienta: Python
 
-## Introducción: El Problema de la Comunicación
+## Objetivos de Hoy
 
-¿Recuerdas del Ciclo de Ejecución? El CPU solo entiende **código de máquina**: instrucciones en binario (0s y 1s).
-
-```
-10110010 01100001  (esto es lo que entiende el CPU)
-```
-
-Pero nadie quiere escribir así. Por eso existen **lenguajes de programación**.
+1. Instalar Python (si no está)
+2. Abrir Python y tu primer `print()`
+3. Usar Python como calculadora profesional
+4. Calcular áreas y volúmenes (aplicación ingenieril)
+5. Convertir unidades (muy común en Guatemala)
 
 ---
 
-## Parte 1: Lenguajes de Programación
+## Paso 1: Python en tu Computadora
 
-### ¿Qué es un Lenguaje de Programación?
+### ¿Dónde está Python?
 
-Un lenguaje de programación es un sistema de símbolos y reglas que permite escribir instrucciones para que una computadora las entienda.
+Python probablemente ya está instalado. Verifica:
 
-**Analogía:** Es como un idioma, pero con reglas más estrictas.
+**En Windows:**
+- Abre "Símbolo del sistema" (cmd)
+- Escribe: `python --version`
+- Si ves algo como "Python 3.10.x" → ¡está instalado!
+- Si no, descarga de www.python.org
+
+**En Mac/Linux:**
+- Abre Terminal
+- Escribe: `python3 --version`
+
+### Tu Primer Programa
+
+Hay varias formas de usar Python:
+
+**Opción 1: Modo Interactivo (rápido, para probar)**
+```
+$ python3
+>>>
+```
+Aquí escribes comandos y Python responde inmediatamente.
+
+**Opción 2: Archivo .py (profesional)**
+Guardas tu código en un archivo (ej: `mi_calculadora.py`) y lo ejecutas.
+
+**Opción 3: IDE (editor visual)**
+- VS Code, PyCharm, Thonny (la más fácil para principiantes)
+
+**Para esta clase:** Usaremos **Opción 1** (interactivo) para empezar, luego **Opción 2** (archivos).
 
 ---
 
-## Parte 2: Niveles de Lenguajes
+## Paso 2: Tu Primera Línea de Código - `print()`
 
-### Nivel 1: Lenguajes de Bajo Nivel
-
-#### Código de Máquina (Machine Code)
-```
-10110000 01100001  (suma 97 a un registro)
-```
-- Directamente ejecutable por el CPU
-- Muy difícil de leer y escribir
-- Específico de cada procesador
-- **Nunca lo escribirás directamente**
-
-#### Lenguaje Ensamblador (Assembly)
-```assembly
-MOV AX, 5
-ADD AX, 3
-```
-- Versión legible del código de máquina
-- Usa mnemonics (MOV, ADD, etc.)
-- Todavía muy cerca del hardware
-- **Usado en sistemas embebidos y optimización**
-
-### Nivel 2: Lenguajes de Alto Nivel
-
-Estos son los que escribirás:
-
-#### Ejemplos de Lenguajes de Alto Nivel
-- **Python** - Fácil de leer, muy popular, versátil
-- **Java** - Robusto, usado en empresas
-- **C++** - Poderoso, rápido, usado en sistemas
-- **JavaScript** - Para web
-- **C#** - Plataforma Microsoft
-
-### La Ventaja de Alto Nivel
+`print()` significa: "imprime esto en pantalla"
 
 ```python
-# Python (Alto nivel)
-resultado = 5 + 3
-print(resultado)  # Imprime: 8
+>>> print("Hola, Ingeniero Civil")
+Hola, Ingeniero Civil
 ```
 
-vs
+¿Ves? Escribiste una instrucción, Python la ejecutó.
 
-```assembly
-; Ensamblador (Bajo nivel)
-MOV AX, 5
-MOV BX, 3
-ADD AX, BX
-```
+### Ejercicio 1: Saludo Personal (5 minutos)
 
-**Alto nivel es mucho más legible y productivo.**
-
----
-
-## Parte 3: Traductores - Cómo el Código Llega al CPU
-
-Aquí está el dilema: El CPU solo entiende código de máquina, pero nosotros escribimos en Python (o Java, C++, etc.).
-
-**Solución: Traductores**
-
-Hay dos tipos principales: **Compiladores** e **Intérpretes**.
-
----
-
-## Tipo 1: Compiladores
-
-### ¿Qué hace un Compilador?
-
-Un compilador **traduce TODO el código** a código de máquina ANTES de ejecutarlo.
-
-```
-Código Fuente (Python) → COMPILADOR → Código Máquina → CPU ejecuta
-```
-
-### Proceso de Compilación
-
-1. **Escritura:** Escribes tu código en un archivo
-2. **Compilación:** El compilador lee TODO el archivo y traduce a código máquina
-3. **Ejecución:** Se ejecuta el código compilado
-
-### Ejemplo: Lenguaje C++
-
-```cpp
-#include <iostream>
-using namespace std;
-
-int main() {
-    int x = 5 + 3;
-    cout << x << endl;
-    return 0;
-}
-```
-
-Para ejecutar:
-```bash
-g++ programa.cpp -o programa  # Compilar
-./programa                     # Ejecutar
-```
-
-### Ventajas de Compiladores
-- Muy rápido en ejecución
-- Detecta muchos errores antes de ejecutar
-- Optimización de código posible
-
-### Desventajas de Compiladores
-- Más lento en desarrollo (compile + run)
-- Código máquina es específico del sistema operativo
-- Si cambias una línea, debes recompilar TODO
-
----
-
-## Tipo 2: Intérpretes
-
-### ¿Qué hace un Intérprete?
-
-Un intérprete **traduce línea por línea** mientras ejecuta.
-
-```
-Código Fuente (Python) → INTÉRPRETE → Código Máquina → CPU ejecuta
-                        (en tiempo real)
-```
-
-### Proceso de Interpretación
-
-1. **Escritura:** Escribes tu código
-2. **Ejecución:** El intérprete lee la primera línea
-3. **Traducción:** Traduce esa línea a código máquina
-4. **Ejecución:** Ejecuta esa línea
-5. **Repetición:** Pasa a la siguiente línea
-
-### Ejemplo: Python
+En Python interactivo:
 
 ```python
-x = 5 + 3
-print(x)  # Imprime: 8
+>>> print("Mi nombre es...")  # escribe tu nombre
+>>> print("Estudio en...")     # escribe tu universidad
+>>> print("Quiero aprender Python porque...")  # completa
 ```
 
-Para ejecutar:
-```bash
-python programa.py
-```
-
-### Ventajas de Intérpretes
-- Desarrollo más rápido (sin compilación)
-- Lenguaje más flexible
-- Errores se reportan mientras ejecutas
-- Mismo código en Windows, Mac, Linux (portabilidad)
-
-### Desventajas de Intérpretes
-- Más lento en ejecución
-- Usa más memoria
-- Algunos errores se descubren tarde (en tiempo de ejecución)
+**¿Por qué?** Porque así verificas que Python funciona y entiendes que `print()` muestra texto en pantalla.
 
 ---
 
-## Comparación Visual
+## Paso 3: Python como Calculadora
 
-```
-COMPILADOR                  INTÉRPRETE
-─────────────────────────   ──────────────────────
-┌─────────────┐             ┌──────────────┐
-│ Código      │             │ Código       │
-│ Fuente      │             │ Fuente       │
-└──────┬──────┘             └──────┬───────┘
-       │                           │
-       ↓                           ↓
-   Compilar (lento)           Ejecutar directamente
-       │                      (lee línea por línea)
-       ↓                           │
-   Ejecutar (rápido)              ↓
-   Una vez compilado        Interpreta sobre la marcha
-```
+Python puede hacer **cualquier operación matemática**:
 
----
+| Operación | Símbolo | Ejemplo |
+|---|---|---|
+| Suma | + | `10 + 5` = 15 |
+| Resta | - | `10 - 5` = 5 |
+| Multiplicación | * | `10 * 5` = 50 |
+| División | / | `10 / 5` = 2.0 |
+| Potencia | ** | `2 ** 3` = 8 (2 elevado a 3) |
+| Módulo (residuo) | % | `10 % 3` = 1 |
 
-## Parte 4: ¿Por qué Python?
+### Ejemplo Ingenieril: Área de un Lote Rectangular
 
-### Python es un Lenguaje Interpretado
+**Problema:** Tienes un terreno de 10 metros de ancho y 15 metros de largo. ¿Cuál es su área?
 
-- **Fácil de aprender** - Sintaxis clara, parecida al inglés
-- **Versátil** - Web, ciencia de datos, automatización, juegos
-- **Popular** - Enorme comunidad de soporte
-- **Productivo** - Escribes menos código para hacer lo mismo
+**Fórmula:** Área = ancho × largo
 
-### Python en el Mundo Real
+**Sin Python:**
+- Saca calculadora
+- Escribe: 10 × 15 = 150 m²
+- Apunta el resultado en una libreta
 
-- Google usa Python
-- Spotify usa Python
-- Netflix usa Python
-- Científicos usan Python
-- Hacker professionals usan Python
-
----
-
-## Parte 5: Tu Primer Programa - Hola Mundo
-
-### El Ritual de Programador
-
-Cuando aprendes un lenguaje nuevo, lo primero que haces es escribir "Hola Mundo".
-
-### Código Python
+**Con Python:**
 
 ```python
-print("Hola Mundo")
+>>> 10 * 15
+150
 ```
 
-¡Así de simple! ¿Qué significa?
+**O más claro (lo que haremos en archivos):**
 
-- `print` → Una función que envía texto a la pantalla
-- `("Hola Mundo")` → El texto que queremos imprimir
-- El SO se encarga de enviar eso al monitor
-
-### Ejecutar el Programa
-
-Opción 1: En Python IDLE (aplicación gráfica)
-```
-1. Abre Python IDLE
-2. Copia el código
-3. Presiona Enter
+```python
+ancho = 10
+largo = 15
+area = ancho * largo
+print(f"Área del lote: {area} m²")
 ```
 
-Opción 2: En terminal
-```bash
-python miprograma.py
+**Output:**
+```
+Área del lote: 150 m²
 ```
 
-Opción 3: En Google Colab (en línea, sin instalar)
-```
-1. Abre colab.research.google.com
-2. Pega el código en una celda
-3. Presiona Shift+Enter
+### Ejercicio 2: Calcula el Área de Tres Lotes (10 minutos)
+
+En Python:
+
+```python
+# Lote 1
+print("Lote 1:")
+print(25.5 * 40)
+
+# Lote 2
+print("Lote 2:")
+print(18.0 * 22.5)
+
+# Lote 3
+print("Lote 3:")
+print(33.3 * 50)
 ```
 
-### Resultado
+**¿Qué ves?** Python hace la multiplicación sin que tengas que tocar calculadora.
+
+---
+
+## Paso 4: Aplicación: Conversión de Unidades
+
+En Guatemala, algunos materiales vienen en pies (ft) pero los planos están en metros (m).
+
+**Equivalencia:** 1 pie = 0.3048 metros
+
+### Ejemplo: Convertir 100 pies a metros
+
+**Sin Python:**
+- Calculadora: 100 × 0.3048 = 30.48 m
+- Apunta el resultado
+
+**Con Python:**
+
+```python
+>>> pies = 100
+>>> metros = pies * 0.3048
+>>> print(f"{pies} pies = {metros} metros")
+100 pies = 30.48 metros
 ```
-Hola Mundo
+
+### Conversiones Útiles para Ingeniería Civil
+
+| De | A | Factor |
+|---|---|---|
+| Pies (ft) | Metros (m) | × 0.3048 |
+| Acres | m² | × 4046.86 |
+| Kilogramos/cm² | MPa | × 0.0981 |
+| Toneladas | Kilogramos | × 1000 |
+| Galones (US) | Litros | × 3.785 |
+
+### Ejercicio 3: Conversión de Medidas (15 minutos)
+
+Crea un pequeño programa de conversión:
+
+```python
+# Conversión de unidades comunes
+
+# 1. Pies a metros
+pies = 50
+metros = pies * 0.3048
+print(f"{pies} pies = {metros:.4f} metros")
+
+# 2. Acres a m²
+acres = 2.5
+metros_cuadrados = acres * 4046.86
+print(f"{acres} acres = {metros_cuadrados:.2f} m²")
+
+# 3. kg/cm² a MPa
+resistencia_kg_cm2 = 210
+resistencia_mpa = resistencia_kg_cm2 * 0.0981
+print(f"Concreto f'c = {resistencia_kg_cm2} kg/cm² = {resistencia_mpa:.2f} MPa")
+
+# 4. Toneladas a kg
+toneladas = 5
+kilogramos = toneladas * 1000
+print(f"{toneladas} toneladas = {kilogramos} kg")
+```
+
+**Output esperado:**
+```
+50 pies = 15.2400 metros
+2.5 acres = 10117.15 m²
+Concreto f'c = 210 kg/cm² = 20.60 MPa
+5 toneladas = 5000 kg
 ```
 
 ---
 
-## Parte 6: Las 5 Cosas que Todo Programador Debe Saber
+## Paso 5: Orden de Operaciones (Prioridad)
 
-1. **Hardware y Software son inseparables**
-2. **Los lenguajes de programación traducen tus ideas a instrucciones**
-3. **Los traductores (compiladores/intérpretes) hacen la magia posible**
-4. **Python es interpretado - escribes y ejecutas**
-5. **El SO siempre está en el medio coordinando**
+Python sigue la **misma lógica que matemáticas:**
+
+```
+1. Paréntesis ( )
+2. Potencias **
+3. Multiplicación * y División /
+4. Suma + y Resta -
+```
+
+**Ejemplo:**
+
+```python
+>>> 2 + 3 * 4        # primero multiplica 3*4=12, luego suma 2+12=14
+14
+>>> (2 + 3) * 4      # primero paréntesis 2+3=5, luego multiplica 5*4=20
+20
+```
+
+**Aplicación Ingenieril:** Cálculo de carga total
+
+```python
+# Carga de un edificio:
+# Peso propio de estructura: 100 ton
+# Carga viva (ocupantes, muebles): 50 ton
+# Carga de sismo: 30% del peso total
+
+peso_propio = 100
+carga_viva = 50
+peso_total = peso_propio + carga_viva
+carga_sismica = peso_total * 0.30
+
+print(f"Peso total: {peso_total} ton")
+print(f"Carga sísmica (30%): {carga_sismica} ton")
+```
 
 ---
 
-## Resumen de Conceptos
+## Paso 6: El Formato Bonito - f-strings
 
-| Concepto | Explicación |
-|----------|-------------|
-| Código Máquina | 0s y 1s que el CPU entiende |
-| Lenguaje Alto Nivel | Python, Java, C++ (legible) |
-| Compilador | Traduce TODO antes de ejecutar |
-| Intérprete | Traduce línea por línea |
-| Python | Lenguaje interpretado, fácil |
+Cuando usas `print()`, puedes hacer el resultado bonito:
+
+**Sin formato:**
+```python
+>>> print(250.5)
+250.5
+```
+
+**Con formato (f-string):**
+```python
+>>> area = 250.5
+>>> print(f"El área es {area:.2f} m²")
+El área es 250.50 m²
+```
+
+**Partes del f-string:**
+- `f"..."` → la 'f' indica que puedes poner variables adentro
+- `{variable}` → inserta el valor de la variable
+- `{variable:.2f}` → muestra solo 2 decimales
+
+### Ejercicio 4: Reporte Profesional de un Lote (10 minutos)
+
+```python
+# Datos del lote
+ancho = 25.75  # metros
+largo = 40.30  # metros
+precio_por_m2 = 3500.00  # quetzales
+
+# Cálculos
+area = ancho * largo
+precio_total = area * precio_por_m2
+
+# Reporte bonito
+print("=" * 40)
+print("REPORTE DEL LOTE")
+print("=" * 40)
+print(f"Ancho: {ancho:.2f} m")
+print(f"Largo: {largo:.2f} m")
+print(f"Área: {area:.2f} m²")
+print(f"Precio/m²: Q {precio_por_m2:,.2f}")
+print(f"PRECIO TOTAL: Q {precio_total:,.2f}")
+print("=" * 40)
+```
+
+**Output:**
+```
+========================================
+REPORTE DEL LOTE
+========================================
+Ancho: 25.75 m
+Largo: 40.30 m
+Área: 1038.22 m²
+Precio/m²: Q 3,500.00
+PRECIO TOTAL: Q 3,633,785.00
+========================================
+```
 
 ---
 
-## Próximas Clases
+## Resumen: Lo que Aprendimos Hoy
 
-- **Semana 2:** Algoritmos - cómo pensar antes de programar
-- **Semana 3:** Variables y tipos de datos
-- **Semana 4:** Operadores y lógica booleana
+| Concepto | Ejemplo |
+|---|---|
+| `print()` | `print("Hola")` |
+| Operaciones | `+`, `-`, `*`, `/`, `**` |
+| Variables | `area = 10 * 15` |
+| Formato | `f"Área: {area:.2f} m²"` |
 
-¡Bienvenido al mundo de la programación!
+---
+
+## Proyecto de Hoy: "Mi Calculadora de Ingeniería"
+
+Crea un archivo llamado `mi_primera_calculadora.py` con:
+
+1. **3 conversiones de unidades** (ej: pies→metros, acres→m², kg/cm²→MPa)
+2. **Cálculo de área y presupuesto** de un lote
+3. **Un reporte formateado** que parece profesional
+
+**Ejemplo completo:**
+
+```python
+# ===== CONVERSIONES =====
+print("CONVERSIONES DE UNIDADES")
+print("-" * 30)
+
+pies = 100
+metros = pies * 0.3048
+print(f"{pies} pies = {metros:.4f} m")
+
+acres = 2.5
+m2 = acres * 4046.86
+print(f"{acres} acres = {m2:.2f} m²")
+
+kg_cm2 = 210
+mpa = kg_cm2 * 0.0981
+print(f"{kg_cm2} kg/cm² = {mpa:.2f} MPa")
+
+# ===== PRESUPUESTO LOTE =====
+print("\nPRESUPUESTO DE LOTE")
+print("-" * 30)
+
+ancho = 30.0
+largo = 50.0
+precio_m2 = 3500.0
+
+area = ancho * largo
+costo_total = area * precio_m2
+
+print(f"Dimensiones: {ancho} m × {largo} m")
+print(f"Área: {area:.2f} m²")
+print(f"Costo/m²: Q {precio_m2:,.2f}")
+print(f"COSTO TOTAL: Q {costo_total:,.2f}")
+```
+
+---
+
+## Para la Próxima Clase
+
+✓ Tener Python instalado y funcionando
+✓ Poder ejecutar `print()` y operaciones básicas
+✓ Entender cómo se usan variables y formato
+✓ Prepararse para "estructuras condicionales" (if/else)
+
+---
+
+## Preguntas Frecuentes
+
+**P: ¿Qué pasa si cometo un error?**
+R: Python te lo dice. Si escribes `prin("Hola")` (sin 't'), Python dirá: `NameError: name 'prin' is not defined`
+
+**P: ¿Tengo que memorizar todos los operadores?**
+R: No. Son solo 6: `+`, `-`, `*`, `/`, `**`, `%`. Los usarás tanto que los memorizarás naturalmente.
+
+**P: ¿Puedo usar Python para hacer mis tareas de cálculo?**
+R: ¡SÍ! Ese es el punto. Ahorras tiempo, cometes menos errores, aprendes más.
 

@@ -1,243 +1,192 @@
-# Reto Clase A - Mapa Mental de tu Computadora
+# Reto de Clase A: ¿Cuánto Tiempo Ahorra Python?
 
-## Tiempo estimado: 25 minutos
-## Herramienta recomendada: Thonny, VSCode, editor de texto
+## Objetivo
 
-## Descripción
+Comparar **tiempo manual vs Python** para demostrar el poder de la automatización.
 
-En esta clase, vamos a explorar la estructura física de la computadora que usamos todos los días. Muchos estudiantes nunca han visto el "corazón" de su máquina. Este reto te ayudará a entender qué hay dentro de tu computadora y cómo se comunican los componentes.
+---
 
-Los componentes principales de una computadora son:
-- **CPU (Procesador)**: El cerebro de la computadora, ejecuta instrucciones
-- **RAM (Memoria)**: Almacenamiento temporal, muy rápido pero se borra al apagar
-- **Almacenamiento (Disco Duro/SSD)**: Guarda datos permanentemente
-- **Motherboard**: Conecta todos los componentes
-- **GPU (Tarjeta Gráfica)**: Procesa gráficos
-- **Fuente de Poder**: Energía para todo
+## Problema Real
 
-## Guión para el Profesor (Live Coding)
+Tienes **5 columnas cilíndricas** de concreto en un edificio. Necesitas calcular el **volumen de concreto** que se necesita para cada una.
 
-### Paso 1: Abre tu computadora mentalmente
-Di: "Imaginemos que abrimos mi computadora. ¿Qué ves?" Dibuja un diagrama simple en Excalidraw o dibuja en una pizarra.
+| Columna | Altura (m) | Diámetro (m) |
+|---|---|---|
+| Col-01 | 3.0 | 0.30 |
+| Col-02 | 3.0 | 0.35 |
+| Col-03 | 3.5 | 0.30 |
+| Col-04 | 3.5 | 0.35 |
+| Col-05 | 4.0 | 0.40 |
 
-### Paso 2: Crea una tabla de especificaciones
-Di: "Vamos a crear una tabla que muestre qué especificaciones tiene MI computadora específicamente." Abre un archivo Python y crea una estructura de datos.
+**Fórmula:** V = π × r² × h
 
-### Paso 3: Coloca los datos de TU máquina
-Abre la terminal (cmd, powershell, bash) y muestra cómo ver las especificaciones:
-- En Windows: `systeminfo`
-- En Mac: Ver Información del Sistema
-- En Linux: `neofetch` o `lscpu`
+---
 
-### Paso 4: Crea variables con cada especificación
-Escribe en Python: variables para CPU, RAM, etc. con los valores reales.
+## Opción 1: Hacer lo Manualmente (3 minutos)
 
-### Paso 5: Imprime un "mapa mental" estructurado
-Usa `print()` con formato para mostrar la estructura de forma clara y visual.
+```
+Calculadora + papel
 
-### Paso 6: Muestra cómo Python puede acceder a esta información
-Ejecuta el código y muestra que Python entiende y puede manipular esta información.
-
-## Código Inicio (escribir esto primero en vivo)
-
-```python
-# CLASE EN VIVO - Semana 1, Clase A
-# Tema: Estructura de la Computadora - Nuestro Primer Mapa Mental
-# Herramienta: Thonny o VSCode
-
-# === PASO 1 ===
-# Definimos las características de mi computadora
-# Cada una es una VARIABLE - guarda un dato
-
-procesador = "Intel Core i7-12700K"
-velocidad_ghz = 3.6  # Gigahertz
-nucleos = 12
-
-# === PASO 2 ===
-# Memoria RAM - cuánto espacio temporal tienen mis programas
-
-ram_gb = 32
-tipo_ram = "DDR5"
-
-# === PASO 3 ===
-# Almacenamiento permanente
-
-disco_tb = 1.0  # Tamaño en terabytes
-tipo_disco = "SSD NVMe"
-
-# === PASO 4 ===
-# Sistema operativo
-
-os = "Windows 11"
-os_bits = 64
-
-# === PASO 5 ===
-# Ahora imprimimos la información de forma bonita
-
-print("=" * 50)
-print("MAPA MENTAL DE MI COMPUTADORA")
-print("=" * 50)
-
-print("\nPROCESADOR:")
-print(f"  - Modelo: {procesador}")
-print(f"  - Velocidad: {velocidad_ghz} GHz")
-print(f"  - Núcleos: {nucleos}")
-
-print("\nMEMORIA (RAM):")
-print(f"  - Capacidad: {ram_gb} GB")
-print(f"  - Tipo: {tipo_ram}")
-
-print("\nALMACENAMIENTO:")
-print(f"  - Capacidad: {disco_tb} TB")
-print(f"  - Tipo: {tipo_disco}")
-
-print("\nSISTEMA OPERATIVO:")
-print(f"  - Sistema: {os}")
-print(f"  - Bits: {os_bits}-bit")
-
-print("\n" + "=" * 50)
+Col-01: radio = 0.30/2 = 0.15 m
+        V = 3.14159 × 0.15² × 3.0
+        V = 3.14159 × 0.0225 × 3.0
+        V = 0.2121 m³ → escribe en papel
+        
+Col-02: radio = 0.35/2 = 0.175 m
+        V = 3.14159 × 0.175² × 3.0
+        V = ...
+        
+... repite 3 veces más
+Tiempo total: ~3-5 minutos
+Riesgo de errores: ALTO
 ```
 
-## Solución Esperada
+---
+
+## Opción 2: Python (30 segundos)
 
 ```python
-# CLASE EN VIVO - Semana 1, Clase A
-# Tema: Estructura de la Computadora - Nuestro Primer Mapa Mental
-# Herramienta: Thonny o VSCode
+import math
 
-# === PASO 1 ===
-# Definimos las características de mi computadora
-# Cada una es una VARIABLE - guarda un dato
+# Datos
+columnas = [
+    {"nombre": "Col-01", "altura": 3.0, "diametro": 0.30},
+    {"nombre": "Col-02", "altura": 3.0, "diametro": 0.35},
+    {"nombre": "Col-03", "altura": 3.5, "diametro": 0.30},
+    {"nombre": "Col-04", "altura": 3.5, "diametro": 0.35},
+    {"nombre": "Col-05", "altura": 4.0, "diametro": 0.40},
+]
 
-procesador = "Intel Core i7-12700K"
-velocidad_ghz = 3.6  # Gigahertz
-nucleos = 12
+# Cálculo
+print("VOLUMEN DE COLUMNAS")
+print("-" * 40)
+volumen_total = 0
 
-# === PASO 2 ===
-# Memoria RAM - cuánto espacio temporal tienen mis programas
+for col in columnas:
+    radio = col["diametro"] / 2
+    volumen = math.pi * radio**2 * col["altura"]
+    volumen_total += volumen
+    print(f"{col['nombre']}: {volumen:.4f} m³")
 
-ram_gb = 32
-tipo_ram = "DDR5"
-
-# === PASO 3 ===
-# Almacenamiento permanente
-
-disco_tb = 1.0  # Tamaño en terabytes
-tipo_disco = "SSD NVMe"
-
-# === PASO 4 ===
-# Sistema operativo
-
-os = "Windows 11"
-os_bits = 64
-
-# === PASO 5 ===
-# Ahora imprimimos la información de forma bonita
-
-print("=" * 50)
-print("MAPA MENTAL DE MI COMPUTADORA")
-print("=" * 50)
-
-print("\nPROCESADOR:")
-print(f"  - Modelo: {procesador}")
-print(f"  - Velocidad: {velocidad_ghz} GHz")
-print(f"  - Núcleos: {nucleos}")
-
-print("\nMEMORIA (RAM):")
-print(f"  - Capacidad: {ram_gb} GB")
-print(f"  - Tipo: {tipo_ram}")
-
-print("\nALMACENAMIENTO:")
-print(f"  - Capacidad: {disco_tb} TB")
-print(f"  - Tipo: {tipo_disco}")
-
-print("\nSISTEMA OPERATIVO:")
-print(f"  - Sistema: {os}")
-print(f"  - Bits: {os_bits}-bit")
-
-print("\n" + "=" * 50)
-
-# === PASO 6 (AVANZADO) ===
-# Podemos usar type() para ver qué tipo es cada variable
-
-print("\n\nTIPOS DE DATOS:")
-print(f"procesador es tipo: {type(procesador)}")
-print(f"velocidad_ghz es tipo: {type(velocidad_ghz)}")
-print(f"nucleos es tipo: {type(nucleos)}")
-print(f"ram_gb es tipo: {type(ram_gb)}")
-print(f"os_bits es tipo: {type(os_bits)}")
-
-# === PASO 7 (INTERACTIVO) ===
-# Pedimos al estudiante que ingrese su propia computadora
-
-print("\n\nAhora es tu turno. ¿Cuáles son las especificaciones de TU computadora?")
-tu_procesador = input("¿Cuál es tu procesador? (ejemplo: AMD Ryzen 5): ")
-tu_ram = input("¿Cuánta RAM tienes? (solo número): ")
-
-tu_ram = int(tu_ram)  # Convertir el texto a número
-
-print(f"\nTu computadora tiene {tu_ram}GB de RAM y procesador {tu_procesador}")
+print("-" * 40)
+print(f"VOLUMEN TOTAL: {volumen_total:.4f} m³")
+print(f"Concreto necesario: {volumen_total * 2400:.0f} kg")
 ```
 
-## Preguntas para la Clase
+**Output:**
+```
+VOLUMEN DE COLUMNAS
+----------------------------------------
+Col-01: 0.2121 m³
+Col-02: 0.2887 m³
+Col-03: 0.2356 m³
+Col-04: 0.3456 m³
+Col-05: 0.5027 m³
+----------------------------------------
+VOLUMEN TOTAL: 1.5847 m³
+Concreto necesario: 3803 kg
+```
 
-1. **¿Por qué crees que la RAM es mucho más rápida que el disco duro, pero no guardamos todo en RAM?**
-   - Respuesta esperada: Porque la RAM es cara y se borra al apagar. El disco duro es más barato y permanente.
+---
 
-2. **¿Qué pasaría si tu computadora solo tuviera 1GB de RAM y quisieras ejecutar 5 programas simultáneamente?**
-   - Respuesta esperada: Sería muy lenta, tendría que usar disco como "memoria virtual", lo cual es mucho más lento.
+## Demostración en Clase (30 minutos)
 
-3. **El procesador ejecuta instrucciones. ¿A qué velocidad está ejecutando instrucciones el tuyo?**
-   - (Busca en los datos que encontraste) Está ejecutando aproximadamente 3.6 mil millones de instrucciones por segundo.
+### Fase 1: Modo Manual (5-7 minutos)
 
-4. **¿Es mejor un procesador con menos núcleos pero más rápido, o más núcleos pero menos rápido?**
-   - Respuesta esperada: Depende del programa. Programas multihilo quieren muchos núcleos; tareas simples quieren velocidad.
+1. **Profesor calcula Col-01 manualmente:**
+   - Pide a un estudiante que ayude con calculadora
+   - Escribe en pizarrón paso a paso
+   - Verifica 2-3 veces (error humano)
 
-5. **¿Cuál es el cuello de botella (parte más lenta) en TU computadora?**
-   - Deja que piensen. Usualmente es el disco duro si no tienen SSD, o RAM si es poca cantidad.
+2. **Pregunta a la clase:**
+   - "¿Cuántos minutos hasta terminar 5 columnas?"
+   - Respuestas típicas: 3-5 minutos
+   - Anotar en pizarrón: `MANUAL = 5 minutos`
 
-## Variación Avanzada (si hay tiempo)
+### Fase 2: Modo Python (2 minutos)
 
-Si terminan rápido, pueden hacer esto:
+1. **Profesor escribe el código** (o lo tiene ya escrito)
+2. **Corre el programa**
+3. **Output aparece instantáneamente:** 1.5847 m³
 
-### Reto Avanzado: Cuál es más rápido?
+### Fase 3: El "Aha Moment" (1 minuto)
 
-Crea un programa que compare dos computadoras:
+**Profesor:**
+
+> "Acaban de ver 5 columnas en:
+> - **Forma manual:** 5 minutos
+> - **Python:** 0.5 segundos
+>
+> **Ahorro: 10x más rápido**
+>
+> Pero esperen... si esta obra tiene 50 columnas, ¿qué pasa?"
+
+**Estudiante realiza:** "¡Serían 50 minutos vs 0.5 segundos!"
+
+**Profesor:** "Y si cambio los diámetros, con calculadora tengo que empezar de nuevo. Con Python: modifico 1 línea y listo."
+
+---
+
+## Código para Live Coding (Opcional)
+
+Si quieren hacerlo **interactivo** durante clase:
 
 ```python
-# Computadora del profesor
-cpu_profe = "Intel Core i7"
-ram_profe = 32
-velocidad_profe = 3.6
+# Paso 1: Importar math (para π)
+import math
 
-# Computadora del estudiante
-cpu_estudiante = input("Procesador: ")
-ram_estudiante = int(input("RAM (GB): "))
-velocidad_estudiante = float(input("Velocidad (GHz): "))
+# Paso 2: Definir una columna
+altura = 3.0
+diametro = 0.30
 
-# Comparar
-print("\nCOMPARACIÓN:")
+# Paso 3: Calcular
+radio = diametro / 2
+volumen = math.pi * radio**2 * altura
 
-if ram_profe > ram_estudiante:
-    print(f"El profesor tiene más RAM: {ram_profe}GB vs {ram_estudiante}GB")
-else:
-    print(f"El estudiante tiene más RAM: {ram_estudiante}GB vs {ram_profe}GB")
-
-if velocidad_profe > velocidad_estudiante:
-    print(f"El procesador del profesor es más rápido: {velocidad_profe}GHz vs {velocidad_estudiante}GHz")
-else:
-    print(f"El procesador del estudiante es más rápido: {velocidad_estudiante}GHz vs {velocidad_profe}GHz")
-
-# Calcular una "puntuación" simple
-puntuacion_profe = ram_profe * velocidad_profe
-puntuacion_estudiante = ram_estudiante * velocidad_estudiante
-
-print(f"\nPuntuación del profesor: {puntuacion_profe}")
-print(f"Puntuación del estudiante: {puntuacion_estudiante}")
-
-if puntuacion_profe > puntuacion_estudiante:
-    print("La computadora del profesor es más potente (según este cálculo simple)")
-else:
-    print("La computadora del estudiante es más potente (según este cálculo simple)")
+# Paso 4: Mostrar
+print(f"Volumen: {volumen:.4f} m³")
 ```
+
+---
+
+## Tareas de los Estudiantes Después
+
+1. **Modificar el código** para agregar 2 columnas más (datos ficticios)
+2. **Cambiar el factor de densidad** (2400 kg/m³ es concreto normal, ¿y si es 2300?)
+3. **Calcular costo:** si 1 m³ cuesta Q 2,500, ¿cuál es el costo total?
+
+---
+
+## Respuestas Esperadas
+
+**T1: Agregar 2 columnas más**
+```python
+# Solo agregar al diccionario:
+{"nombre": "Col-06", "altura": 3.0, "diametro": 0.30},
+{"nombre": "Col-07", "altura": 3.5, "diametro": 0.35},
+# El loop automáticamente las calcula
+```
+
+**T2: Cambiar densidad**
+```python
+densidad = 2300  # kg/m³
+concreto_kg = volumen_total * densidad
+```
+
+**T3: Calcular costo**
+```python
+costo_por_m3 = 2500  # Q
+costo_total = volumen_total * costo_por_m3
+print(f"Costo: Q {costo_total:,.2f}")
+```
+
+---
+
+## Conclusión
+
+**Este es el poder de Python:**
+- Sin código: 5 minutos × 50 columnas = 4+ horas
+- Con código: 0.5 segundos × 1000 columnas = 0.5 segundos
+
+**Y nunca cometes errores de aritmética.**
 

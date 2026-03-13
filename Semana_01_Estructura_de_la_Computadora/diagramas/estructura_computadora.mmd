@@ -1,38 +1,18 @@
 graph TD
-    A["COMPUTADORA<br/>= Sistema integrado de componentes"] 
+    A["🖥️ COMPUTADORA"] --> B["CPU<br/>(Cerebro)"]
+    A --> C["RAM<br/>(Escritorio)"]
+    A --> D["Almacenamiento<br/>(Archivador)"]
     
-    A --> B["CPU<br/>Procesador<br/>(Cerebro)"]
-    A --> C["RAM<br/>Memoria Temporal<br/>(Escritorio)"]
-    A --> D["Almacenamiento<br/>Disco Duro/SSD<br/>(Archivo)"]
-    A --> E["GPU<br/>Tarjeta Gráfica<br/>(Dibuja)"]
-    A --> F["Motherboard<br/>Placa Base<br/>(Conecta todo)"]
-    A --> G["PSU<br/>Fuente de Poder<br/>(Energía)"]
+    B --> B1["Piensa & Ejecuta<br/>Billones ops/seg"]
+    B --> B2["Lee instrucciones<br/>Calcula resultados"]
     
-    B --> B1["Ejecuta<br/>instrucciones"]
-    B --> B2["Mide velocidad<br/>en GHz"]
-    B --> B3["Tiene núcleos<br/>múltiples"]
+    C --> C1["Memoria Temporal<br/>Datos mientras funciona"]
+    C --> C2["Se borra al apagar<br/>Espacio limitado"]
     
-    C --> C1["Rápido<br/>10-100 ns"]
-    C --> C2["Se borra<br/>al apagar"]
-    C --> C3["Limitado<br/>4-32+ GB"]
+    D --> D1["Guardado Permanente<br/>Archivos, Programas"]
+    D --> D2["Mucho más lento<br/>Capacidad enorme"]
     
-    D --> D1["Lento<br/>1-10 ms"]
-    D --> D2["Permanente"]
-    D --> D3["Mucho espacio<br/>256GB-2TB+"]
-    
-    E --> E1["Procesa<br/>gráficos"]
-    E --> E2["Tiene su<br/>propia RAM"]
-    
-    F --> F1["Bus de datos"]
-    F --> F2["Conecta CPU<br/>a periféricos"]
-    
-    G --> G1["Distribuye<br/>energía"]
-    G --> G2["Mide en<br/>Watts"]
-    
-    style A fill:#ff9999
-    style B fill:#99ccff
-    style C fill:#99ff99
-    style D fill:#ffcc99
-    style E fill:#ff99ff
-    style F fill:#99ffff
-    style G fill:#ffff99
+    E["ANALOGÍA CIVIL"] --> E1["CPU = Residente de Obra<br/>Toma decisiones, ejecuta"]
+    E --> E2["RAM = Escritorio en Obra<br/>Planos abiertos, medidas"]
+    E --> E3["Storage = Archivador<br/>Proyectos finalizados"]
+

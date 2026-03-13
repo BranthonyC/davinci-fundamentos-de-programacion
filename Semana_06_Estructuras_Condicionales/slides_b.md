@@ -1,12 +1,16 @@
-# Diapositivas: Continuación
-
-## Diapositiva 1: Título
-**Continuación del Tema**
-- Universidad Da Vinci de Guatemala
-- Fundamentos de Programación 1
+# Diapositivas: Anidamiento y Selección
 
 ---
 
-## Diapositiva 2-10: Contenido
-(Ver lecture_b.md para detalles)
+## Diapositivas 1-8: Decisiones Anidadas
+
+```
+if A:
+    if B:
+        ✓
+    else:
+        X
+else:
+    X
+```
 

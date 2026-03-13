@@ -1,125 +1,106 @@
-# Clase B: Refinamiento y Presentación - Semana 15
+# Semana 15 - Clase B: Refinamiento y Reportes
 
-## Refinamiento del Código
-
-### 1. Code Review Checklist
-
-- [ ] Funciona sin errores
-- [ ] Maneja casos especiales
-- [ ] Nombres descriptivos
-- [ ] Comentarios claros
-- [ ] Sin código duplicado
-- [ ] Funciones cortas (< 20 líneas)
-- [ ] Validación de entrada
-- [ ] Manejo de errores
-
-### 2. Mejoras de Usabilidad
+## Validación de Entradas
 
 ```python
-def mejorar_menu():
-    """Menú mejorado con opciones numeradas"""
-    opciones = {
-        "1": ("Agregar estudiante", agregar_estudiante_interactivo),
-        "2": ("Agregar calificación", agregar_calificacion_interactiva),
-        "3": ("Ver reporte", ver_reporte_interactivo),
-        "4": ("Buscar estudiante", buscar_estudiante_interactivo),
-        "5": ("Ver estadísticas", ver_estadisticas),
-        "6": ("Salir", None)
-    }
+def validar_datos(area_m2, num_pisos, acabado_nivel):
+    """Valida que los datos tenga sentido."""
     
-    for num, (texto, _) in opciones.items():
-        print(f"{num}. {texto}")
+    errores = []
     
-    return input("Opción: ")
+    if area_m2 <= 0:
+        errores.append("Área debe ser > 0")
+    
+    if area_m2 > 10000:
+        errores.append("Área parece demasiado grande")
+    
+    if num_pisos < 1 or num_pisos > 20:
+        errores.append("Número de pisos debe estar entre 1 y 20")
+    
+    if acabado_nivel not in [1, 2, 3]:
+        errores.append("Acabado debe ser 1 (económico), 2 (medio), o 3 (premium)")
+    
+    if errores:
+        print("ERRORES EN DATOS:")
+        for error in errores:
+            print(f"  ✗ {error}")
+        return False
+    
+    return True
 ```
-
-### 3. Guardar Datos (Persistencia Básica)
-
-```python
-import json
-
-def guardar_sistema(sistema, archivo="sistema.json"):
-    """Guarda el sistema en un archivo"""
-    with open(archivo, "w") as f:
-        json.dump(sistema, f, indent=2)
-    print(f"Datos guardados en {archivo}")
-
-def cargar_sistema(archivo="sistema.json"):
-    """Carga el sistema de un archivo"""
-    try:
-        with open(archivo, "r") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return crear_sistema()
-```
-
-## Preparación para la Presentación
-
-### Estructura de Presentación
-
-1. **Introducción** (1-2 minutos)
-   - Nombre del proyecto
-   - Propósito
-   - Características principales
-
-2. **Demostración** (5-7 minutos)
-   - Mostrar funcionamiento
-   - Casos de uso reales
-   - Características especiales
-
-3. **Explicación de Código** (2-3 minutos)
-   - Estructura modular
-   - Funciones principales
-   - Decisiones de diseño
-
-4. **Conclusiones** (1 minuto)
-   - Resumen
-   - Lecciones aprendidas
-   - Posibles mejoras
-
-### Tips de Presentación
-
-1. **Prepárate bien**
-   - Practica la demostración varias veces
-   - Ten datos de prueba listos
-   - Domina el flujo del programa
-
-2. **Código limpio en pantalla**
-   - Aumenta el tamaño de fuente
-   - Comenta el código importante
-   - Navega rápidamente
-
-3. **Habla claro**
-   - Explica lo que haces
-   - Mantén ritmo constante
-   - Evita tecnicismos innecesarios
-
-4. **Manejo de preguntas**
-   - Escucha la pregunta completa
-   - Responde concisamente
-   - Si no sabes, sé honesto
-
-### Rúbrica de Evaluación Final
-
-**Funcionalidad (40%)**
-- ¿Funciona sin errores? (15%)
-- ¿Maneja casos especiales? (15%)
-- ¿Cumple con requisitos? (10%)
-
-**Diseño Técnico (30%)**
-- ¿Es modular? (10%)
-- ¿Código de calidad? (10%)
-- ¿Bien documentado? (10%)
-
-**Presentación (20%)**
-- ¿Demo clara? (10%)
-- ¿Explicación buena? (10%)
-
-**Actitud (10%)**
-- ¿Demuestra dominio? (5%)
-- ¿Responde preguntas? (5%)
 
 ---
 
-**Próxima semana**: Presentación final del proyecto único (Semana 16).
+## Generador de Reportes
 
+```python
+def reporte_presupuesto(resultado, area_m2, num_pisos, acabado_nivel):
+    """Genera reporte profesional completo."""
+    
+    nombres_acabado = {1: "Económico", 2: "Medio", 3: "Premium"}
+    
+    print(f"""
+╔════════════════════════════════════════════════════════╗
+║     ESTIMADO DE PRESUPUESTO - VIVIENDA GUATEMALA     ║
+╚════════════════════════════════════════════════════════╝
+
+ESPECIFICACIONES TÉCNICAS:
+  Área: {area_m2} m²
+  Pisos: {num_pisos}
+  Acabado: {nombres_acabado[acabado_nivel]}
+  Zona Sísmica: 2 (estándar)
+
+DESGLOSE DE COSTOS:
+  Cimientos:        Q {resultado['cimientos']:>12,.2f}
+  Columnas:         Q {resultado['columnas']:>12,.2f}
+  Losas:            Q {resultado['losas']:>12,.2f}
+  Paredes:          Q {resultado['paredes']:>12,.2f}
+  Instalaciones:    Q {resultado['instalaciones']:>12,.2f}
+  Acabados:         Q {resultado['acabados']:>12,.2f}
+  ──────────────────────────────────────
+  Subtotal:         Q {resultado['subtotal']:>12,.2f}
+  Mano de obra (20%): Q {resultado['mano_obra']:>12,.2f}
+
+RESUMEN FINAL:
+  PRESUPUESTO TOTAL: Q {resultado['total']:>12,.2f}
+  Costo por m²:      Q {resultado['costo_m2']:>12,.2f}
+
+VALIDACIÓN:
+  ✓ Presupuesto es estimativo
+  ✓ Precios basados en mercado Guatemala 2026
+  ✓ Para presupuesto definitivo, solicitar cotizaciones reales
+
+════════════════════════════════════════════════════════
+""")
+```
+
+---
+
+## Uso Completo
+
+```python
+# Datos del proyecto
+area = 100
+pisos = 2
+acabado = 2
+
+# Validar
+if validar_datos(area, pisos, acabado):
+    # Calcular
+    resultado = estimador_costo_casa(area, pisos, acabado)
+    
+    # Reportar
+    reporte_presupuesto(resultado, area, pisos, acabado)
+```
+
+---
+
+## Lo que Aprendiste
+
+✓ Funciones complejas
+✓ Múltiples datos entrada/salida
+✓ Validación
+✓ Reportes profesionales
+✓ Código reutilizable
+
+**Este programa es PROFESIONAL y USABLE en ingeniería real.**

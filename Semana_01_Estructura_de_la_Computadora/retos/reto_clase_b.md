@@ -1,454 +1,181 @@
-# Reto Clase B - Categoriza estos Programas
+# Reto de Clase B: Mi Primera Calculadora de Ingeniería
 
-## Tiempo estimado: 30 minutos
-## Herramienta recomendada: VSCode, Thonny
+## Objetivo
 
-## Descripción
+Escribir un programa Python que **convierta 5 medidas comunes** en Guatemala de unidades imperiales a métricas, con **formato profesional**.
 
-Existen miles de programas y lenguajes de programación en el mundo. ¿Cómo se clasifican? En esta clase, vamos a entender las diferencias entre:
+---
 
-- **Lenguajes de alto nivel vs bajo nivel**: ¿Qué tan cerca está el código del lenguaje de máquina?
-- **Compilados vs Interpretados**: ¿Se compila a código de máquina primero, o se ejecuta línea por línea?
-- **Sistemas Operativos vs Aplicaciones**: ¿Qué controla la máquina, qué corre sobre ella?
+## Contexto
 
-## Guión para el Profesor (Live Coding)
+En Guatemala, muchos materiales de construcción importados vienen en **pies** (feet) o **acres**, pero los planos están en **metros** y **m²**. Tu calculadora debe convertir rápidamente.
 
-### Paso 1: Presenta una lista de programas y lenguajes
-Muestra visualmente una lista de 20 elementos: Python, C, Java, Windows, Chrome, Assembly, Linux, Photoshop, JavaScript, Rust, etc.
+---
 
-### Paso 2: Crea una estructura de datos para categorizar
-En Python, crea diccionarios o listas para guardar cada programa con sus características.
+## Conversiones a Implementar
 
-### Paso 3: Define las categorías claramente
-Escribe las características de cada categoría como variables o comentarios.
+| De | A | Factor |
+|---|---|---|
+| Pies (ft) | Metros (m) | × 0.3048 |
+| Pulgadas (in) | Centímetros (cm) | × 2.54 |
+| Acres | Metros cuadrados (m²) | × 4046.86 |
+| Millas | Kilómetros (km) | × 1.609 |
+| Kilogramos/cm² | MPa | × 0.0981 |
 
-### Paso 4: Crea una función que analiza un programa (AVANZADO)
-Define funciones que clasifiquen programas según sus características.
+---
 
-### Paso 5: Ejecuta el programa y muestra los resultados
-Imprime las clasificaciones de forma clara y organizada.
-
-### Paso 6: Pide a estudiantes que sugieran nuevos programas
-Agrégalos a la estructura e imprime de nuevo.
-
-## Código Inicio (escribir esto primero en vivo)
+## Código Esperado
 
 ```python
-# CLASE EN VIVO - Semana 1, Clase B
-# Tema: Categorización de Programas y Lenguajes
-# Herramienta: VSCode o Thonny
+# =====================================
+# CONVERTIDOR DE UNIDADES
+# Para Ingeniería Civil en Guatemala
+# =====================================
 
-# === PASO 1 ===
-# Lista de programas y lenguajes que vamos a categorizar
+print("CONVERSIÓN DE MEDIDAS COMUNES")
+print("=" * 50)
 
-programas = [
-    "Python",
-    "C",
-    "Windows",
-    "Chrome",
-    "Java",
-    "JavaScript",
-    "Assembly",
-    "Linux",
-    "Photoshop",
-    "Rust",
-]
+# 1. Pies a metros
+print("\n1. LONGITUD: Pies a Metros")
+print("-" * 50)
+pies = 100
+metros = pies * 0.3048
+print(f"   {pies} pies = {metros:.4f} metros")
 
-# === PASO 2 ===
-# Definimos qué significa cada categoría
+# 2. Pulgadas a centímetros
+print("\n2. LONGITUD PEQUEÑA: Pulgadas a Centímetros")
+print("-" * 50)
+pulgadas = 12
+centimetros = pulgadas * 2.54
+print(f"   {pulgadas} pulgadas = {centimetros:.2f} cm")
 
-print("¿Qué significa cada categoría?")
-print("=" * 60)
-print("\nLENGUAJE DE ALTO NIVEL:")
-print("  - Se parece a lenguaje humano")
-print("  - Ejemplos: Python, Java, JavaScript")
-print("  - Ventaja: Fácil de leer y escribir")
-print("  - Desventaja: Puede ser más lento")
+# 3. Acres a metros cuadrados
+print("\n3. ÁREA: Acres a Metros Cuadrados")
+print("-" * 50)
+acres = 2.5
+metros_cuadrados = acres * 4046.86
+print(f"   {acres} acres = {metros_cuadrados:,.2f} m²")
 
-print("\nLENGUAJE DE BAJO NIVEL:")
-print("  - Se parece a lenguaje de máquina")
-print("  - Ejemplos: Assembly, C")
-print("  - Ventaja: Muy rápido y eficiente")
-print("  - Desventaja: Difícil de escribir y entender")
+# 4. Millas a kilómetros
+print("\n4. DISTANCIA: Millas a Kilómetros")
+print("-" * 50)
+millas = 5
+kilometros = millas * 1.609
+print(f"   {millas} millas = {kilometros:.2f} km")
 
-print("\nLENGUAJE COMPILADO:")
-print("  - Se compila a código de máquina primero (paso extra)")
-print("  - Ejemplos: C, Java, Rust")
-print("  - Ventaja: Muy rápido en ejecución")
-print("  - Desventaja: Tarda más en prepararse para ejecutar")
+# 5. kg/cm² a MPa (resistencia del concreto)
+print("\n5. RESISTENCIA: kg/cm² a MPa")
+print("-" * 50)
+resistencia_kg_cm2 = 210  # Norma mínima en Guatemala
+resistencia_mpa = resistencia_kg_cm2 * 0.0981
+print(f"   Concreto f'c = {resistencia_kg_cm2} kg/cm²")
+print(f"              = {resistencia_mpa:.2f} MPa")
 
-print("\nLENGUAJE INTERPRETADO:")
-print("  - Se ejecuta línea por línea directamente")
-print("  - Ejemplos: Python, JavaScript")
-print("  - Ventaja: Rápido para empezar a ejecutar")
-print("  - Desventaja: Más lento en ejecución")
-
-print("\nSISTEMA OPERATIVO:")
-print("  - Controla toda la computadora")
-print("  - Ejemplos: Windows, Linux, macOS")
-
-print("\nAPLICACIÓN:")
-print("  - Programa que corre sobre un Sistema Operativo")
-print("  - Ejemplos: Chrome, Photoshop, Visual Studio Code")
-
-# === PASO 3 ===
-# Creamos un diccionario para guardar la información de cada programa
-
-print("\n\n" + "=" * 60)
-print("CATEGORIZACIÓN DE PROGRAMAS")
-print("=" * 60 + "\n")
-
-# Diccionario: nombre del programa -> características
-categorias = {
-    "Python": {
-        "nivel": "Alto",
-        "tipo": "Interpretado",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Lenguaje moderno, fácil de aprender"
-    },
-    "C": {
-        "nivel": "Bajo",
-        "tipo": "Compilado",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Lenguaje antiguo, muy rápido"
-    },
-    "Windows": {
-        "nivel": "Bajo/Medio",
-        "tipo": "Compilado",
-        "categoria": "Sistema Operativo",
-        "descripcion": "Sistema operativo de Microsoft"
-    },
-    "Chrome": {
-        "nivel": "Alto",
-        "tipo": "Compilado/Interpretado Mix",
-        "categoria": "Aplicación",
-        "descripcion": "Navegador web de Google"
-    },
-    "Java": {
-        "nivel": "Alto",
-        "tipo": "Compilado a Bytecode",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Lenguaje muy usado en empresas"
-    },
-    "JavaScript": {
-        "nivel": "Alto",
-        "tipo": "Interpretado",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Lenguaje de los navegadores web"
-    },
-    "Assembly": {
-        "nivel": "Muy Bajo",
-        "tipo": "Compilado (casi directamente)",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Se parece mucho a código de máquina"
-    },
-    "Linux": {
-        "nivel": "Bajo/Medio",
-        "tipo": "Compilado",
-        "categoria": "Sistema Operativo",
-        "descripcion": "Sistema operativo de código abierto"
-    },
-    "Photoshop": {
-        "nivel": "Alto",
-        "tipo": "Compilado",
-        "categoria": "Aplicación",
-        "descripcion": "Editor de imágenes de Adobe"
-    },
-    "Rust": {
-        "nivel": "Medio",
-        "tipo": "Compilado",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Lenguaje moderno, seguro y rápido"
-    },
-}
-
-# === PASO 4 ===
-# Imprimimos la información de cada programa
-
-for nombre, info in categorias.items():
-    print(f"\n{nombre}:")
-    print(f"  - Nivel: {info['nivel']}")
-    print(f"  - Tipo: {info['tipo']}")
-    print(f"  - Categoría: {info['categoria']}")
-    print(f"  - Descripción: {info['descripcion']}")
-
-# === PASO 5 ===
-# Contamos cuántos hay de cada tipo
-
-print("\n\n" + "=" * 60)
-print("ESTADÍSTICAS")
-print("=" * 60 + "\n")
-
-lenguajes = 0
-sistemas = 0
-aplicaciones = 0
-
-for nombre, info in categorias.items():
-    if info['categoria'] == "Lenguaje de Programación":
-        lenguajes += 1
-    elif info['categoria'] == "Sistema Operativo":
-        sistemas += 1
-    elif info['categoria'] == "Aplicación":
-        aplicaciones += 1
-
-print(f"Lenguajes de Programación: {lenguajes}")
-print(f"Sistemas Operativos: {sistemas}")
-print(f"Aplicaciones: {aplicaciones}")
-print(f"Total: {lenguajes + sistemas + aplicaciones}")
+print("\n" + "=" * 50)
+print("Fin del convertidor")
 ```
 
-## Solución Esperada
+---
+
+## Output Esperado
+
+```
+==================================================
+CONVERSIÓN DE MEDIDAS COMUNES
+==================================================
+
+1. LONGITUD: Pies a Metros
+--------------------------------------------------
+   100 pies = 30.4800 metros
+
+2. LONGITUD PEQUEÑA: Pulgadas a Centímetros
+--------------------------------------------------
+   12 pulgadas = 30.48 cm
+
+3. ÁREA: Acres a Metros Cuadrados
+--------------------------------------------------
+   2.5 acres = 10,117.15 m²
+
+4. DISTANCIA: Millas a Kilómetros
+--------------------------------------------------
+   5 millas = 8.05 km
+
+5. RESISTENCIA: kg/cm² a MPa
+--------------------------------------------------
+   Concreto f'c = 210 kg/cm²
+              = 20.60 MPa
+
+==================================================
+Fin del convertidor
+```
+
+---
+
+## Variantes (Si Tienes Tiempo)
+
+### Variante 1: Convertidor con input()
 
 ```python
-# CLASE EN VIVO - Semana 1, Clase B
-# Tema: Categorización de Programas y Lenguajes
-# Herramienta: VSCode o Thonny
-
-# === PASO 1 ===
-# Lista de programas y lenguajes que vamos a categorizar
-
-programas = [
-    "Python",
-    "C",
-    "Windows",
-    "Chrome",
-    "Java",
-    "JavaScript",
-    "Assembly",
-    "Linux",
-    "Photoshop",
-    "Rust",
-]
-
-# === PASO 2 ===
-# Definimos qué significa cada categoría
-
-print("¿Qué significa cada categoría?")
-print("=" * 60)
-print("\nLENGUAJE DE ALTO NIVEL:")
-print("  - Se parece a lenguaje humano")
-print("  - Ejemplos: Python, Java, JavaScript")
-print("  - Ventaja: Fácil de leer y escribir")
-print("  - Desventaja: Puede ser más lento")
-
-print("\nLENGUAJE DE BAJO NIVEL:")
-print("  - Se parece a lenguaje de máquina")
-print("  - Ejemplos: Assembly, C")
-print("  - Ventaja: Muy rápido y eficiente")
-print("  - Desventaja: Difícil de escribir y entender")
-
-print("\nLENGUAJE COMPILADO:")
-print("  - Se compila a código de máquina primero (paso extra)")
-print("  - Ejemplos: C, Java, Rust")
-print("  - Ventaja: Muy rápido en ejecución")
-print("  - Desventaja: Tarda más en prepararse para ejecutar")
-
-print("\nLENGUAJE INTERPRETADO:")
-print("  - Se ejecuta línea por línea directamente")
-print("  - Ejemplos: Python, JavaScript")
-print("  - Ventaja: Rápido para empezar a ejecutar")
-print("  - Desventaja: Más lento en ejecución")
-
-print("\nSISTEMA OPERATIVO:")
-print("  - Controla toda la computadora")
-print("  - Ejemplos: Windows, Linux, macOS")
-
-print("\nAPLICACIÓN:")
-print("  - Programa que corre sobre un Sistema Operativo")
-print("  - Ejemplos: Chrome, Photoshop, Visual Studio Code")
-
-# === PASO 3 ===
-# Creamos un diccionario para guardar la información de cada programa
-
-print("\n\n" + "=" * 60)
-print("CATEGORIZACIÓN DE PROGRAMAS")
-print("=" * 60 + "\n")
-
-# Diccionario: nombre del programa -> características
-categorias = {
-    "Python": {
-        "nivel": "Alto",
-        "tipo": "Interpretado",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Lenguaje moderno, fácil de aprender"
-    },
-    "C": {
-        "nivel": "Bajo",
-        "tipo": "Compilado",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Lenguaje antiguo, muy rápido"
-    },
-    "Windows": {
-        "nivel": "Bajo/Medio",
-        "tipo": "Compilado",
-        "categoria": "Sistema Operativo",
-        "descripcion": "Sistema operativo de Microsoft"
-    },
-    "Chrome": {
-        "nivel": "Alto",
-        "tipo": "Compilado/Interpretado Mix",
-        "categoria": "Aplicación",
-        "descripcion": "Navegador web de Google"
-    },
-    "Java": {
-        "nivel": "Alto",
-        "tipo": "Compilado a Bytecode",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Lenguaje muy usado en empresas"
-    },
-    "JavaScript": {
-        "nivel": "Alto",
-        "tipo": "Interpretado",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Lenguaje de los navegadores web"
-    },
-    "Assembly": {
-        "nivel": "Muy Bajo",
-        "tipo": "Compilado (casi directamente)",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Se parece mucho a código de máquina"
-    },
-    "Linux": {
-        "nivel": "Bajo/Medio",
-        "tipo": "Compilado",
-        "categoria": "Sistema Operativo",
-        "descripcion": "Sistema operativo de código abierto"
-    },
-    "Photoshop": {
-        "nivel": "Alto",
-        "tipo": "Compilado",
-        "categoria": "Aplicación",
-        "descripcion": "Editor de imágenes de Adobe"
-    },
-    "Rust": {
-        "nivel": "Medio",
-        "tipo": "Compilado",
-        "categoria": "Lenguaje de Programación",
-        "descripcion": "Lenguaje moderno, seguro y rápido"
-    },
-}
-
-# === PASO 4 ===
-# Imprimimos la información de cada programa
-
-for nombre, info in categorias.items():
-    print(f"\n{nombre}:")
-    print(f"  - Nivel: {info['nivel']}")
-    print(f"  - Tipo: {info['tipo']}")
-    print(f"  - Categoría: {info['categoria']}")
-    print(f"  - Descripción: {info['descripcion']}")
-
-# === PASO 5 ===
-# Contamos cuántos hay de cada tipo
-
-print("\n\n" + "=" * 60)
-print("ESTADÍSTICAS")
-print("=" * 60 + "\n")
-
-lenguajes = 0
-sistemas = 0
-aplicaciones = 0
-
-for nombre, info in categorias.items():
-    if info['categoria'] == "Lenguaje de Programación":
-        lenguajes += 1
-    elif info['categoria'] == "Sistema Operativo":
-        sistemas += 1
-    elif info['categoria'] == "Aplicación":
-        aplicaciones += 1
-
-print(f"Lenguajes de Programación: {lenguajes}")
-print(f"Sistemas Operativos: {sistemas}")
-print(f"Aplicaciones: {aplicaciones}")
-print(f"Total: {lenguajes + sistemas + aplicaciones}")
-
-# === PASO 6 (INTERACTIVO) ===
-# El estudiante agrega su propio programa
-
-print("\n\n" + "=" * 60)
-print("AÑADE TU PROPIO PROGRAMA")
-print("=" * 60 + "\n")
-
-nuevo_nombre = input("¿Nombre del programa? ")
-nuevo_nivel = input("¿Nivel (Alto/Bajo/Medio)? ")
-nuevo_tipo = input("¿Tipo (Compilado/Interpretado/Mix)? ")
-nueva_categoria = input("¿Categoría (Lenguaje/Sistema/Aplicación)? ")
-nueva_descripcion = input("¿Descripción breve? ")
-
-# Añadir al diccionario
-categorias[nuevo_nombre] = {
-    "nivel": nuevo_nivel,
-    "tipo": nuevo_tipo,
-    "categoria": nueva_categoria,
-    "descripcion": nueva_descripcion
-}
-
-print(f"\n'{nuevo_nombre}' ha sido agregado al registro.")
-print(f"Total de programas ahora: {len(categorias)}")
+# Usuario ingresa el valor a convertir
+valor_pies = float(input("¿Cuántos pies? "))
+valor_metros = valor_pies * 0.3048
+print(f"{valor_pies} pies = {valor_metros:.4f} metros")
 ```
 
-## Preguntas para la Clase
-
-1. **¿Por qué Python es más fácil de aprender que C, si ambos son lenguajes de programación?**
-   - Respuesta esperada: Python está más cerca del lenguaje humano (alto nivel), C está más cerca del lenguaje de máquina (bajo nivel).
-
-2. **Si JavaScript es interpretado, ¿por qué los navegadores web son rápidos?**
-   - Respuesta esperada: Los navegadores modernos tienen compiladores "just-in-time" (JIT) que hacen que JavaScript sea más rápido. También Chrome está escrito en C++, que es compilado.
-
-3. **¿Cuál es la diferencia entre un "Sistema Operativo" y una "Aplicación"?**
-   - Respuesta esperada: El SO controla la máquina física. Las aplicaciones corren sobre el SO y NO pueden acceder directamente al hardware.
-
-4. **¿Qué lenguajes de programación usados en clase son compilados vs interpretados?**
-   - En nuestra clase: Python es interpretado. C es compilado.
-
-5. **Si tuvieras que elegir entre aprender un lenguaje compilado o interpretado primero, ¿cuál elegirías y por qué?**
-   - Respuesta esperada: Interpretado (como Python) porque es más fácil y rápido ver resultados. Luego aprendes compilados para velocidad.
-
-## Variación Avanzada (si hay tiempo)
-
-Si terminan rápido, pueden hacer esto:
-
-### Reto Avanzado: Crear un "Clasificador Inteligente"
+### Variante 2: Tabla de Conversión
 
 ```python
-# Función que clasifica automáticamente
-def clasificar_programa(nombre, caracteristicas):
-    """
-    Clasifica un programa basado en sus características.
-    
-    Parámetros:
-    - nombre: string con el nombre
-    - caracteristicas: diccionario con propiedades
-    
-    Retorna: un resumen de clasificación
-    """
-    resumen = f"\n{nombre}:\n"
-    
-    for clave, valor in caracteristicas.items():
-        resumen += f"  {clave.upper()}: {valor}\n"
-    
-    return resumen
+# Convertir múltiples valores de pies a metros
+print("TABLA DE CONVERSIÓN: Pies a Metros")
+print("-" * 30)
+print(f"{'Pies':<10} | {'Metros':<10}")
+print("-" * 30)
 
-# Usar la función
-resultado = clasificar_programa("Python", {
-    "nivel": "Alto",
-    "tipo": "Interpretado",
-    "categoria": "Lenguaje",
-})
-
-print(resultado)
-
-# Hacer lo mismo para varios programas
-lista_programas = [
-    ("Python", {"nivel": "Alto", "tipo": "Interpretado"}),
-    ("C", {"nivel": "Bajo", "tipo": "Compilado"}),
-    ("Java", {"nivel": "Alto", "tipo": "Compilado a Bytecode"}),
-]
-
-print("\n\nCLASIFICACIÓN AUTOMÁTICA DE TODOS:")
-print("=" * 60)
-
-for nombre, caracteres in lista_programas:
-    print(clasificar_programa(nombre, caracteres))
+for pies in [10, 20, 30, 50, 100]:
+    metros = pies * 0.3048
+    print(f"{pies:<10} | {metros:<10.4f}")
 ```
+
+**Output:**
+```
+TABLA DE CONVERSIÓN: Pies a Metros
+------------------------------
+Pies       | Metros
+------------------------------
+10         | 3.0480
+20         | 6.0960
+30         | 9.1440
+50         | 15.2400
+100        | 30.4800
+```
+
+---
+
+## Pasos para Completar el Reto
+
+1. **Abre un editor** (VS Code, Thonny, o bloc de notas)
+2. **Copia el código** de arriba
+3. **Cambia los valores** (experimenta con diferentes números)
+4. **Agrega dos conversiones más** (elige de la tabla de factores)
+5. **Guarda como:** `mi_calculadora_ingenieria.py`
+6. **Corre el programa:** `python mi_calculadora_ingenieria.py`
+
+---
+
+## Preguntas de Reflexión
+
+1. ¿Cuántos segundos tardó en correr tu programa?
+2. ¿Cuántos minutos habría tardado con calculadora?
+3. ¿Qué pasaría si necesitaras convertir 100 valores diferentes?
+4. ¿Cómo harías para que el programa pida el valor al usuario (usando `input()`)?
+
+---
+
+## Criterios de Éxito
+
+✓ El programa corre sin errores  
+✓ Muestra al menos 5 conversiones  
+✓ Usa `print()` con formato bonito (f-strings)  
+✓ Usa líneas separadoras (`---`, `===`) para hacerlo profesional  
+✓ Los valores convertidos son correctos matemáticamente  
 

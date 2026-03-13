@@ -1,31 +1,21 @@
-# Reto Clase A - Semana 6 - Clasificador de Edades
+# Reto: Clasificador de Suelos
 
-## Tiempo estimado: 25 minutos
-## Herramienta recomendada: Thonny, Python Tutor
-
-## Descripción
-
-Dada una edad, clasificar en: bebé (0-2), niño (3-12), adolescente (13-17), 
-adulto (18-64), senior (65+).
-
-Aprenderemos if/elif/else anidado.
-
-## Solución Esperada
+Clasificar suelo por índice de plasticidad
 
 ```python
-edad = int(input("¿Cuántos años tienes? "))
+ip = float(input("Índice de plasticidad: "))
 
-if edad <= 2:
-    categoria = "Bebé"
-elif edad <= 12:
-    categoria = "Niño"
-elif edad <= 17:
-    categoria = "Adolescente"
-elif edad <= 64:
-    categoria = "Adulto"
+if ip < 15:
+    tipo = "Arena"
+    fundación = "Zapatas"
+elif ip < 30:
+    tipo = "Limo"
+    fundación = "Zapatas reforzadas"
 else:
-    categoria = "Senior"
+    tipo = "Arcilla"
+    fundación = "Pilas"
 
-print(f"Clasificación: {categoria}")
+print(f"Tipo: {tipo}")
+print(f"Fundación recomendada: {fundación}")
 ```
 

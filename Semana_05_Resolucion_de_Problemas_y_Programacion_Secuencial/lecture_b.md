@@ -1,126 +1,126 @@
-# Clase B: Soluciones Secuenciales - Casos Prácticos
+# Programación Secuencial: INPUT → PROCESO → OUTPUT
 
-## Caso 1: Calculadora de Área de Rectángulo
+## Objetivo
 
-### Metodología
+Dominar el flujo: **obtener datos → procesarlos → mostrar resultados**.
 
-**Paso 1: Entender**
-- Entrada: base y altura
-- Proceso: área = base × altura
-- Salida: área
+---
 
-**Paso 2: Diseño**
-```
-LEER base, altura
-area = base * altura
-ESCRIBIR area
-```
+## Estructura Básica
 
-**Paso 3: Código**
 ```python
-base = float(input("Base (m): "))
-altura = float(input("Altura (m): "))
-area = base * altura
-print(f"Área: {area:.2f} m²")
+# 1. INPUT (Entrada)
+dato1 = input("Pregunta: ")
+dato2 = float(input("Número: "))
+
+# 2. PROCESS (Procesamiento)
+resultado = dato1 * dato2
+
+# 3. OUTPUT (Salida)
+print(f"Resultado: {resultado}")
 ```
 
 ---
 
-## Caso 2: Conversor de Moneda
-
-### Problema
-
-Convierte dólares a quetzales (Q 7.50 por dólar).
-
-### Solución
+## Ejemplo: Calculador de Costo de Material
 
 ```python
-cantidad_dolares = float(input("Dólares: $"))
-tasa = 7.50
-cantidad_quetzales = cantidad_dolares * tasa
+# INPUT
+cantidad = float(input("Cantidad (unidades): "))
+precio_unitario = float(input("Precio unitario (Q): "))
 
-print(f"${cantidad_dolares} = Q{cantidad_quetzales:.2f}")
+# PROCESS
+subtotal = cantidad * precio_unitario
+iva = subtotal * 0.12
+total = subtotal + iva
+
+# OUTPUT
+print(f"\nSubtotal: Q {subtotal:,.2f}")
+print(f"IVA (12%): Q {iva:,.2f}")
+print(f"TOTAL: Q {total:,.2f}")
 ```
 
 ---
 
-## Caso 3: Calculadora de Salario
-
-### Problema
-
-Calcula salario bruto, deducciones e impuestos.
-
-### Solución
+## Programa Más Complejo: Presupuesto de Construcción
 
 ```python
-# Entrada
-horas_trabajadas = float(input("Horas trabajadas: "))
-tarifa_horaria = float(input("Tarifa por hora: Q"))
+print("=== PRESUPUESTO DE CONSTRUCCIÓN ===\n")
 
-# Proceso
-salario_bruto = horas_trabajadas * tarifa_horaria
-impuesto = salario_bruto * 0.15  # 15%
-seguro = salario_bruto * 0.10    # 10%
-deducciones = impuesto + seguro
+# INPUT
+proyecto = input("Nombre del proyecto: ")
+area = float(input("Área (m²): "))
+costo_base_m2 = float(input("Costo base (Q/m²): "))
 
-salario_neto = salario_bruto - deducciones
+# PROCESS
+costo_materiales = area * costo_base_m2
+costo_mano_obra = costo_materiales * 0.30  # 30%
+costo_admin = costo_materiales * 0.10  # 10%
+ganancia = costo_materiales * 0.15  # 15%
 
-# Salida
-print(f"Salario bruto: Q{salario_bruto:.2f}")
-print(f"Impuesto: Q{impuesto:.2f}")
-print(f"Seguro: Q{seguro:.2f}")
-print(f"Deducciones: Q{deducciones:.2f}")
-print(f"Salario neto: Q{salario_neto:.2f}")
+costo_total = costo_materiales + costo_mano_obra + costo_admin + ganancia
+
+# OUTPUT
+print(f"\n--- DESGLOSE ---")
+print(f"Materiales: Q {costo_materiales:,.2f}")
+print(f"Mano de obra: Q {costo_mano_obra:,.2f}")
+print(f"Administración: Q {costo_admin:,.2f}")
+print(f"Ganancia: Q {ganancia:,.2f}")
+print(f"\nTOTAL: Q {costo_total:,.2f}")
+print(f"Por m²: Q {costo_total/area:,.2f}/m²")
 ```
 
 ---
 
-## Caso 4: Cálculo de Distancia
-
-### Problema
-
-Calcula distancia recorrida: distancia = velocidad × tiempo
-
-### Solución
+## Múltiples Cálculos Secuenciales
 
 ```python
-velocidad = float(input("Velocidad (km/h): "))
-tiempo = float(input("Tiempo (horas): "))
+# Ejemplo: Diseño de mezcla
 
-distancia = velocidad * tiempo
+# INPUT
+volumen = float(input("Volumen de concreto (m³): "))
+f_c = float(input("f'c deseado (kg/cm²): "))
 
-print(f"Distancia recorrida: {distancia:.2f} km")
+# PROCESS 1: Determinar materiales por m³
+if f_c <= 210:
+    agua = 180
+    cemento = 315
+    w_c = 0.57
+else:
+    agua = 190
+    cemento = 380
+    w_c = 0.50
+
+# PROCESS 2: Calcular totales
+agua_total = agua * volumen
+cemento_total = cemento * volumen
+sacos = cemento_total / 42.5
+
+# PROCESS 3: Calcular costo
+costo = (agua_total * 2) + (cemento_total * 5)
+
+# OUTPUT
+print(f"\nPara {volumen} m³:")
+print(f"Agua: {agua_total:.0f} L")
+print(f"Cemento: {cemento_total:.0f} kg ({sacos:.0f} sacos)")
+print(f"Costo: Q {costo:,.2f}")
 ```
 
 ---
 
-## Caso 5: Volumen de una Esfera
+## Buenas Prácticas
 
-### Problema
-
-Calcula volumen de una esfera: V = (4/3) × π × r³
-
-### Solución
-
-```python
-import math
-
-radio = float(input("Radio (m): "))
-
-volumen = (4/3) * math.pi * (radio ** 3)
-
-print(f"Volumen: {volumen:.2f} m³")
-```
+1. **Comentarios:** Explica cada sección
+2. **Variables descriptivas:** `area_total` no `a`
+3. **Formato:** Deja espacios claros entre INPUT, PROCESS, OUTPUT
+4. **Validación:** (próximas clases)
 
 ---
 
-## Resumen: Patrón Secuencial
+## Resumen
 
-**Siempre sigue este patrón:**
-
-1. **Obtener entrada** (input)
-2. **Realizar cálculos** (proceso)
-3. **Mostrar resultado** (output)
-
-**Eso es todo para programas secuenciales.**
+- ✓ **Secuencial:** línea por línea, en orden
+- ✓ **Estructura:** INPUT → PROCESS → OUTPUT
+- ✓ **Múltiples pasos:** Cada cálculo es un paso
+- ✓ **Próxima semana:** Repetir pasos con ciclos (while/for)
 

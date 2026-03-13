@@ -1,107 +1,141 @@
-# Diapositivas: Estructura de la Computadora
-
-## Diapositiva 1: Título
-**Estructura de la Computadora: Hardware, Software y Sistema Operativo**
-- Universidad Da Vinci de Guatemala
-- Fundamentos de Programación 1
-- Semana 1, Clase A
+# Diapositivas: ¿Por Qué un Ingeniero Civil Necesita Programar?
 
 ---
 
-## Diapositiva 2: Los Tres Pilares
+## Diapositiva 1: La Realidad de un Ingeniero
+
+### 50 fundaciones, 2 opciones
+
 ```
-   HARDWARE          SOFTWARE         SISTEMA OPERATIVO
-  (Físico)         (Instrucciones)    (Coordinador)
-  
-  CPU              Programas           Gestor de
-  RAM              Recetas             Recursos
-  Disco            Código              Intermediario
-  Periféricos      Datos
+SIN PYTHON: 3 horas + errores + frustración
+[calculadora] [papel] [calculadora] [papel] ...
+
+CON PYTHON: 1 segundo + exactitud + rastreabilidad
+[código] [Enter] → 50 resultados
 ```
 
 ---
 
-## Diapositiva 3: Hardware - Componentes Principales
-1. **CPU (Procesador)** - El cerebro
-2. **RAM** - Memoria de trabajo (rápida, temporal)
-3. **Almacenamiento** - Disco duro / SSD (lento, permanente)
-4. **Placa Madre** - Conecta todo
-5. **Dispositivos I/O** - Entrada y salida de datos
+## Diapositiva 2: El Triángulo del Ingeniero Moderno
+
+```
+     DISEÑO
+      / \
+     /   \
+    / CAD \
+   /_______\
+      |
+   CÁLCULO (Python)
+      |
+   ANÁLISIS
+```
+
+- **CAD:** dibujar (AutoCAD, SketchUp)
+- **Cálculo:** verificar (Python, Excel)
+- **Análisis:** optimizar (Python, ANSYS)
 
 ---
 
-## Diapositiva 4: Analogía: El Restaurante
+## Diapositiva 3: Comparación de Herramientas
+
+| Herramienta | Cálculos | Automatización | Costo |
+|---|---|---|---|
+| Calculadora | ✓ | ✗ | $ |
+| Excel | ✓ | ✓✓ | $$ |
+| **Python** | ✓✓✓ | ✓✓✓ | **GRATIS** |
+| MATLAB | ✓✓✓ | ✓✓✓ | $$$ |
+
+---
+
+## Diapositiva 4: La Máquina (Computadora)
+
+### Tres componentes clave
+
 ```
-HARDWARE = Ingredientes, Ollas, Hornos
-SOFTWARE = Recetas
-SO = Chef Coordinador
-CPU = Persona que cocina
-RAM = Mostrador de trabajo
+         CPU
+       (Cerebro)
+         ↓↑
+        RAM
+    (Escritorio)
+         ↓↑
+    Almacenamiento
+      (Archivos)
+```
+
+- **CPU:** piensa y ejecuta (billones ops/seg)
+- **RAM:** memoria temporal (se borra al apagar)
+- **Almacenamiento:** guardado permanente
+
+---
+
+## Diapositiva 5: Python ¿Qué es?
+
+### Un lenguaje que la CPU entiende
+
+```
+Tú escribes:        CPU recibe:
+a = 10 + 5   →   [suma] [guarda] [dirección 0xA4F2]
+print(a)     →   [obtén] [muestra]
+```
+
+- **Sintaxis simple:** parece casi inglés
+- **Poderoso:** puede hacer lo que necesites
+- **Gratuito:** código abierto, cualquiera puede mejorarlo
+
+---
+
+## Diapositiva 6: Ejemplo: Área de un Lote
+
+### Antes (1 lote):
+```
+Ancho: 10 m
+Largo: 15 m
+Saca calculadora
+10 × 15 = 150 m²
+Escribe en papel
+```
+
+### Ahora (1 lote):
+```python
+area = 10 * 15
+print(area)
+```
+
+### Ahora (50 lotes):
+```python
+for lote in lotes:
+    area = lote["ancho"] * lote["largo"]
+    print(area)
 ```
 
 ---
 
-## Diapositiva 5: Ciclo de Ejecución del CPU
-```
-1. FETCH      → Obtener instrucción
-2. DECODE     → Entender instrucción
-3. EXECUTE    → Hacer lo indicado
-4. STORE      → Guardar resultado
+## Diapositiva 7: Lo Que Aprenderás Este Semestre
 
-(Se repite miles de millones de veces)
-```
+### 8 semanas, escalera de complejidad:
 
----
+1. **Sem 1-2:** Conceptos (qué es Python, cómo funciona)
+2. **Sem 3-4:** Variables y decisiones (if/else)
+3. **Sem 5-6:** Ciclos (while/for) ← AUTOMATIZACIÓN
+4. **Sem 7-8:** Proyectos prácticos
 
-## Diapositiva 6: Software vs Hardware
-| Aspecto | Hardware | Software |
-|---------|----------|----------|
-| Tangible | Sí | No |
-| Almacenamiento | Permanente | Temporal |
-| Función | Ejecuta | Instruye |
-| Ejemplo | CPU, RAM | Python, Word |
+**Objetivo:** Escribir programas que resuelvan **problemas reales de ingeniería civil**
 
 ---
 
-## Diapositiva 7: Función del Sistema Operativo
-```
-   APLICACIONES
-        ↓
-  SISTEMA OPERATIVO (intermediario)
-   ├─ Gestión de recursos
-   ├─ Gestión de archivos
-   ├─ Gestión de programas
-   └─ Interfaz de usuario
-        ↓
-    HARDWARE
-```
+## Diapositiva 8: Tu "Aha Moment" Hoy
 
----
+### En 10 minutos escribirás esto:
 
-## Diapositiva 8: Sistemas Operativos Comunes
-- **Windows** (Microsoft)
-- **macOS** (Apple)
-- **Linux** (Código abierto)
-- **Android** (Móvil)
-- **iOS** (Móvil)
-
----
-
-## Diapositiva 9: Resumen - 3 Capas Fundamentales
-```
-┌─────────────────────────────────────┐
-│  APLICACIONES (Lo que escribimos)   │
-├─────────────────────────────────────┤
-│  SO (Coordinador, gestor)           │
-├─────────────────────────────────────┤
-│  HARDWARE (CPU, RAM, Disco, etc)    │
-└─────────────────────────────────────┘
+```python
+print("Hola, Ingeniero Civil")
+ancho = 10
+largo = 15
+area = ancho * largo
+print(f"Área: {area} m²")
 ```
 
----
+### Y harás que la computadora lo ejecute.
 
-## Diapositiva 10: Próxima Clase
-**Lenguajes de Programación, Traductores e Introducción a Python**
-- ¿Cómo el CPU entiende tus instrucciones?
-- Compiladores vs Intérpretes
-- Tu primer programa en Python
+**Eso es magia. Bienvenido al siglo 21.**
+

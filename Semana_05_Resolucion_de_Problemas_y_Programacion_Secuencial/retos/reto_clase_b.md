@@ -1,49 +1,31 @@
-# Reto Clase B - Semana 5 - Calculadora IMC en Vivo
+# Reto de Clase B: Presupuesto de Losa
 
-## Tiempo estimado: 30 minutos
-## Herramienta recomendada: Thonny, Python Tutor
+## Problema
 
-## Descripción
+Calcular presupuesto COMPLETO de una losa: concreto, acero, mano de obra.
 
-Construiremos un programa COMPLETO desde cero:
-1. Pedir peso y altura
-2. Calcular IMC = peso / (altura ^ 2)
-3. Clasificar resultado
-4. Dar recomendación
-
-Este reto combina todo lo aprendido: variables, matemáticas, condicionales.
-
-## Solución Esperada
+## Código
 
 ```python
-print("=" * 50)
-print("CALCULADORA DE IMC")
-print("=" * 50)
+print("=== PRESUPUESTO DE LOSA ===\n")
 
-nombre = input("\n¿Tu nombre? ")
-peso = float(input("¿Tu peso en kg? "))
-altura = float(input("¿Tu altura en metros? "))
+# INPUT
+area = float(input("Área (m²): "))
+espesor = float(input("Espesor (m): "))
 
-imc = peso / (altura ** 2)
+# PROCESS
+volumen = area * espesor
+concreto_kg = volumen * 2400
+acero_kg = area * 15
+costo_concreto = concreto_kg * 5
+costo_acero = acero_kg * 20
+costo_labor = area * 200
+total = costo_concreto + costo_acero + costo_labor
 
-print(f"\nIMC de {nombre}: {imc:.2f}")
-
-if imc < 18.5:
-    categoria = "Bajo peso"
-elif imc < 25:
-    categoria = "Peso normal"
-elif imc < 30:
-    categoria = "Sobrepeso"
-else:
-    categoria = "Obesidad"
-
-print(f"Categoría: {categoria}")
-
-if imc < 18.5:
-    print("Recomendación: Consulta a un nutricionista")
-elif imc >= 30:
-    print("Recomendación: Considera aumentar actividad física")
-else:
-    print("Recomendación: ¡Sigue así!")
+# OUTPUT
+print(f"\nConcreto: {concreto_kg:,.0f} kg = Q {costo_concreto:,.2f}")
+print(f"Acero: {acero_kg:,.0f} kg = Q {costo_acero:,.2f}")
+print(f"Mano obra: Q {costo_labor:,.2f}")
+print(f"TOTAL: Q {total:,.2f}")
 ```
 

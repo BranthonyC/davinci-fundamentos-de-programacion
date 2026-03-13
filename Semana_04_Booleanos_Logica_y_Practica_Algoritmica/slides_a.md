@@ -1,123 +1,103 @@
-# Diapositivas: Booleanos y Operadores Lógicos
-
-## Diapositiva 1: Título
-**Booleanos, Operadores de Comparación y Lógica**
-- Universidad Da Vinci de Guatemala
-- Fundamentos de Programación 1
-- Semana 4, Clase A
+# Diapositivas: Booleanos y Lógica
 
 ---
 
-## Diapositiva 2: Tipo bool
-```
-True   (verdadero)
-False  (falso)
+## Diapositiva 1: Verdadero o Falso
 
-type(True)  → <class 'bool'>
+```
+Bool = True o False
+
+En ingeniería:
+¿Cumple? SÍ/NO
+¿Seguro? SÍ/NO
+¿Aprobado? SÍ/NO
 ```
 
 ---
 
-## Diapositiva 3: Operadores de Comparación
-```
-==  Igual a
-!=  No igual
-<   Menor que
->   Mayor que
-<=  Menor o igual
->=  Mayor o igual
-```
+## Diapositiva 2: Operadores de Comparación
 
----
-
-## Diapositiva 4: Comparación - Ejemplos
 ```
-5 == 5     → True
-5 != 3     → True
-5 < 10     → True
-5 > 3      → True
-5 <= 5     → True
-5 >= 3     → True
+== igualdad:     10 == 10 → True
+!= desigualdad:  10 != 5 → True
+>  mayor:        10 > 5 → True
+<  menor:        5 < 10 → True
+>= mayor/igual:  10 >= 10 → True
+<= menor/igual:  5 <= 10 → True
 ```
 
 ---
 
-## Diapositiva 5: = vs ==
+## Diapositiva 3: Ejemplo - Verificar Concreto
+
 ```
-= (ASIGNACIÓN)
-x = 5     (guarda 5 en x)
+f'c = 215 kg/cm²
+norma = 210 kg/cm²
 
-== (COMPARACIÓN)
-x == 5    (pregunta: ¿x es igual a 5?)
-
-¡NO LOS CONFUNDAS!
+¿215 >= 210?  → True → APROBADO
 ```
 
 ---
 
-## Diapositiva 6: AND (Y)
+## Diapositiva 4: Operador AND (y)
+
 ```
-AMBAS deben ser verdaderas
+Ambas DEBEN ser verdaderas
 
-True and True   → True
-True and False  → False
-False and True  → False
-False and False → False
+carga_ok = True
+factor_ok = True
 
-Ejemplo:
-(edad >= 18) and (tiene_licencia)
-```
-
----
-
-## Diapositiva 7: OR (O)
-```
-AL MENOS una debe ser verdadera
-
-True or True    → True
-True or False   → True
-False or True   → True
-False or False  → False
-
-Ejemplo:
-(es_fin_semana) or (es_festivo)
+es_seguro = carga_ok AND factor_ok
+           = True AND True
+           = True
 ```
 
 ---
 
-## Diapositiva 8: NOT (NO)
+## Diapositiva 5: Operador OR (o)
+
 ```
-INVIERTE el valor
+AL MENOS UNA debe ser verdadera
 
-not True   → False
-not False  → True
+f'c == 210  → False
+f'c == 280  → True
 
-Ejemplo:
-not (edad < 18)  →  ¿No es menor de edad?
-```
-
----
-
-## Diapositiva 9: Precedencia (Repaso)
-```
-1. Comparación (<, >, ==, !=)
-2. not
-3. and
-4. or
-
-Usa paréntesis para claridad
+aceptable = False OR True = True
 ```
 
 ---
 
-## Diapositiva 10: Ejemplo Práctico
-```python
-edad = 25
-tiene_id = True
+## Diapositiva 6: Operador NOT (no)
 
-puede_entrar = (edad >= 18) and tiene_id
+```
+Invierte la condición
 
-if puede_entrar:
-    print("Bienvenido")
+aprobado = True
+rechazado = NOT True = False
+```
+
+---
+
+## Diapositiva 7: Tabla de Verdad
+
+```
+A | B | A AND B | A OR B | NOT A
+T | T |    T    |   T    |  F
+T | F |    F    |   T    |  F
+F | T |    F    |   T    |  T
+F | F |    F    |   F    |  T
+```
+
+---
+
+## Diapositiva 8: Aplicación en Ingeniería
+
+```
+¿Es seguro construir?
+
+seguro = cumple_norma AND no_hay_riesgo_sísmico AND presupuesto_ok
+
+Si TODAS son True → CONSTRUIR
+Si ALGUNA es False → REVISAR
 ```
 

@@ -1,182 +1,225 @@
-# 🎯 Reto Clase B - Detección de Errores
+# Retos Clase B - Semana 09: Detección de Errores en Cálculos
 
-## ⏱️ Tiempo estimado: 30 min
-## 🛠️ Herramienta recomendada: VSCode / Thonny / Python Tutor
+## Instrucciones
 
-## 📋 Descripción
-Los estudiantes reciben 5 programas Python con **errores intencionales**. Su tarea es identificar qué está mal en cada uno. El profesor ejecuta cada programa, muestra el error, y luego lo **corrige en vivo** explicando:
-1. ¿Cuál es el error?
-2. ¿Por qué Python se queja?
-3. ¿Cómo se arregla?
-4. ¿Cómo evitar este error en el futuro?
+Hay **5 programas con ERRORES**. Tu trabajo:
+1. **Identifica el error** (línea exacta)
+2. **Explica qué está mal**
+3. **Escribe la corrección**
+4. **Prueba el código corregido**
 
-Este reto es especialmente valioso antes del examen porque muchos errores comunes aparecerán en las preguntas.
+Cada error es INTENCIONAL y comete un error típico de ingeniería.
 
-## 🎬 Guión para el Profesor (Live Coding)
+---
 
-### Paso 1: Explica la dinámica
-"Voy a mostrar 5 programas que tienen problemas. Ustedes me dicen: 1) ¿Hay error? 2) ¿Cuál? 3) ¿Cómo lo arreglarías? Luego yo lo corrijo en vivo y explicamos."
-
-### Paso 2: Muestra Programa 1 y ejecuta
-```python
-# PROGRAMA 1: ERROR DE SINTAXIS
-nombre = "Juan
-print(nombre)
-```
-Espera reacción. Muestra el error: `SyntaxError: unterminated string literal`
-Explica: "Falta la comilla de cierre. Python no sabe dónde termina el string."
-Corrige:
-```python
-nombre = "Juan"
-print(nombre)
-```
-Ejecuta exitosamente.
-
-### Paso 3: Muestra Programa 2 y ejecuta
-```python
-# PROGRAMA 2: ERROR DE NOMBRE
-edad = 25
-print(edád)  # ¡Acento en la variable!
-```
-Espera reacción. Muestra el error: `NameError: name 'edád' is not defined`
-Explica: "Python ve `edád` como una variable diferente a `edad`. Las tildes cuentan. Además, eviten acentos en variables."
-Corrige:
-```python
-edad = 25
-print(edad)
-```
-Ejecuta exitosamente.
-
-### Paso 4: Muestra Programa 3 y ejecuta
-```python
-# PROGRAMA 3: ERROR DE TIPO
-numero = "10"
-resultado = numero + 5
-print(resultado)
-```
-Espera reacción. Muestra el error: `TypeError: can only concatenate str (not "int") to str`
-Explica: "Intentamos sumar string + int. Python no puede. Necesitamos convertir con int()."
-Corrige:
-```python
-numero = "10"
-resultado = int(numero) + 5
-print(resultado)
-```
-Ejecuta exitosamente. Output: `15`
-
-### Paso 5: Muestra Programa 4 y ejecuta
-```python
-# PROGRAMA 4: ERROR LÓGICO
-for i in range(5):
-print(i)
-```
-Espera reacción. Muestra el error: `IndentationError: expected an indented block`
-Explica: "El código dentro del for NO está indentado. Python exige que el bloque esté adentro con espacios."
-Corrige:
-```python
-for i in range(5):
-    print(i)
-```
-Ejecuta exitosamente. Output: números del 0 al 4.
-
-### Paso 6: Muestra Programa 5 y ejecuta
-```python
-# PROGRAMA 5: ERROR LÓGICO SUTIL
-numero = 10
-if numero = 10:
-    print("Es diez")
-```
-Espera reacción. Muestra el error: `SyntaxError: invalid syntax`
-Explica: "En condicionales usamos == (comparación), NO = (asignación). Una vez les cuesta caro."
-Corrige:
-```python
-numero = 10
-if numero == 10:
-    print("Es diez")
-```
-Ejecuta exitosamente.
-
-### Paso 7: Reflexión
-"¿Cuál error sería más fácil olvidar en el examen? Levanten la mano. Hagamos un mini-ejercicio extra de ese tema."
-
-## 💻 Código Inicio (escribir en vivo)
+## Programa 1: Área de Círculo ❌
 
 ```python
-# PROGRAMA 1: ERROR DE SINTAXIS
-nombre = "Juan
-print(nombre)
+# Calcular área de un tanque circular de 2 m de diámetro
+import math
 
-# PROGRAMA 2: ERROR DE NOMBRE
-edad = 25
-print(edád)
+radio = 1  # 2 m diámetro = 1 m radio
+area = radio * radio  # ← ERROR AQUÍ
 
-# PROGRAMA 3: ERROR DE TIPO
-numero = "10"
-resultado = numero + 5
-print(resultado)
-
-# PROGRAMA 4: ERROR DE INDENTACIÓN
-for i in range(5):
-print(i)
-
-# PROGRAMA 5: ERROR LÓGICO (ASIGNACIÓN vs COMPARACIÓN)
-numero = 10
-if numero = 10:
-    print("Es diez")
+print(f"Área del tanque: {area} m²")
 ```
 
-## ✅ Solución Esperada
+**Lo que imprime (incorrecto):**
+```
+Área del tanque: 1 m²
+```
+
+**Lo que DEBE imprimir:**
+```
+Área del tanque: 3.14 m²
+```
+
+**Pregunta:** ¿Dónde está el error? ¿Cuál es la fórmula correcta?
+
+---
+
+## Programa 2: Conversión de Unidades ❌
 
 ```python
-# PROGRAMA 1 - CORREGIDO
-nombre = "Juan"
-print(nombre)
-# OUTPUT: Juan
+# Convertir 5.5 metros a centímetros
+metros = 5.5
+centimetros = metros * 10  # ← ERROR AQUÍ
 
-# PROGRAMA 2 - CORREGIDO
-edad = 25
-print(edad)
-# OUTPUT: 25
-
-# PROGRAMA 3 - CORREGIDO
-numero = "10"
-resultado = int(numero) + 5
-print(resultado)
-# OUTPUT: 15
-
-# PROGRAMA 4 - CORREGIDO
-for i in range(5):
-    print(i)
-# OUTPUT:
-# 0
-# 1
-# 2
-# 3
-# 4
-
-# PROGRAMA 5 - CORREGIDO
-numero = 10
-if numero == 10:
-    print("Es diez")
-# OUTPUT: Es diez
+print(f"{metros} m = {centimetros} cm")
 ```
 
-## 🤔 Preguntas para la Clase
-- En Programa 1: ¿Por qué Python se queja si falta una comilla?
-- En Programa 2: ¿Pueden usarse acentos en nombres de variables? (Técnicamente sí, pero ¿por qué evitarlos?)
-- En Programa 3: ¿Cuándo necesitamos int() y cuándo necesitamos str()?
-- En Programa 4: ¿Por qué importa la indentación?
-- En Programa 5: ¿Cuál es la diferencia entre = y == en Python?
+**Lo que imprime (incorrecto):**
+```
+5.5 m = 55 cm
+```
 
-## 🔥 Variación Avanzada (si hay tiempo)
-"Ahora ustedes crean su propio Programa 6 con un error. Intercambien con un compañero. El compañero lo ejecuta, ve el error, y lo corrige. Luego discuten si fue fácil o difícil encontrarlo."
+**Lo que DEBE imprimir:**
+```
+5.5 m = 550 cm
+```
 
-Ejemplo:
+**Pregunta:** ¿Cuál es el factor correcto de conversión?
+
+---
+
+## Programa 3: Verificación de Especificación ❌
+
 ```python
-# Programa 6 (creado por estudiantes)
-suma = 0
-for x in range(1 10):  # Falta coma entre 1 y 10
-    suma += x
-print(suma)
+# Verificar si resistencia cumple especificación
+especificacion = 210  # kg/cm²
+resistencia_prueba = 245  # kg/cm²
+
+if resistencia_prueba < especificacion:  # ← ERROR AQUÍ
+    print("✓ CUMPLE especificación")
+else:
+    print("✗ NO CUMPLE")
 ```
 
+**Lo que imprime (incorrecto):**
+```
+✗ NO CUMPLE
+```
+
+**Lo que DEBE imprimir:**
+```
+✓ CUMPLE especificación
+```
+
+**Pregunta:** ¿Cuál es el operador correcto?
+
+---
+
+## Programa 4: Variable Faltante ❌
+
+```python
+# Calcular peso total de vigas
+numero_vigas = 5
+# peso_viga = 120  ← ESTA LÍNEA ESTÁ COMENTADA (ERROR)
+
+peso_total = numero_vigas * peso_viga  # ← ERROR: peso_viga no existe
+
+print(f"Peso total: {peso_total} kg")
+```
+
+**Error al ejecutar:**
+```
+NameError: name 'peso_viga' is not defined
+```
+
+**Pregunta:** ¿Cuál es la corrección necesaria?
+
+---
+
+## Programa 5: Condición de Ciclo Incorrecta ❌
+
+```python
+# Imprimir tabla de precios de materiales (de Q1 a Q5)
+precio = 1
+
+while precio >= 5:  # ← ERROR AQUÍ
+    print(f"Material: Q {precio}")
+    precio += 1
+
+print("--- Fin ---")
+```
+
+**Lo que imprime (incorrecto):**
+```
+Material: Q 5
+Material: Q 6
+Material: Q 7
+... (infinito)
+--- Fin ---
+```
+
+**Lo que DEBE imprimir:**
+```
+Material: Q 1
+Material: Q 2
+Material: Q 3
+Material: Q 4
+Material: Q 5
+--- Fin ---
+```
+
+**Pregunta:** ¿Cuál es la condición correcta?
+
+---
+
+## Soluciones (Para Verificar)
+
+### Solución 1: Área Círculo
+**Error:** `radio * radio` es incorrecto. La fórmula de área de círculo es **A = π × r²**
+
+**Código correcto:**
+```python
+import math
+radio = 1
+area = math.pi * (radio ** 2)  # o: math.pi * radio**2
+print(f"Área del tanque: {area:.2f} m²")
+```
+
+### Solución 2: Conversión
+**Error:** El factor es 10, pero debe ser **100** (1 metro = 100 centímetros)
+
+**Código correcto:**
+```python
+metros = 5.5
+centimetros = metros * 100
+print(f"{metros} m = {centimetros} cm")
+```
+
+### Solución 3: Comparación
+**Error:** Se usa `<` (menor que), pero debe ser `>=` (mayor o igual que)
+
+**Código correcto:**
+```python
+if resistencia_prueba >= especificacion:
+    print("✓ CUMPLE especificación")
+else:
+    print("✗ NO CUMPLE")
+```
+
+### Solución 4: Variable Faltante
+**Error:** La variable está comentada. Se debe descomentar.
+
+**Código correcto:**
+```python
+numero_vigas = 5
+peso_viga = 120  # ← Se descomenta esta línea
+
+peso_total = numero_vigas * peso_viga
+print(f"Peso total: {peso_total} kg")
+```
+
+### Solución 5: Ciclo While
+**Error:** Condición `precio >= 5` hace que comience EN 5 en lugar de 1. Debe ser `precio <= 5`
+
+**Código correcto:**
+```python
+precio = 1
+
+while precio <= 5:
+    print(f"Material: Q {precio}")
+    precio += 1
+
+print("--- Fin ---")
+```
+
+---
+
+## Resumen de Errores Típicos
+
+| Error Tipo | Ejemplo | Solución |
+|---|---|---|
+| **Fórmula incorrecta** | `A = r*r` en lugar de `A = π*r²` | Verificar la fórmula matemática |
+| **Unidad incorrecta** | Multiplicar por 10 en lugar de 100 | Convertir correctamente |
+| **Operador incorrecto** | `<` en lugar de `>=` | Pensar en la lógica |
+| **Variable no definida** | Línea comentada | Descomentar o definir |
+| **Condición al revés** | `>=` en lugar de `<=` | Leer la condición cuidadosamente |
+
+---
+
+## Próxima Semana
+
+Semana 10: **Funciones** - Cómo convertir estos cálculos en "fórmulas reutilizables"
