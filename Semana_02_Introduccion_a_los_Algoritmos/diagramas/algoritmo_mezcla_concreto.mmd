@@ -1,0 +1,28 @@
+flowchart TD
+    A[INICIO] --> B["Leer f'c deseado<br/>(kg/cm²)"]
+    B --> C["Leer volumen<br/>(m³)"]
+    C --> D{"¿Cuál es<br/>el f'c?"}
+    
+    D -->|≤175| E["w/c = 0.60<br/>agua = 180<br/>cemento = 300"]
+    D -->|≤210| F["w/c = 0.57<br/>agua = 180<br/>cemento = 315"]
+    D -->|≤280| G["w/c = 0.50<br/>agua = 190<br/>cemento = 380"]
+    D -->|>280| H["w/c = 0.45<br/>agua = 200<br/>cemento = 444"]
+    
+    E --> I["Calcular cantidades<br/>totales"]
+    F --> I
+    G --> I
+    H --> I
+    
+    I --> J["agua_total = agua × vol<br/>cemento_total = cemento × vol<br/>arena = cemento × 2.5<br/>grava = cemento × 4.0"]
+    
+    J --> K["Mostrar reporte<br/>de materiales"]
+    K --> L[FIN]
+    
+    style A fill:#90EE90
+    style L fill:#FFB6C6
+    style D fill:#FFE4B5
+    style E fill:#87CEEB
+    style F fill:#87CEEB
+    style G fill:#87CEEB
+    style H fill:#87CEEB
+

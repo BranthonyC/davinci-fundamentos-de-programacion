@@ -1,0 +1,28 @@
+flowchart TD
+    A[INICIO] --> B["Leer f'c<br/>medido"]
+    B --> C{"¿f'c >= 210?"}
+    
+    C -->|NO| D["Leer slump"]
+    C -->|SÍ| D
+    
+    D --> E{"¿Slump<br/>7-10?"}
+    
+    E -->|NO| F["RECHAZADO<br/>Falla slump"]
+    E -->|SÍ| G{"¿Temp<br/>20-30°C?"}
+    
+    G -->|NO| H["RECHAZADO<br/>Temp anómala"]
+    G -->|SÍ| I["APROBADO<br/>Muestra válida"]
+    
+    F --> J[FIN]
+    H --> J
+    I --> J
+    
+    style A fill:#90EE90
+    style C fill:#FFE4B5
+    style E fill:#FFE4B5
+    style G fill:#FFE4B5
+    style F fill:#FFB6C6
+    style H fill:#FFB6C6
+    style I fill:#90EE90
+    style J fill:#87CEEB
+

@@ -1,0 +1,21 @@
+flowchart TD
+    A[INICIO] --> B["Leer<br/>tipo estructura"]
+    B --> C{"¿Cuál es<br/>tipo?"}
+    
+    C -->|Columna| D["f'c = 280<br/>Razón: Carga vertical"]
+    C -->|Viga| E["f'c = 280<br/>Razón: Flexión"]
+    C -->|Losa| F["f'c = 210<br/>Razón: Carga distribuida"]
+    C -->|Otro| G["f'c = 210<br/>Default"]
+    
+    D --> H["Mostrar especificación"]
+    E --> H
+    F --> H
+    G --> H
+    H --> I[FIN]
+    
+    style C fill:#FFE4B5
+    style D fill:#87CEEB
+    style E fill:#87CEEB
+    style F fill:#87CEEB
+    style G fill:#87CEEB
+

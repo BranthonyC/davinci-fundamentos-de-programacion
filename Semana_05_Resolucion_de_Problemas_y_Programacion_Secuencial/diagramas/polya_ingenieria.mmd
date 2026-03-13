@@ -1,0 +1,17 @@
+flowchart TD
+    A["1. ENTENDER<br/>¿Qué necesito calcular?"] --> B["2. DATOS<br/>¿Qué información tengo?"]
+    B --> C["3. ESTRATEGIA<br/>¿Cuál es la fórmula/algoritmo?"]
+    C --> D["4. CÓDIGO<br/>Escribir en Python"]
+    D --> E["5. VERIFICAR<br/>¿Tiene sentido el resultado?"]
+    E --> F{¿Correcto?}
+    F -->|NO| G["Revisar paso 3 ó 4"]
+    G --> D
+    F -->|SÍ| H["SOLUCIÓN ✓"]
+    
+    style A fill:#FFE4B5
+    style B fill:#87CEEB
+    style C fill:#90EE90
+    style D fill:#FFB6C6
+    style E fill:#DDA0DD
+    style H fill:#90EE90
+
