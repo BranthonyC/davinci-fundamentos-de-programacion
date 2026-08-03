@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tarea — Diseño Top-Down</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11pt;
+      color: #1a1a1a;
+      background: #fff;
+      padding: 28px 36px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2.5px solid #1a1a1a;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+    .header-left h1 {
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .header-left p {
+      font-size: 9.5pt;
+      color: #555;
+      margin-top: 2px;
+    }
+    .header-right {
+      text-align: right;
+      font-size: 9.5pt;
+      color: #555;
+    }
+
+    /* ── STUDENT INFO ── */
+    .student-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+      background: #f8f8f8;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .field label {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #777;
+    }
+    .field .line {
+      border-bottom: 1.5px solid #aaa;
+      min-height: 20px;
+      width: 100%;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-title {
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fff;
+      background: #1a1a1a;
+      padding: 5px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      margin-top: 22px;
+    }
+
+    /* ── PROBLEM BOX ── */
+    .problem-box {
+      border-left: 4px solid #1a1a1a;
+      padding: 10px 14px;
+      background: #fafafa;
+      margin-bottom: 6px;
+      border-radius: 0 6px 6px 0;
+    }
+    .problem-box p {
+      font-size: 10pt;
+      line-height: 1.6;
+    }
+
+    .io-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .io-box {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .io-box h4 {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #555;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #eee;
+    }
+    .io-box ul {
+      padding-left: 14px;
+      font-size: 9.5pt;
+      line-height: 2;
+      color: #333;
+    }
+
+    /* ── TOP-DOWN TREE ── */
+    .tree-container {
+      margin-top: 4px;
+    }
+
+    .tree-root {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .node-main {
+      background: #1a1a1a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 11pt;
+      padding: 9px 28px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .trunk-line {
+      width: 2px;
+      height: 20px;
+      background: #999;
+    }
+
+    .branches {
+      display: flex;
+      gap: 0;
+      position: relative;
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* horizontal connector bar */
+    .h-bar {
+      position: absolute;
+      top: 0;
+      height: 2px;
+      background: #999;
+    }
+
+    .branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .branch-line {
+      width: 2px;
+      height: 18px;
+      background: #999;
+    }
+
+    .fn-card {
+      border: 1.5px solid #bbb;
+      border-radius: 6px;
+      padding: 8px 6px;
+      width: 100%;
+      max-width: 130px;
+      background: #fff;
+    }
+
+    .fn-card .fn-name-label {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #888;
+      margin-bottom: 3px;
+    }
+    .fn-card .fn-name-line {
+      border-bottom: 1.5px solid #555;
+      height: 18px;
+      margin-bottom: 8px;
+    }
+
+    .fn-card .fn-detail-label {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #aaa;
+      margin-bottom: 2px;
+    }
+    .fn-card .fn-detail-line {
+      border-bottom: 1px solid #ccc;
+      height: 14px;
+      margin-bottom: 6px;
+    }
+    .fn-card .fn-detail-line:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ── MAIN DESCRIPTION SECTION ── */
+    .desc-box {
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-top: 4px;
+    }
+
+    .desc-row {
+      margin-bottom: 14px;
+    }
+    .desc-row:last-child { margin-bottom: 0; }
+
+    .desc-row label {
+      display: block;
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    .write-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .write-line {
+      border-bottom: 1px solid #bbb;
+      min-height: 18px;
+    }
+
+    /* ── CHECKLIST ── */
+    .checklist {
+      margin-top: 4px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 9.5pt;
+      line-height: 1.4;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .checkbox {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #888;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 28px;
+      padding-top: 10px;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #aaa;
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      body { padding: 18px 28px; }
+      .section-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .node-main { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Tarea — Diseño Top-Down</h1>
+      <p>Fundamentos de Programación 1 &nbsp;·&nbsp; Problemas de Mediana Escala — Parte 1</p>
+    </div>
+    <div class="header-right">
+      Semestre 2026-1<br>
+      Ingeniería Civil
+    </div>
+  </div>
+
+  <!-- STUDENT INFO -->
+  <div class="student-info">
+    <div class="field">
+      <label>Nombre completo</label>
+      <div class="line"></div>
+    </div>
+    <div class="field">
+      <label>Carné</label>
+      <div class="line"></div>
+    </div>
+    <div class="field">
+      <label>Fecha de entrega</label>
+      <div class="line"></div>
+    </div>
+    <div class="field">
+      <label>Grupo / Sección</label>
+      <div class="line"></div>
+    </div>
+  </div>
+
+  <!-- PROBLEMA -->
+  <div class="section-title">El Problema</div>
+  <div class="problem-box">
+    <p>
+      Una empresa constructora necesita calcular el <strong>volumen de concreto</strong>
+      y el <strong>costo estimado</strong> para una zapata rectangular. El ingeniero
+      ingresa las dimensiones de la zapata y el precio del concreto por metro cúbico,
+      y el sistema entrega un reporte completo con la clasificación de la zapata.
+    </p>
+  </div>
+
+  <div class="io-grid">
+    <div class="io-box">
+      <h4>Entradas del usuario</h4>
+      <ul>
+        <li>Largo de la zapata (metros)</li>
+        <li>Ancho de la zapata (metros)</li>
+        <li>Espesor de la zapata (metros)</li>
+        <li>Precio del concreto (Q/m³)</li>
+      </ul>
+    </div>
+    <div class="io-box">
+      <h4>Salidas esperadas</h4>
+      <ul>
+        <li>Volumen de concreto (m³)</li>
+        <li>Peso estimado (kg)</li>
+        <li>Costo total (Quetzales)</li>
+        <li>Clasificación de la zapata</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PARTE 1: ÁRBOL TOP-DOWN -->
+  <div class="section-title">Parte 1 — Árbol de Diseño Top-Down</div>
+  <p style="font-size:9.5pt; color:#555; margin-bottom:14px;">
+    Escribe el nombre de cada función y describe qué recibe y qué retorna.
+    Cada función debe hacer <strong>una sola cosa</strong>.
+    <em>No hay un número exacto de funciones — tú decides la descomposición.</em>
+  </p>
+
+  <div class="tree-container">
+    <div class="tree-root">
+
+      <!-- MAIN NODE -->
+      <div class="node-main">main()</div>
+      <div class="trunk-line"></div>
+
+      <!-- BRANCHES WRAPPER -->
+      <div style="position:relative; width:100%;">
+
+        <!-- horizontal bar -->
+        <div style="position:absolute; top:0; left:10%; right:10%; height:2px; background:#999;"></div>
+
+        <!-- 5 branch columns -->
+        <div style="display:flex; justify-content:space-between; padding:0 5%;">
+
+          <!-- branch 1 -->
+          <div class="branch">
+            <div class="branch-line"></div>
+            <div class="fn-card">
+              <div class="fn-name-label">Función 1</div>
+              <div class="fn-name-line"></div>
+              <div class="fn-detail-label">Recibe</div>
+              <div class="fn-detail-line"></div>
+              <div class="fn-detail-label">Retorna</div>
+              <div class="fn-detail-line"></div>
+            </div>
+          </div>
+
+          <!-- branch 2 -->
+          <div class="branch">
+            <div class="branch-line"></div>
+            <div class="fn-card">
+              <div class="fn-name-label">Función 2</div>
+              <div class="fn-name-line"></div>
+              <div class="fn-detail-label">Recibe</div>
+              <div class="fn-detail-line"></div>
+              <div class="fn-detail-label">Retorna</div>
+              <div class="fn-detail-line"></div>
+            </div>
+          </div>
+
+          <!-- branch 3 -->
+          <div class="branch">
+            <div class="branch-line"></div>
+            <div class="fn-card">
+              <div class="fn-name-label">Función 3</div>
+              <div class="fn-name-line"></div>
+              <div class="fn-detail-label">Recibe</div>
+              <div class="fn-detail-line"></div>
+              <div class="fn-detail-label">Retorna</div>
+              <div class="fn-detail-line"></div>
+            </div>
+          </div>
+
+          <!-- branch 4 -->
+          <div class="branch">
+            <div class="branch-line"></div>
+            <div class="fn-card">
+              <div class="fn-name-label">Función 4</div>
+              <div class="fn-name-line"></div>
+              <div class="fn-detail-label">Recibe</div>
+              <div class="fn-detail-line"></div>
+              <div class="fn-detail-label">Retorna</div>
+              <div class="fn-detail-line"></div>
+            </div>
+          </div>
+
+          <!-- branch 5 -->
+          <div class="branch">
+            <div class="branch-line"></div>
+            <div class="fn-card">
+              <div class="fn-name-label">Función 5</div>
+              <div class="fn-name-line"></div>
+              <div class="fn-detail-label">Recibe</div>
+              <div class="fn-detail-line"></div>
+              <div class="fn-detail-label">Retorna</div>
+              <div class="fn-detail-line"></div>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- end branches wrapper -->
+
+    </div><!-- end tree-root -->
+  </div>
+
+  <div style="margin-top:14px; background:#fffbe6; border:1px solid #e8d96a; border-radius:5px; padding:8px 12px; font-size:9pt; color:#5a4a00;">
+    <strong>Nota:</strong> Si tu diseño tiene más o menos de 5 funciones, usa el espacio en blanco
+    al reverso de la hoja o agrega/tacha los nodos necesarios. Lo importante es justificar tu decisión.
+  </div>
+
+  <!-- PARTE 2: DESCRIPCIÓN -->
+  <div class="section-title">Parte 2 — Descripción del Sistema</div>
+  <p style="font-size:9.5pt; color:#555; margin-bottom:12px;">
+    Escribe una descripción del sistema que sea tan clara que una persona sin contexto
+    pueda entender qué hace el programa. Sigue la estructura indicada.
+  </p>
+
+  <div class="desc-box">
+
+    <div class="desc-row">
+      <label>¿Qué hace este sistema? (una oración)</label>
+      <div class="write-lines">
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+
+    <div class="desc-row">
+      <label>El usuario ingresa (lista cada dato con su unidad)</label>
+      <div class="write-lines">
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+
+    <div class="desc-row">
+      <label>El sistema calcula y muestra (explica cada resultado)</label>
+      <div class="write-lines">
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+
+    <div class="desc-row">
+      <label>Comportamiento especial (¿qué pasa si el usuario ingresa un dato inválido? ¿hay casos límite?)</label>
+      <div class="write-lines">
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+
+    <div class="desc-row">
+      <label>¿Cómo se ve el reporte final? Descríbelo visualmente</label>
+      <div class="write-lines">
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CHECKLIST AUTOEVALUACIÓN -->
+  <div class="section-title">Autoevaluación antes de entregar</div>
+  <div class="checklist">
+    <div class="check-item">
+      <div class="checkbox"></div>
+      <span>Cada función en el árbol hace exactamente una cosa.</span>
+    </div>
+    <div class="check-item">
+      <div class="checkbox"></div>
+      <span>Ninguna función calcula Y muestra al mismo tiempo — están separadas.</span>
+    </div>
+    <div class="check-item">
+      <div class="checkbox"></div>
+      <span>Escribí qué recibe y qué retorna cada función.</span>
+    </div>
+    <div class="check-item">
+      <div class="checkbox"></div>
+      <span>Mi descripción menciona todos los datos de entrada con sus unidades.</span>
+    </div>
+    <div class="check-item">
+      <div class="checkbox"></div>
+      <span>Mi descripción explica cómo se calcula cada resultado (no solo qué es).</span>
+    </div>
+    <div class="check-item">
+      <div class="checkbox"></div>
+      <span>Una persona que nunca vio el problema podría entender mi descripción.</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Fundamentos de Programación 1 · Semestre 2026-1</span>
+    <span>Subir como PDF en el portal del curso</span>
+  </div>
+
+</body>
+</html>
